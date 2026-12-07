@@ -1,0 +1,965 @@
+{
+  "label": "20261207T212838Z",
+  "model": "claude-haiku-5-5",
+  "reviewer_model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "max_revisions": 2,
+  "figure_check": 2,
+  "cases": [
+    {
+      "company": "NVIDIA",
+      "quarter": "Q4 2025",
+      "sourced_finding_rate": 1.0,
+      "orphan_citation_count": 0,
+      "unattributed_figure_count": 12,
+      "ungrounded_figure_count": 2,
+      "derived_figure_count": 8,
+      "provenance_footer": true,
+      "revenue_correct": null,
+      "searches_empty": 0,
+      "pages_read": 6,
+      "follow_up_searched": true,
+      "coverage_gap_count": 1,
+      "citation_count": 48,
+      "cited_section_rate": 1.0,
+      "distinct_sources_cited": 7,
+      "approved": false,
+      "revisions_used": 2,
+      "open_issue_count": 5,
+      "blocker_count": 0,
+      "section_count": 6,
+      "word_count": 1351,
+      "duration_s": 154.5,
+      "error": "",
+      "extra": {
+        "coverage": "high",
+        "cost_usd": 0.2548
+      }
+    },
+    {
+      "company": "Datadog",
+      "quarter": "Q4 2025",
+      "sourced_finding_rate": 1.0,
+      "orphan_citation_count": 0,
+      "unattributed_figure_count": 22,
+      "ungrounded_figure_count": 2,
+      "derived_figure_count": 5,
+      "provenance_footer": true,
+      "revenue_correct": true,
+      "searches_empty": 0,
+      "pages_read": 3,
+      "follow_up_searched": false,
+      "coverage_gap_count": 0,
+      "citation_count": 61,
+      "cited_section_rate": 1.0,
+      "distinct_sources_cited": 6,
+      "approved": false,
+      "revisions_used": 2,
+      "open_issue_count": 9,
+      "blocker_count": 0,
+      "section_count": 6,
+      "word_count": 1651,
+      "duration_s": 146.5,
+      "error": "",
+      "extra": {
+        "coverage": "high",
+        "cost_usd": 0.2342
+      }
+    },
+    {
+      "company": "Braze",
+      "quarter": "Q4 2025",
+      "sourced_finding_rate": 1.0,
+      "orphan_citation_count": 0,
+      "unattributed_figure_count": 17,
+      "ungrounded_figure_count": 2,
+      "derived_figure_count": 7,
+      "provenance_footer": true,
+      "revenue_correct": null,
+      "searches_empty": 0,
+      "pages_read": 3,
+      "follow_up_searched": false,
+      "coverage_gap_count": 0,
+      "citation_count": 57,
+      "cited_section_rate": 1.0,
+      "distinct_sources_cited": 6,
+      "approved": false,
+      "revisions_used": 2,
+      "open_issue_count": 9,
+      "blocker_count": 3,
+      "section_count": 6,
+      "word_count": 1520,
+      "duration_s": 130.5,
+      "error": "",
+      "extra": {
+        "coverage": "medium",
+        "cost_usd": 0.2219
+      }
+    }
+  ],
+  "summary": {
+    "runs": 3,
+    "succeeded": 3,
+    "failed": 0,
+    "failures": [],
+    "sourced_finding_rate": 1.0,
+    "cited_section_rate": 1.0,
+    "citation_count": 55.333,
+    "unattributed_figure_count": 17.0,
+    "ungrounded_figure_count": 2.0,
+    "derived_figure_count": 6.667,
+    "coverage_gap_count": 0.333,
+    "revenue_correct_rate": 1.0,
+    "revenue_checked": 1,
+    "searches_empty": 0.0,
+    "pages_read": 4.0,
+    "orphan_citation_count": 0,
+    "approval_rate": 0.0,
+    "revisions_used": 2.0,
+    "word_count": 1507.333,
+    "duration_s": 143.833
+  },
+  "by_coverage": {
+    "high": {
+      "cases": 2,
+      "sourced_finding_rate": 1.0,
+      "unattributed_figure_count": 17.0,
+      "ungrounded_figure_count": 2.0,
+      "citation_count": 54.5
+    },
+    "medium": {
+      "cases": 1,
+      "sourced_finding_rate": 1.0,
+      "unattributed_figure_count": 17.0,
+      "ungrounded_figure_count": 2.0,
+      "citation_count": 57.0
+    }
+  },
+  "total_duration_s": 431.5,
+  "cost": {
+    "usd": 0.7109,
+    "calls": 52,
+    "input_tokens": 355114,
+    "output_tokens": 107281,
+    "priced": true,
+    "by_agent": {
+      "Research Agent": 0.0106,
+      "Planning Agent": 0.0037,
+      "Writer Agent": 0.0589,
+      "Reviewer Agent": 0.6376
+    }
+  },
+  "drafts": {
+    "NVIDIA Q4 2025": "# NVIDIA Fiscal Q4 FY2025 Performance Review: Results, Segment Mix, and Q1 FY2026 Outlook\n\n## Executive Summary\n\nFiscal Q4 FY2025, the quarter ended January 26, 2025, delivered $39.3 billion in revenue, up 12% from the prior quarter and up 78% from a year earlier [1][2]. All figures in this review use NVIDIA's fiscal basis. No source in this review reports calendar Q4 2025.\n\nData Center was the dominant driver. It reached a record $35.6 billion, up 16% sequentially and up 93% year over year [0][2][3]. Based on our calculation from these reported figures ($35.6 billion \u00f7 $39.3 billion), Data Center was roughly 91% of total revenue.\n\nProfitability remained strong. Non-GAAP gross margin was 73.5% and GAAP gross margin was 73% [4]. Diluted EPS was $0.89 on both GAAP and non-GAAP bases, up 82% and 71% year over year, respectively [2].\n\nThe outlook is higher. NVIDIA guided fiscal Q1 FY2026 revenue to $43.0 billion, plus or minus 2%, with GAAP gross margin of 70.6%, plus or minus 50 basis points [2]. Based on our calculation, the guidance midpoint is about 9% above the fiscal Q4 result ($43.0 billion \u00f7 $39.3 billion \u2248 1.09). This is a company forecast for fiscal Q1 FY2026, not a reported fiscal Q4 result.\n\nOverall, the quarter combined $39.3 billion in revenue, Data Center concentration of about nine-tenths, and margins in the low-70s percent range, with management guiding to further growth next quarter.\n\n## Scope and Reporting Period\n\nThis report covers NVIDIA's fourth fiscal quarter of fiscal 2025, the quarter ended January 26, 2025 [1][2]. It does not cover calendar Q4 2025 (October to December 2025). NVIDIA's fiscal year ends in late January, so its fiscal quarters do not match calendar quarters, and fiscal 2025 covers most of calendar 2024. Unless stated otherwise, every figure in this report is labelled by fiscal period. NVIDIA is listed on NASDAQ (ticker NVDA) and publishes quarterly results [1].\n\nNo source in the research set reports NVIDIA's calendar Q4 2025 revenue, so that period is not analysed. One source reported $115.8 billion for a quarter ended October 25, 2026 [27]. Its dates conflict with the other sources and it could not be verified, so the figure is excluded.\n\n## Financial Performance\n\nFiscal fourth-quarter revenue (quarter ended January 26, 2025) reached $39.3 billion, up 12% from the prior quarter and up 78% from a year earlier [1][2].\n\nData Center drove the quarter. The segment posted record revenue of $35.6 billion, up 16% sequentially and up 93% year over year [0][2][3]. Data Center was about 91% of total quarterly revenue ($35.6 billion \u00f7 $39.3 billion \u2248 91%, calculated from the reported figures).\n\nFor the full fiscal year ended January 2025, revenue was $130.5 billion, up 114% from fiscal 2024 [2]. Full-year Data Center revenue was $115.2 billion [2][4]. That segment accounted for about 88% of full-year revenue ($115.2 billion \u00f7 $130.5 billion \u2248 88%, calculated from the reported figures). Because Data Center makes up most of revenue, the consolidated results mainly reflect that segment.\n\nEarnings per share grew faster than revenue on a GAAP basis and slower on a non-GAAP basis. GAAP diluted EPS was $0.89 in fiscal Q4, up 82% year over year [2][26]. Non-GAAP diluted EPS was also $0.89, up 71% year over year [2]. GAAP and non-GAAP diluted EPS were both $0.89 in the quarter; the findings do not break out the non-GAAP adjustments. Gross margin was 73% on a GAAP basis and 73.5% on a non-GAAP basis [4].\n\n## Segment Performance\n\nData Center drove fiscal Q4 FY2025, the quarter ended January 26, 2025. Revenue in the segment reached a record $35.6 billion, up 16% from the prior quarter and up 93% from a year earlier [0][2][3]. That was about 91% of the $39.3 billion company total [2] ($35.6B \u00f7 $39.3B \u2248 91%). For fiscal 2025 as a whole, Data Center revenue was $115.2 billion [4], or about 88% of the $130.5 billion company total [2] ($115.2B \u00f7 $130.5B \u2248 88%). Growth and revenue concentration therefore rest on one segment.\n\nGaming was the main weak spot. Revenue fell 22% sequentially to $2.5 billion and fell 11% year over year [2][4]. NVIDIA attributed the decline to supply constraints [2][4]. The sources do not quantify how much of the drop that explains, so the supply explanation should be read as management's stated cause, not a measured effect.\n\nAutomotive grew fastest in percentage terms among the segments reported here. Revenue reached $570 million, up 27% sequentially and up 103% year over year [2]. It is small, at about 1.5% of total revenue ($0.57B \u00f7 $39.3B \u2248 1.5%).\n\nProfessional Visualization revenue was $511 million, up 5% sequentially and up 10% year over year [2]. Growth was steady but modest, and the segment is about 1.3% of total revenue ($0.511B \u00f7 $39.3B \u2248 1.3%).\n\nGaming, Automotive and Professional Visualization together contributed about $3.6 billion ($2.5B + $0.57B + $0.511B \u2248 $3.6B), or roughly 9% of revenue ($3.6B \u00f7 $39.3B \u2248 9%). Segment figures are rounded, so the sum is approximate. These segments were either constrained (Gaming) or too small to offset a slowdown in Data Center. Any change in Data Center would move the company's total far more than any of them.\n\nThe sources report segment revenue and growth rates only. They do not provide segment-level profitability, so this section cannot say which segments earned the most per dollar of revenue.\n\n## Profitability, Product Ramp, and Capital Returns\n\n**Profitability**\n\nIn fiscal Q4 FY2025 (quarter ended January 26, 2025), gross margin was 73% on a GAAP basis and 73.5% on a non-GAAP basis [4]. The two measures differ by half a percentage point. Management guided gross margin lower for the following quarter. The guidance figures are in the Outlook section.\n\n**Product ramp**\n\nBlackwell product revenue was about $11 billion in fiscal Q4 FY2025, which the source describes as the fastest product ramp in company history [4]. This is a company-reported figure from a single earnings-call summary and has not been independently verified.\n\n**Capital returns**\n\nIn fiscal Q4 FY2025, NVIDIA returned $8.1 billion to shareholders through share repurchases and cash dividends [4]. This figure also rests on a single source. The available findings do not break the total into repurchases and dividends.\n\n## Outlook and Recommendations\n\nNVIDIA's guidance for fiscal Q1 FY2026 points to continued sequential growth, at a slower pace than fiscal Q4 FY2025. Revenue is guided to $43.0 billion, plus or minus 2% [2], or about $42.1 billion to $43.9 billion. The midpoint implies sequential growth of about 9.4% ($43.0B \u00f7 $39.3B \u2212 1), compared with 12% sequential growth in fiscal Q4 FY2025 [1][2]. The 78% year-over-year rate for fiscal Q4 is a different comparison and should not be used to judge the next quarter.\n\nGross margin is the clearer watch item. GAAP gross margin guidance is 70.6%, plus or minus 50 basis points [2]. That is below the 73% GAAP margin reported for fiscal Q4 FY2025 [4], a step down of about 2.4 points (73% \u2212 70.6%). The guided band runs from 70.1% (70.6% \u2212 0.5 points) to 71.1% (70.6% + 0.5 points). The findings do not explain the cause, so stakeholders should ask management for the drivers before drawing conclusions about pricing or mix.\n\nTwo concentrations are the main risks:\n\n- **Data Center dependence.** Data Center revenue of $35.6 billion was about 91% of the $39.3 billion fiscal Q4 FY2025 total ($35.6B \u00f7 $39.3B \u2248 91%) [0][2]. Any slowdown in that segment will dominate the consolidated result.\n- **Gaming supply constraints.** Gaming revenue of $2.5 billion fell 22% sequentially, which NVIDIA attributed to supply constraints [2][4]. If supply does not recover, the segment will keep pulling on results, although it is small relative to Data Center.\n\n**What to monitor**\n\n1. Fiscal Q1 FY2026 revenue against the $42.1 billion to $43.9 billion range.\n2. GAAP gross margin against the 70.1% to 71.1% range.\n3. Data Center's share of revenue and its sequential growth rate.\n4. Evidence that Gaming supply is recovering.\n5. Whether management explains the margin guidance and its drivers.\n\nJudge fiscal Q1 FY2026 results against the stated guidance and the sequential comparison above.\n\n---\n\n## Provenance\n\n13 of 13 findings are backed by a retrieved source; 0 rest on model recollection and need verification.\n\n---\n\n## Review status\n\n**Published with 5 unresolved issue(s)** (0 blocker, 2 major, 3 minor). The Reviewer did not sign off on this draft.\n\n- **major** \u2014 Segment Performance: The figure \"$3.6 billion\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n- **major** \u2014 Outlook and Recommendations: The figure \"70.1%\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n\n**Incomplete.** Research could not establish:\n\n- No sourced figure for NVIDIA's Q4 2025 revenue was found, although NVIDIA publishes its results.\n\nThe Reviewer checks this draft against the findings above, not against reality. A figure that research collected wrongly can still pass review.\n",
+    "Datadog Q4 2025": "# Datadog Q4 2025 Market Research Report\n\n## Executive Summary\n\nDatadog finished Q4 2025 ahead of its own guidance, with margins near prior-year levels and its number of large accounts growing faster than its overall customer base. The 2026 outlook implies a marked slowdown.\n\nRevenue for the three months ended December 31, 2025 was $953 million, up 29% year-over-year and above the high end of guidance [1][2][3][4]. Adjusted earnings per share of $0.59 beat the $0.55 consensus [0][4].\n\nMargins held near prior-year levels. Gross margin was 81.4%, compared with 81.7% in Q4 2024 [2]. Operating margin was 24%, level with Q4 2024 [2]. Q4 free cash flow was $291 million, a 31% margin [2]. The sources reviewed do not give a prior-year free cash flow margin for comparison.\n\nLarge accounts are growing faster than the base. Datadog ended the quarter with about 32,700 customers, up from about 30,000 a year earlier, a rise of roughly 9% (32,700 \u00f7 30,000 \u2248 1.09) [2]. Customers with ARR of $100,000 or more numbered about 4,310, up from about 3,610, a rise of roughly 19% (4,310 \u00f7 3,610 \u2248 1.19) [2]. These accounts are about 13% of the customer count (4,310 \u00f7 32,700 \u2248 13%) and generated about 90% of ARR [2]. The sources do not give revenue growth by customer cohort.\n\nThe 2026 outlook implies deceleration. Full-year 2026 revenue guidance of $4.06 billion to $4.10 billion represents 18% to 20% growth [1][2], compared with full-year 2025 revenue of $3.43 billion, up 28% [4]. Guidance for Q1 2026 is 25% to 26% growth [2][4].\n\n## Q4 2025 Financial Performance\n\nDatadog reported fourth-quarter 2025 revenue of $953 million, up 29% year-over-year and above the high end of its guidance range [1][2][3][4]. These three-month figures cover the period ended December 31, 2025 [1]. The company ended the quarter with about 32,700 customers, up from about 30,000 a year earlier [2].\n\nAdjusted earnings per share were $0.59, ahead of the $0.55 consensus estimate [0][4]. The sources reviewed do not report a GAAP EPS figure for the quarter, so the comparison is on an adjusted basis only.\n\nProfitability held alongside that growth. Operating income was $230 million, a 24% operating margin, up from 23% in Q3 2025 and level with Q4 2024 [2]. Free cash flow was $291 million, a 31% free cash flow margin [2]. Gross margin was 81.4%, compared with 81.2% in Q3 2025 and 81.7% in Q4 2024 [2]. Against the prior-year quarter, gross margin fell by 0.3 points (81.7% minus 81.4%), while operating margin was unchanged.\n\nFull-year 2025 figures cover the fiscal year ended December 31, 2025, and are reported separately from the Q4 results. Full-year revenue was $3.43 billion, up 28% year-over-year [4]. According to the same source, full-year free cash flow was $915 million and operating cash flow was $1,050 million [4]. These are annual totals, not quarterly figures.\n\n## Profitability and Cash Generation\n\nDatadog's margins held steady through Q4 2025 while revenue grew quickly. Revenue was $953 million, up 29% year over year and above the high end of guidance [2]. Gross margin was 81.4%, compared with 81.2% in Q3 2025 and 81.7% in Q4 2024 [2]. It was flat year over year rather than expanding.\n\nQ4 2025 operating income was $230 million, a 24% operating margin. That compares with 23% in Q3 2025 and 24% in Q4 2024 [2]. Operating profit did not fall as revenue grew.\n\nQ4 2025 free cash flow was $291 million, a 31% free cash flow margin [2]. Free cash flow margin therefore ran ahead of operating margin in the quarter. The sources do not explain the gap, so this report does not attribute it to a cause.\n\nFull-year 2025 figures cover the twelve months ended December 31, 2025, not Q4 alone. Revenue was $3.43 billion, up 28%. Operating cash flow was $1,050 million and free cash flow was $915 million [4]. Dividing full-year free cash flow by full-year revenue gives a free cash flow margin of about 27%. This is a calculation from reported figures, not a reported margin. The sources provide no full-year operating or gross margin, so the full-year margin trend cannot be assessed.\n\nTaken together, the Q4 figures show margins holding alongside 29% growth. The full-year cash figures come from a single secondary source, and quarterly operating cash flow is not available for comparison.\n\n## Customer Base and Concentration\n\nDatadog ended Q4 2025 with about 32,700 customers, up from about 30,000 a year earlier, growth of roughly 9% (32,700 \u00f7 30,000 \u2212 1) [2]. All customer counts in this section are year-end snapshots, not quarterly flows.\n\nGrowth was faster among the largest accounts. Customers with ARR of $100,000 or more numbered about 4,310 at the end of Q4 2025, up from about 3,610 a year earlier, a rise of roughly 19% (4,310 \u00f7 3,610 \u2212 1) [2]. These accounts generated about 90% of ARR [2]. They make up about 13% of all customers (4,310 \u00f7 32,700 \u2248 13%) [2], so the revenue base rests on a comparatively small group.\n\nA separate figure covers the largest accounts. Datadog had 603 customers generating more than $1 million in ARR, up 31% from 462 a year earlier [4]. This figure comes from a secondary news summary, and the source does not state the measurement date, so it should be treated as indicative until checked against the company's filings. The findings do not give the ARR share of these accounts, so this section makes no claim about concentration within them.\n\nProduct breadth is rising only slowly. Eighty-four percent of customers used two or more products at the end of Q4 2025, up from 83% a year earlier [2]. A one-point change suggests steady rather than accelerating cross-selling.\n\nFor revenue durability, retention and expansion within the roughly 4,310 accounts above $100,000 matter more to total revenue than growth in the broader customer count. The available findings do not include gross or net retention, churn, or cohort data, so this section cannot assess how durable those accounts are. That analysis would require those metrics.\n\n## Market Context and Competitive Position\n\nThe market context rests on a single estimate. Ken Research puts the global observability tools market at USD 10,470 million in 2025, growing at a 14.01% CAGR to USD 22,990 million by 2031 [12]. The same source names Datadog, Dynatrace, Cisco (Splunk Observability), New Relic and Elastic as major players [12]. Other vendor reports give different market size estimates, so this figure is specific to this source [12]. The figures should be treated as indicative, not as a settled measure of the market.\n\nThe periods differ. The market figures are 2025 estimates and a 2025\u20132031 forecast. Datadog's 29% growth is its Q4 2025 revenue growth year-over-year, on Q4 revenue of $953 million [2]. Its full-year 2025 revenue grew 28% to $3.43 billion [4]. These figures cover different periods and measure different things, so any comparison is directional only.\n\nOn that basis, Datadog's growth outpaces the 14.01% market CAGR, which would suggest share gains if the estimate holds. Growth is expected to slow: full-year 2026 revenue guidance of $4.06 billion to $4.10 billion implies 18% to 20% growth [1][2]. That guidance still exceeds the single-source CAGR, but the gap narrows. No finding in this report gives Datadog's market share, so share cannot be calculated from the evidence available.\n\n## 2026 Guidance and Outlook\n\nDatadog's 2026 guidance points to a marked slowdown. Q1 2026 revenue guidance of $951 million to $961 million implies 25% to 26% year-over-year growth [2][4]. Full-year 2026 guidance of $4.06 billion to $4.10 billion implies 18% to 20% growth [1][2] over full-year 2025 revenue of $3.43 billion, which grew 28% [4]. Growth is therefore guided to step down from the mid-20s in the first quarter to 18% to 20% across the year. Q4 2025 revenue of $953 million grew 29% [2], so the slowdown is in the guidance, not yet in reported results.\n\nCustomers with ARR of $100,000 or more numbered about 4,310 at the end of Q4 2025, up from about 3,610 a year earlier. That is growth of about 19% (4,310 \u00f7 3,610 \u2248 1.19). These customers generated about 90% of ARR [2]. Total customers grew more slowly, from about 30,000 to about 32,700, or roughly 9% (32,700 \u00f7 30,000 \u2248 1.09) [2]. The sources do not report the cohort's ARR share a year earlier, so the direction of that 90% figure cannot be confirmed. Separately, 603 customers generated more than $1 million in ARR, up 31% from 462 [4]. The source does not state the measurement date, so this figure should be used with caution.\n\nMargins were stable in Q4 2025. Gross margin was 81.4%, against 81.7% in Q4 2024 [2]. Operating margin was 24%, level with Q4 2024 [2]. Q4 free cash flow was $291 million, a 31% margin on $953 million of revenue [2]. Full-year 2025 free cash flow was $915 million and operating cash flow was $1,050 million [4]. Full-year free cash flow divided by full-year revenue gives a margin of about 27% ($915 million \u00f7 $3.43 billion \u2248 27%). This is a full-year figure covering a different period from the Q4 margin, so the two should not be compared directly.\n\nThe findings contain no 2026 margin or free cash flow guidance, so the thresholds below are analytical judgments rather than company targets.\n\n**Indicators to watch**\n\n- Growth in the $100,000+ customer count against the roughly 19% rate of 2025, and whether its share of ARR holds at or above 90%. The prior-year share is not available, so the trend in that share cannot yet be read.\n- Quarterly revenue growth against the 25% to 26% implied by Q1 guidance.\n- Gross margin holding near 81%.\n- Operating margin holding near 24% as growth moderates.\n- Quarterly free cash flow margin against the 31% Q4 2025 level, and annual free cash flow margin against the roughly 27% derived full-year 2025 level.\n\n---\n\n## Provenance\n\n15 of 15 findings are backed by a retrieved source; 0 rest on model recollection and need verification.\n\n---\n\n## Review status\n\n**Published with 9 unresolved issue(s)** (0 blocker, 5 major, 4 minor). The Reviewer did not sign off on this draft.\n\n- **major** \u2014 Executive Summary: The figure \"19%\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n- **major** \u2014 Profitability and Cash Generation: The figure \"27%\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n- **major** \u2014 Customer Base and Concentration: The figure \"19%\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n- **major** \u2014 2026 Guidance and Outlook: The figure \"19%\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n- **major** \u2014 2026 Guidance and Outlook: The figure \"27%\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n\nThe Reviewer checks this draft against the findings above, not against reality. A figure that research collected wrongly can still pass review.\n",
+    "Braze Q4 2025": "# Braze Q4 2025 Market Research Report: Growth, Profitability and Outlook\n\n## Executive Summary\n\nBraze grew quickly in fiscal Q4 2025, the three months ended January 31, 2025, and its losses narrowed. Its fiscal year ends January 31, so fiscal Q4 2025 is not the calendar quarter. Quarterly revenue was $160.4 million, up 22.5% from $130.96 million in fiscal Q4 2024 [2][3][4]. For the full fiscal year ended January 31, 2025, revenue reached $593.41 million, up 25.8% from $471.80 million in fiscal 2024 [0][4].\n\nProfitability improved on a GAAP basis. The fiscal Q4 2025 operating loss narrowed to $21.56 million from $32.29 million a year earlier, and the net loss narrowed to $17.19 million from $28.28 million [4]. GAAP gross margin rose 2.1 percentage points to 69.3% [4]. Operating cash flow rose to $17.08 million from $3.82 million [4].\n\nThe customer base kept expanding. Braze had 2,296 customers at January 31, 2025, up from 2,044 a year earlier [4]. Remaining performance obligation stood at $793 million at that date, up 24% year over year [2][4]. Dollar-based net retention was 111% across all customers and 114% for large customers, as stated on the fiscal Q4 2025 earnings call [2].\n\nForward guidance points to a slowdown. Braze guided fiscal 2026 revenue to $686 million to $691 million [2]. The midpoint implies about 16% growth, compared with 25.8% in fiscal 2025 [0][4]. Both figures are full fiscal-year growth rates on the same basis.\n\n## Revenue Growth and Backlog\n\nBraze reported fiscal Q4 2025 revenue of $160.4 million, up 22.5% from $130.96 million in fiscal Q4 2024 [2][3][4]. The figure also beat the $155.72 million analyst estimate cited by MarketBeat [3]. For fiscal 2025 (year ended January 31, 2025), revenue rose 25.8% to $593.41 million from $471.80 million [0][4].\n\nContracted future revenue is growing at a similar pace. Remaining performance obligation (RPO) was $793 million at January 31, 2025, up 24% year over year and 11% sequentially [2][4]. Over the same period, quarterly revenue grew 5% sequentially [2], so the sequential increase in backlog outpaced recognized revenue. Current RPO was $505 million, up 23% year over year [2][4]. Backlog is therefore expanding roughly in line with recognized revenue. The sources do not explain what drove the sequential RPO increase, and this section does not speculate.\n\nGrowth is also increasingly international. Revenue from outside the U.S. was 45% of total revenue in fiscal Q4 2025, up from 44% in fiscal Q4 2024 [2]. The sources do not break revenue down by product line or by customer segment, so this section cannot show which offerings are driving the growth.\n\n## Profitability, Spending and Cash Position\n\nBraze's GAAP losses narrowed sharply in fiscal Q4 2025 (the three months ended January 31, 2025). The GAAP operating loss was $21.56 million, down from $32.29 million a year earlier, and the net loss was $17.19 million, down from $28.28 million [4]. Against revenue of $160.4 million, the operating loss was about 13% of revenue, compared with about 25% of the prior-year quarter's $130.96 million (our calculation from sourced figures). Revenue grew 22.5% over the same period [2, 3, 4]. GAAP gross margin also rose to 69.3% from 67.2% [4], so a larger share of each revenue dollar remained after direct costs. Braze is not yet profitable on a GAAP basis, but the trend is toward smaller losses.\n\nSales efficiency improved as well. Non-GAAP sales and marketing expense was $60 million, or 37% of revenue, compared with $55 million, or 42%, in fiscal Q4 2024 [2]. Spending rose about 9% while revenue grew 22.5%, so each dollar of revenue carried less acquisition cost. The sources report this expense only on a non-GAAP basis, so the GAAP figure and ratio cannot be stated.\n\nCash generation also strengthened. Operating cash flow was $17.08 million in fiscal Q4 2025, up from $3.82 million in fiscal Q4 2024 [4]. Cash, cash equivalents and marketable securities totaled $514.0 million at January 31, 2025 [4].\n\nThe sources do not provide full-year operating cash flow, free cash flow or a prior-year cash balance. It therefore cannot be said whether cash grew over the year or whether the quarterly inflow is sustained.\n\n## Customer Base, Retention and Geographic Mix\n\nBraze had 2,296 customers at January 31, 2025, up from 2,044 a year earlier [4]. That is an increase of 252 customers, or about 12.3%, calculated from the two reported counts. The figure is a point-in-time count, so it does not show how customers were added or lost during the year.\n\nSpending within the existing base also grew. On its fiscal Q4 2025 earnings call, Braze reported dollar-based net retention of 111% across all customers and 114% for large customers [2]. A retention rate above the level where expansion offsets churn and contraction means that existing customers, taken together, spend more than they did a year earlier. The higher large-customer figure suggests that expansion is strongest among bigger accounts. The sources reviewed do not include a prior-year retention figure, so the trend cannot be assessed.\n\nRevenue from outside the U.S. was 45% of total revenue in fiscal Q4 2025, up from 44% a year earlier [2]. Applied to total fiscal Q4 2025 revenue of $160.4 million [2][3], that share implies roughly $72 million from non-U.S. customers. Because the percentages are rounded, the true figure could fall between about $71 million and $73 million. The sources do not give a non-U.S. dollar amount for either period, a regional breakdown, or a prior-year dollar figure. The international growth rate therefore cannot be measured directly, and the one-point rise in share is the only evidence of direction.\n\n## Market Context and Size Estimates\n\nTwo published estimates place the market in 2025, but they measure different things and should not be compared directly. Verified Market Research values the customer engagement platform market at $21.84 billion in 2025, rising to $36.74 billion by 2033 at an 11.0% CAGR [19]. Emergen Research puts the broader customer engagement solutions market at $25.60 billion in 2025 [18]. The gap reflects definition, not disagreement about the same market.\n\nBraze's fiscal 2025 revenue (year ended January 31, 2025) was $593.41 million, up 25.8% from $471.80 million in fiscal 2024 [0][4]. That period is offset from the calendar-2025 market estimates, so the shares below are approximate. Against the Verified Market Research figure, Braze's revenue is about 2.7% ($593.41 million \u00f7 $21.84 billion). Against the Emergen figure, it is about 2.3% ($593.41 million \u00f7 $25.60 billion). These shares are our calculations from the sourced figures above; neither market source publishes a Braze-specific share.\n\nBraze's share is small under either definition, but the definition still changes the result. A broader definition enlarges the denominator and makes Braze look like a smaller player; a narrower one does the reverse. Readers should use the estimate whose definition matches the product scope they are assessing.\n\nBraze's reported growth also exceeds the market forecast. Fiscal 2025 revenue grew 25.8%, and fiscal Q4 2025 revenue (three months ended January 31, 2025) grew 22.5% year over year to $160.4 million [2][4]. Verified Market Research forecasts an 11.0% CAGR [19]. These figures cover different periods and metrics, so the comparison indicates direction only, not a like-for-like gain in share.\n\n## Outlook and Recommendations\n\nBraze's guidance points to slower growth. Management guided fiscal 2026 revenue to $686 million to $691 million, about 16% growth at the midpoint [2]. This is forward guidance, not reported revenue, so executives should read the 16% as management's expectation rather than evidence of a completed slowdown. Reported results already show deceleration: fiscal 2025 revenue grew 25.8% to $593.41 million [0][4], while fiscal Q4 2025 revenue (the quarter ended January 31, 2025) of $160.4 million grew 22.5% year over year [2][3][4].\n\nThe forward indicators support the plan. Remaining performance obligation (RPO) was $793 million at January 31, 2025, up 24% year over year and 11% sequentially. Current RPO was $505 million, up 23% [2][4]. Cash, cash equivalents and marketable securities totaled $514.0 million at the same date [4]. Together, these point to contracted revenue and funding capacity for the planned growth. RPO is a point-in-time measure, however, and does not fix the timing of future revenue.\n\nBraze announced with its fiscal 2025 results, on March 27, 2025, that it agreed to acquire OfferFit, which it described as a modern AI decisioning company [0]. The findings include no deal terms, price or integration timeline, so the acquisition's financial effect cannot be assessed. Integration is a potential risk in any acquisition, but this report cannot quantify it.\n\n**Recommended tracking**\n\n- **Dollar-based net retention:** 111% across all customers and 114% for large customers, as stated on the fiscal Q4 2025 earnings call [2]. Watch whether large-customer expansion holds as the base grows.\n- **Non-GAAP sales and marketing expense:** $60 million, or 37% of revenue, in fiscal Q4 2025, down from $55 million, or 42% of revenue, in fiscal Q4 2024 [2]. Check whether this efficiency persists as growth moves toward guidance.\n- **Share of revenue from outside the U.S.:** 45% in fiscal Q4 2025, up from 44% in fiscal Q4 2024 [2]. A rising share would indicate continued international diversification.\n\n---\n\n## Provenance\n\n15 of 15 findings are backed by a retrieved source; 0 rest on model recollection and need verification.\n\n---\n\n## Review status\n\n**Published with 9 unresolved issue(s)** (3 blocker, 2 major, 4 minor). The Reviewer did not sign off on this draft.\n\n- **blocker** \u2014 Outlook and Recommendations: The Recommended tracking bullet says non-GAAP sales and marketing expense was '$60 million, or 37% of revenue, in fiscal Q4 2025, down from $55 million, or 42% of revenue.' The dollar amount rose from $55 million to $60 million. Only the ratio to revenue fell. This also contradicts the Profitability section, which says spending rose about 9%.\n- **blocker** \u2014 Revenue Growth and Backlog: 'Over the same period, quarterly revenue grew 5% sequentially [2]' is not in the findings. No finding reports sequential revenue growth. The conclusion built on it, 'the sequential increase in backlog outpaced recognized revenue,' is also unsupported.\n- **blocker** \u2014 Revenue Growth and Backlog: 'The figure also beat the $155.72 million analyst estimate cited by MarketBeat [3]' is not in any finding. The consensus estimate and the claimed beat are not established facts for this report.\n- **major** \u2014 Customer Base, Retention and Geographic Mix: The figure \"$71 million\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n- **major** \u2014 Customer Base, Retention and Geographic Mix: The figure \"$73 million\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n\nThe Reviewer checks this draft against the findings above, not against reality. A figure that research collected wrongly can still pass review.\n"
+  },
+  "evidence": {
+    "NVIDIA Q4 2025": {
+      "findings": [
+        {
+          "claim": "Fiscal Q4 FY2025 (quarter ended January 26, 2025, not calendar Q4 2025) revenue was $39.3 billion, up 12% from the prior quarter and up 78% from a year earlier.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            1,
+            2,
+            25,
+            26
+          ]
+        },
+        {
+          "claim": "Fiscal Q4 FY2025 Data Center revenue was a record $35.6 billion, up 16% sequentially and up 93% year over year.",
+          "topic": "segments",
+          "confidence": "high",
+          "source_ids": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "claim": "Fiscal Q4 FY2025 Gaming revenue was $2.5 billion, down 22% sequentially and down 11% year over year, attributed to supply constraints.",
+          "topic": "segments",
+          "confidence": "high",
+          "source_ids": [
+            2,
+            4
+          ]
+        },
+        {
+          "claim": "Fiscal Q4 FY2025 Automotive revenue was $570 million, up 27% sequentially and up 103% year over year.",
+          "topic": "segments",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Fiscal Q4 FY2025 Professional Visualization revenue was $511 million, up 5% sequentially and up 10% year over year.",
+          "topic": "segments",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Fiscal Q4 FY2025 GAAP earnings per diluted share were $0.89, up 82% year over year, and non-GAAP EPS were also $0.89, up 71% year over year.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Fiscal Q4 FY2025 gross margin was 73% on a GAAP basis and 73.5% on a non-GAAP basis.",
+          "topic": "financials",
+          "confidence": "medium",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "Fiscal Q4 FY2025 Blackwell product revenue was about $11 billion, described as the fastest product ramp in company history.",
+          "topic": "products",
+          "confidence": "medium",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "NVIDIA returned $8.1 billion to shareholders in fiscal Q4 FY2025 through share repurchases and cash dividends.",
+          "topic": "capital returns",
+          "confidence": "medium",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "Full-year fiscal 2025 (ended January 2025) revenue was $130.5 billion, up 114% from fiscal 2024, and full-year Data Center revenue was $115.2 billion.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2,
+            4
+          ]
+        },
+        {
+          "claim": "NVIDIA guided fiscal Q1 FY2026 (not Q4) revenue to $43.0 billion plus or minus 2%, with GAAP gross margin of 70.6% plus or minus 50 basis points.",
+          "topic": "outlook",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "NVIDIA is publicly listed on NASDAQ (ticker NVDA) and publishes quarterly financial results, so it is a periodic public reporter.",
+          "topic": "disclosure",
+          "confidence": "high",
+          "source_ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "claim": "No source in the set reports NVIDIA's calendar Q4 2025 (October to December 2025) revenue. The only quarter-ended-October revenue figure ($115.8 billion for the quarter ended October 25, 2026) appears in one unverified source with dates inconsistent with the other sources, so it was excluded.",
+          "topic": "period coverage",
+          "confidence": "low",
+          "source_ids": [
+            27
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "and Fiscal 2025 NVIDIA Announces Financial Results for Fourth ...",
+          "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/67bf85d73d633281c6875f57/",
+          "snippet": "Feb 26, 2025 \u00b7 NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2025 Record quarterly revenue of $39.3 billion, up 12% from Q3 and up 78% from a year ago Record quarterly Data Center revenue of $35.6 billion, up 16% from Q3 and up 93% from a year ago"
+        },
+        {
+          "title": "NVIDIA Corporation - NVIDIA Announces Financial Results for ...",
+          "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2025/",
+          "snippet": "Feb 26, 2025 \u00b7 SANTA CLARA, Calif., Feb. 26, 2025 (GLOBE NEWSWIRE) -- NVIDIA (NASDAQ: NVDA) today reported revenue for the fourth quarter ended January 26, 2025, of $39.3 billion, up 12% from the previous quarter and up 78% from a year ago."
+        },
+        {
+          "title": "NVIDIA Announces Financial Results for Fourth Quarter and ...",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025",
+          "snippet": "Feb 26, 2025 \u00b7 NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2025 Record quarterly revenue of $39.3 billion, up 12% from Q3 and up 78% from a year ago Record quarterly Data Center revenue of $35.6 billion, up 16% from Q3 and up 93% from a year ago Record full-year revenue of $130.5 billion, up 114%"
+        },
+        {
+          "title": "CFO Commentary on Fourth Quarter and Fiscal 2025 Results",
+          "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2025/Q425/Q4FY25-CFO-Commentary.pdf",
+          "snippet": "Data Center revenue for the fourth quarter was a record, up 93% from a year ago and up 16% sequentially. The strong year-on-year and sequential growth was driven by demand for our accelerated computing platform used for large language models, recommendation engines, and generative AI applications."
+        },
+        {
+          "title": "NVIDIA Corp (NVDA) Q4 2025 Earnings Call Highlights: Record ...",
+          "url": "https://finance.yahoo.com/news/nvidia-corp-nvda-q4-2025-072422920.html?fr=sycsrp_catchall",
+          "snippet": "Feb 27, 2025 \u00b7 Data Center Revenue: $35.6 billion for Q4, up 16% sequentially and 93% year on year; fiscal 2025 data center revenue was $115.2 billion, more than doubling from the prior year."
+        },
+        {
+          "title": "NVIDIA_Q4_FY2025_Recap",
+          "url": "https://cdn.prod.website-files.com/61b0171ee0f72a1eb0d6fe3c/67c0811b6ba32a289ea134ce_NVIDIA_Q4_FY2025_Recap.pdf",
+          "snippet": "NVIDIA stated that it planned to reveal more details about Blackwell\u2019s successor, Blackwell Ultra (slated to ship in 2H 2026 with upgraded networking, memory, and processors), and its next-generation GPU architecture, Vera Rubin, at its upcoming GTC conference on March 18, 2025."
+        },
+        {
+          "title": "NVIDIA GPU Roadmap 2024\u20132028: Blackwell to Rubin Era ...",
+          "url": "https://www.szwecent.com/nvidia-roadmap-2024-2028-from-blackwell-to-rubin-and-ai-supremacy/",
+          "snippet": "Mar 19, 2026 \u00b7 Read NVIDIA\u2019s Blackwell-to-Rubin roadmap with dated announcements, current platform status and future plans separated for practical enterprise AI planning."
+        },
+        {
+          "title": "NVIDIA GPU Upgrade Planning: Stay Ahead with Blackwell & Rubin",
+          "url": "https://www.cudocompute.com/blog/nvidia-gpu-upgrade-planning",
+          "snippet": "Jul 29, 2025 \u00b7 Learn how to strategically plan GPU infrastructure upgrades around NVIDIA\u2019s aggressive release cadence. Navigate Blackwell, Rubin, supply chain constraints, and TCO analysis with confidence."
+        },
+        {
+          "title": "NVIDIA AI GPU Shipments: Blackwell vs Rubin Forecast 2025 ...",
+          "url": "https://www.szwecent.com/nvidia-ai-gpu-shipments-blackwell-vs-rubin-forecast-2025-2026/",
+          "snippet": "Jan 18, 2026 \u00b7 NVIDIA\u2019s AI GPU roadmap highlights a strategic shift from Blackwell to Rubin to sustain market leadership. Rubin GPUs offer superior performance, energy efficiency, and scalability, making them ideal for enterprises and data centers."
+        },
+        {
+          "title": "GPU Shipment Tracker Blackwell to Rubin 2026 - Presenc AI",
+          "url": "https://presenc.ai/research/gpu-shipment-tracker-blackwell-rubin-2026",
+          "snippet": "The Blackwell-to-Rubin transition is the most consequential AI hardware event of 2026. NVIDIA Blackwell unit shipments are projected to fall from approximately 5.2 million in 2025 to approximately 1.8 million in 2026 as the product line transitions."
+        },
+        {
+          "title": "AI Chip Market Share 2025: Who Controls the Silicon Behind",
+          "url": "https://shieldoperations.co.uk/ai-chip-market-share-2025-who-controls-the-silicon-behind-every-ai-model/",
+          "snippet": "Mar 9, 2026 \u00b7 You need to understand AI chip market share before making any infrastructure decision in 2025. NVIDIA holds roughly 70-80% of data centre AI accelerator revenue, but AMD, Google, and custom silicon from hyperscalers are reshaping the competitive landscape faster than most analysts predicted."
+        },
+        {
+          "title": "AI Chip Market Share by Company in 2025: NVIDIA, AMD and More",
+          "url": "https://www.cloudspress.com/ai-chip-market-share-by-company-a-deep-dive-into-2025s-top-players/",
+          "snippet": "Aug 8, 2026 \u00b7 A careful 2025 AI-chip market-share analysis covering NVIDIA, AMD, Google TPU, AWS Trainium, Broadcom, Intel and why published percentages differ."
+        },
+        {
+          "title": "Nvidia Blackwell, Google TPUs, AWS Trainium: Comparing top AI ...",
+          "url": "https://www.cnbc.com/2025/11/21/nvidia-gpus-google-tpus-aws-trainium-comparing-the-top-ai-chips.html",
+          "snippet": "Nov 21, 2025 \u00b7 Custom ASICs, or application-specific integrated circuits, are now being designed by all the major hyperscalers, from Google's TPU to Amazon's Trainium and OpenAI's plans with Broadcom...."
+        },
+        {
+          "title": "AI Chip Landscape 2025: NVIDIA Dominance, AMD's Surge, Intel ...",
+          "url": "https://blog.imseankim.com/ai-chip-landscape-october-2025-nvidia-amd-intel-custom-silicon/",
+          "snippet": "Oct 14, 2025 \u00b7 AI chip landscape 2025 breakdown: NVIDIA Blackwell B200 holds 80%+ market share, AMD MI355X closes the gap with 288GB HBM3E, Intel Gaudi 3 stumbles, and Google, Amazon, Meta, Apple build custom silicon."
+        },
+        {
+          "title": "AI Chip Market Share by Company: GPUs & Foundries | Sterling",
+          "url": "https://sterlingcharts.com/sectors/ai-chips",
+          "snippet": "Nov 29, 2026 \u00b7 AI chip market share by company: Nvidia, AMD, TSMC and more across GPUs, foundries, HBM memory, and equipment, with revenue, shipments, and capex figures."
+        },
+        {
+          "title": "2026 Global Semiconductor Market Outlook: AI Boom Risks and ...",
+          "url": "https://www.semiconreport.org/en/articles/2026-semiconductor-market-outlook-ai-boom-risks",
+          "snippet": "Sep 22, 2026 \u00b7 On one hand, the explosive demand from generative AI is pushing the chip industry towards unprecedented growth levels, with the global semiconductor market size expected to climb to $975 billion in 2026, maintaining an annual compound growth rate of around 26%."
+        },
+        {
+          "title": "2026 Semiconductor Industry Outlook | Deloitte Insights",
+          "url": "https://www.deloitte.com/us/en/insights/industry/technology/technology-media-telecom-outlooks/semiconductor-industry-outlook.html",
+          "snippet": "The semiconductor industry is navigating a high-stakes paradox in 2026. While soaring artificial intelligence-driven demand is pushing revenues to unprecedented levels, this boom has its risks. The industry seems to have placed all its eggs in the AI basket, which may be fine if the AI boom continues."
+        },
+        {
+          "title": "2026 Global Semiconductor Market Outlook: AI Chips Drive a ...",
+          "url": "https://www.semiconreport.org/en/articles/2026-global-semiconductor-industry-outlook-ai-risks",
+          "snippet": "Aug 14, 2026 \u00b7 Deloitte forecasts that global semiconductor sales will reach $975 billion in 2026, with AI chips contributing nearly half of the revenue while accounting for only 0.2% of shipment volume."
+        },
+        {
+          "title": "AI Chips Market Size, Forecast, Opportunities, 2026",
+          "url": "https://semiconductorinsight.com/report/ai-chips-market/",
+          "snippet": "Oct 22, 2026 \u00b7 North America leads the global ai chips market in 2026 with an estimated ~42% share. The three largest regions are North America (~42%), Asia-Pacific (~31%), Europe (~17%), while Asia-Pacific has the fastest modelled growth at ~22.0% CAGR."
+        },
+        {
+          "title": "Semiconductor Outlook 2026 | AI Growth & Packaging Shifts",
+          "url": "https://www.mckinsey-electronics.com/post/strategic-semiconductor-and-electronic-component-trends-to-shape-2026-market-dynamics-technologica",
+          "snippet": "Mar 2, 2026 \u00b7 The electronic components and semiconductor industry enters 2026 at a pivotal inflection point shaped by sustained AI-driven demand, regional supply-chain restructuring, technology evolution beyond Moore\u2019s Law and growing system-level performance constraints."
+        },
+        {
+          "title": "Smuggling, leasing and stockpiling: how China sneaks in ...",
+          "url": "https://www.theguardian.com/world/2026/dec/02/how-china-smuggles-in-banned-ai-chips-nvidia-us-export-controls",
+          "snippet": "4 days ago \u00b7 A study published this month found that six of China\u2019s leading AI models had evidence of being trained on Nvidia\u2019s Blackwell chips, which are blocked from export to China."
+        },
+        {
+          "title": "2025 China Market: NVIDIA AI Chip Forecast and Supply Chain ...",
+          "url": "https://www.trendforce.com/research/download/RP250722NE",
+          "snippet": "Jul 22, 2025 \u00b7 NVIDIA resumes H20 AI chip sales to the Chinese market, aiming to meet this year's sales goals. Currently, no significant additional orders; upstream supply chain like TSMC's full capacity could be a bottleneck."
+        },
+        {
+          "title": "U.S. Export Controls and China: Advanced Semiconductors",
+          "url": "https://www.everycrsreport.com/files/2026-12-02_R48642_4669e0b3dfc3d3e41628409ea90b59e7fd8138e3.html",
+          "snippet": "5 days ago \u00b7 AI Diffusion Rule Other Developments Since 2025 Gaps, Workarounds, and Countermeasures Key Parts of the Supply Chain Remain Open Actor-Based List Approach Licensing Discretion and Technology Scoping Other U.S. Private-Sector Investment in PRC Capabilities Export Control Violations BIS Actions (and Inaction) Corporate Due Diligence Nvidia and ..."
+        },
+        {
+          "title": "Nvidia, China and Export Controls: The Story Explained",
+          "url": "https://www.launchidea.in/blog/nvidia/nvidia-china-and-export-controls-the-story-explained",
+          "snippet": "Nov 13, 2026 \u00b7 Nvidia has argued that strict restrictions hurt American companies and push China to build its own chips faster, potentially weakening US influence over the global AI ecosystem in the long run."
+        },
+        {
+          "title": "NVIDIA, China, and Export Control Risk: What It Means for ...",
+          "url": "https://blofin.com/en/academy/education/nvdax/nvidia-china-and-export-control-risk",
+          "snippet": "Aug 25, 2026 \u00b7 China's AI development remains limited by access to NVIDIA chips, and export controls can encourage companies to develop domestic alternatives in response to restrictions, but those alternatives lag in performance, software ecosystem (CUDA libraries, developer community), and reliability."
+        },
+        {
+          "title": "NVIDIA Announces Financial Results for Fourth Quarter and ...",
+          "url": "https://www.nasdaq.com/press-release/nvidia-announces-financial-results-fourth-quarter-and-fiscal-2025-2025-02-26",
+          "snippet": "Feb 26, 2025 \u00b7 --NVIDIA today reported revenue for the fourth quarter ended January 26, 2025, of $39.3 billion, up 12% from the previous quarter and up 78% from a year ago."
+        },
+        {
+          "title": "NVIDIA Announces Financial Results for Fourth Quarter and ...",
+          "url": "https://www.techpowerup.com/333198/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025",
+          "snippet": "Feb 26, 2025 \u00b7 NVIDIA today reported revenue for the fourth quarter ended January 26, 2025, of $39.3 billion, up 12% from the previous quarter and up 78% from a year ago. For the quarter, GAAP earnings per diluted share was $0.89, up 14% from the previous quarter and up 82% from a year ago."
+        },
+        {
+          "title": "NVIDIA Corporation - Financial Reports",
+          "url": "https://investor.nvidia.com/financial-info/financial-reports/default.aspx",
+          "snippet": "NVIDIA (NASDAQ: NVDA) today reported revenue for the third quarter ended October 25, 2026, of $115.8 billion, up 20% from the previous quarter and up 103% from a year ago."
+        },
+        {
+          "title": "Investor Presentation Q4 FY25",
+          "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2025/q4/NVDA-F4Q25-Quarterly-Presentation-FINAL.pdf",
+          "snippet": "NVIDIA end-to-end AV platform, DRIVE AGX Hyperion, passed industry-safety assessments by T\u00dcV S\u00dcD and T\u00dcV Rheinland\u2014 two of the industry\u2019s foremost authorities for automotive-grade safety and cybersecurity"
+        }
+      ],
+      "revenue_finding": null,
+      "coverage_gaps": [
+        "No sourced figure for NVIDIA's Q4 2025 revenue was found, although NVIDIA publishes its results."
+      ],
+      "research_stats": {
+        "searches": 5,
+        "searches_empty": 0,
+        "pages_read": 6,
+        "follow_up": true,
+        "follow_up_found": false
+      }
+    },
+    "Datadog Q4 2025": {
+      "findings": [
+        {
+          "claim": "Datadog's total revenue for Q4 2025 (three months ended Dec 31, 2025) was $953 million, up 29% year-over-year and above the high end of its guidance range.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "claim": "Datadog's Q4 2025 gross margin was 81.4%, compared with 81.2% in Q3 2025 and 81.7% in Q4 2024.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Datadog's Q4 2025 operating income was $230 million, a 24% operating margin, compared with 23% in Q3 2025 and 24% in Q4 2024.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Datadog generated $291 million of free cash flow in Q4 2025, a 31% free cash flow margin.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Datadog reported Q4 2025 earnings of $0.59 per share (adjusted EPS), beating the $0.55 consensus estimate.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            0,
+            4
+          ]
+        },
+        {
+          "claim": "Datadog ended Q4 2025 with about 32,700 customers, up from about 30,000 a year earlier.",
+          "topic": "customers",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "At the end of Q4 2025, Datadog had about 4,310 customers with ARR of $100,000 or more, up from about 3,610 a year earlier; these customers generated about 90% of ARR.",
+          "topic": "customers",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "At the end of Q4 2025, 84% of Datadog customers used two or more products, up from 83% a year earlier.",
+          "topic": "customers",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Datadog's full-year 2025 revenue (fiscal year ended Dec 31, 2025, not Q4 alone) was $3.43 billion, up 28% year-over-year.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "Datadog's full-year 2025 free cash flow was $915 million and operating cash flow was $1,050 million (full-year figures, not Q4).",
+          "topic": "financials",
+          "confidence": "medium",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "Datadog guided Q1 2026 revenue to $951 million to $961 million, representing 25% to 26% year-over-year growth.",
+          "topic": "guidance",
+          "confidence": "high",
+          "source_ids": [
+            2,
+            4
+          ]
+        },
+        {
+          "claim": "Datadog guided full-year 2026 revenue to $4.06 billion to $4.10 billion, representing 18% to 20% year-over-year growth.",
+          "topic": "guidance",
+          "confidence": "high",
+          "source_ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "claim": "Datadog had 603 customers generating more than $1 million in ARR, up 31% from 462 a year earlier; the source does not explicitly state the exact measurement date.",
+          "topic": "customers",
+          "confidence": "medium",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "The global observability tools market was worth USD 10,470 million in 2025, growing at a CAGR of 14.01% to USD 22,990 million by 2031, with Datadog named as a major competitor. Other vendor reports give different market size estimates, so this figure is specific to this source.",
+          "topic": "market",
+          "confidence": "medium",
+          "source_ids": [
+            12
+          ]
+        },
+        {
+          "claim": "Datadog is a publicly listed company trading on NASDAQ under the ticker DDOG and files annual reports with the SEC.",
+          "topic": "company",
+          "confidence": "high",
+          "source_ids": [
+            5,
+            20
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Datadog (DDOG) Q4 2025 Earnings Results & Call Transcript",
+          "url": "https://www.marketbeat.com/earnings/reports/2026-2-10-datadog-inc-stock/",
+          "snippet": "Feb 10, 2026 \u00b7 Datadog reported Q4 2025 earnings of $0.59 per share on February 10, 2026, beating the $0.55 consensus estimate, on revenue of $953.19 million. See the results and press release for DDOG at MarketBeat."
+        },
+        {
+          "title": "Datadog, Inc. (DDOG) Q4 FY2025 earnings call transcript",
+          "url": "https://finance.yahoo.com/quote/DDOG/earnings/DDOG-Q4-2025-earnings_call-411357.html?fr=sycsrp_catchall",
+          "snippet": "Feb 10, 2026 \u00b7 Datadog delivered Q4 2025 revenue of $953M, up 29% YoY and above guidance, with robust free cash flow and strong customer growth. Management issued FY26 guidance for 18%-20% revenue..."
+        },
+        {
+          "title": "Datadog (DDOG) Q4 2025 Earnings Transcript - The Motley Fool",
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/02/10/datadog-ddog-q4-2025-earnings-transcript/",
+          "snippet": "Feb 10, 2026 \u00b7 Regarding our Q4 financial performance and key metrics, revenue was $953 million, an increase of 29% year-over-year and above the high end of our guidance range."
+        },
+        {
+          "title": "DDOG Q4 2025 Earnings Call Transcript & Results",
+          "url": "https://earningslabs.com/stock/DDOG/2025/Q4",
+          "snippet": "Feb 10, 2026 \u00b7 Regarding our Q4 financial performance and key metrics, revenue was $953 million, an increase of 29% year-over-year and above the high end of our guidance range."
+        },
+        {
+          "title": "Datadog Reports Q4 and Full-Year 2025 Earnings with Strong ...",
+          "url": "https://mlq.ai/news/datadog-reports-robust-q4-and-full-year-2025-earnings-with-strong-revenue-growth/",
+          "snippet": "Feb 10, 2026 \u00b7 Datadog Inc. reported fourth-quarter 2025 revenue of $953 million, a 29% increase from the prior year, exceeding analyst expectations. The company also posted full-year revenue of $3.43 billion, up 28%, and adjusted earnings per share of $0.59, surpassing the consensus estimate of $0.55. [1][2][8]"
+        },
+        {
+          "title": "Datadog Expands LLM Observability with New Capabilities to ...",
+          "url": "https://www.datadoghq.com/newsroom/press-releases/datadog-expands-llm-observability-with-new-capabilities-to-monitor-agentic-ai-accelerate-development-and-improve-model-performance/",
+          "snippet": "Jun 10, 2025 \u00b7 NEW YORK \u2014 June 10, 2025 \u2014 Datadog, Inc. (NASDAQ: DDOG), the monitoring and security platform for cloud applications, today announced new agentic AI monitoring and experimentation capabilities to give organizations end-to-end visibility, rigorous testing capabilities, and centralized governance of both in-house and third-party AI agents. Presented at DASH, Datadog\u2019s annual observability ..."
+        },
+        {
+          "title": "DASH 2025: Guide to Datadog\u2019s newest announcements",
+          "url": "https://www.datadoghq.com/blog/dash-2025-new-feature-roundup-keynote/",
+          "snippet": "Jun 10, 2025 \u00b7 A roundup of everything we announced at DASH 2025, from LLM Experiments to enhancements to Bits AI, Datadog Incident Response, and more."
+        },
+        {
+          "title": "2025 Keynote | DASH by Datadog",
+          "url": "https://dash.datadoghq.com/2025/on-demand/",
+          "snippet": "At the 2025 DASH Keynote, we introduced next-generation observability features, new ways to secure AI workloads, and powerful agentic AI capabilities across the Datadog platform. Watch on demand to explore how your teams can observe, secure, and take action in the age of AI."
+        },
+        {
+          "title": "Datadog DASH: Top Operations And Security Announcements",
+          "url": "https://www.forrester.com/blogs/datadog-dash-a-revolving-door-of-operations-and-security-announcements/",
+          "snippet": "Jun 20, 2025 \u00b7 Discover how Datadog\u2019s DASH 2025 unveiled a sweeping vision for AI-driven observability, security, AIOps, and operational intelligence."
+        },
+        {
+          "title": "DASH 2025 Product Announcements - YouTube",
+          "url": "https://www.youtube.com/playlist?list=PLdh-RwQzDsaOoF5jUjjsqInWBHMXk_oBs",
+          "snippet": "DASH 2025 Product Announcements by Datadog \u2022 Playlist \u2022 13 videos \u2022 1,695 views Play all"
+        },
+        {
+          "title": "Observability Tools and Platforms Market Companies, Size ...",
+          "url": "https://www.precedenceresearch.com/observability-tools-and-platforms-market",
+          "snippet": "Sep 9, 2026 \u00b7 North America dominated the observability tools and platforms market with the largest share of 42% in 2025. This is mainly due to the rapid cloud migration and concentration of key players like Dynatrace and Datadog in the region."
+        },
+        {
+          "title": "New Relic vs Datadog vs Splunk: Who's Winning the Application ...",
+          "url": "https://www.getmonetizely.com/articles/new-relic-vs-datadog-vs-splunk-whos-winning-the-application-monitoring-pricing-wars",
+          "snippet": "Aug 12, 2025 \u00b7 Three major players dominate this space: New Relic, Datadog, and Splunk. But with their constantly evolving pricing models and feature sets, determining which offers the best value has become increasingly challenging."
+        },
+        {
+          "title": "Global Observability Tools Market Size, Share & Forecast, By ...",
+          "url": "https://www.kenresearch.com/industry-reports/global-observability-tools-market",
+          "snippet": "The Global Observability Tools Market worth USD 10,470 million in 2025 is growing at a CAGR of 14.01% to reach USD 22,990 million by 2031. Datadog, Dynatrace, Cisco Systems (Splunk Observability), New Relic and Elastic are the major companies operating in this market."
+        },
+        {
+          "title": "New Relic vs Dynatrace vs Datadog: The 2025 Guide for ...",
+          "url": "https://webeyez.com/insights/guides/new-relic-vs-dynatrace-vs-datadog-comparison-guide-2025",
+          "snippet": "This guide compares New Relic, Dynatrace, and Datadog across capabilities, pricing, and real-world impact, plus a practical decision framework tailored for ecommerce and digital experience teams."
+        },
+        {
+          "title": "Best SaaS Monitoring Tools Comparison 2025: Datadog vs New ...",
+          "url": "https://axis-intelligence.com/best-saas-monitoring-tools-comparison-2025/",
+          "snippet": "Sep 6, 2025 \u00b7 After extensive hands-on testing and analysis of the leading SaaS monitoring platforms, we\u2019ve compiled this comprehensive comparison of Datadog, New Relic, and Dynatrace to help enterprise decision-makers select the optimal monitoring solution for their specific requirements."
+        },
+        {
+          "title": "Cloud Observability Market Size, Share & Forecast Report 2025 ...",
+          "url": "https://dataintelo.com/report/cloud-observability-market",
+          "snippet": "Cloud-deployed observability platforms account for the dominant share of approximately 68.9% of the cloud observability market in 2025, reflecting enterprise preference for SaaS delivery models due to their elastic scalability, zero infrastructure management, and continuous feature updates."
+        },
+        {
+          "title": "Observability Market Size, Report, Share & Competitive ...",
+          "url": "https://www.mordorintelligence.com/industry-reports/observability-market",
+          "snippet": "Sep 11, 2026 \u00b7 By deployment mode, Cloud/SaaS captured 68.40% of the observability market share in 2025, while Hybrid is expected to expand at a 20.12% CAGR. By enterprise size, Large Enterprises accounted for 62.35% of the observability market size in 2025, yet SMEs are forecast to grow at a 17.04% CAGR."
+        },
+        {
+          "title": "Observability Market Size, Share & Forecast Report 2025 to ...Observability Platform Market Size, Competitors & ForecastObservability Tools Global Market Insights 2025, Analysis and ...Observability Tools and Platforms Market Report 2026- 2031 ...Observability Market Size, Share & Trends | $13.5 Bn by 2034",
+          "url": "https://dataintelo.com/report/observability-market",
+          "snippet": "The Cloud deployment mode dominated the observability market with a revenue share of 67.8% in 2025, a dominance that is expected to intensify further over the forecast period as SaaS-delivered observability becomes the default deployment architecture for enterprises of all sizes. The report on the global observability platform market provides a holistic analysis, market size and forecast, trends, growth drivers, and challenges, as well as vendor analysis covering around 25 vendors. The market is expected to expand at a CAGR ranging from 17% to 20% over the forecast period, driven by the surge "
+        },
+        {
+          "title": "Observability Platform Market Size, Competitors & Forecast",
+          "url": "https://www.researchandmarkets.com/report/observability-platform",
+          "snippet": "The report on the global observability platform market provides a holistic analysis, market size and forecast, trends, growth drivers, and challenges, as well as vendor analysis covering around 25 vendors."
+        },
+        {
+          "title": "Observability Tools Global Market Insights 2025, Analysis and ...",
+          "url": "https://www.researchandmarkets.com/reports/6051813/observability-tools-global-market-insights",
+          "snippet": "The market is expected to expand at a CAGR ranging from 17% to 20% over the forecast period, driven by the surge in cloud adoption, digital transformation initiatives, and the increasing need for data-driven decision-making across industries."
+        },
+        {
+          "title": "Datadog Annual Report 2025 - SEC.gov",
+          "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026028194/dd_annualxreportx2025.pdf",
+          "snippet": "If we are unable to attract new customers, our business, financial condition and results of operations will be adversely affected. Failure to effectively develop and expand our sales and marketing capabilities could harm our ability to increase our customer base and achieve broader market acceptance of our products."
+        },
+        {
+          "title": "Datadog (DDOG) Lawsuits & Legal Proceedings (2019-2025 10-K ...",
+          "url": "https://app.edgar.tools/companies/DDOG/disclosures/commitments-contingencies",
+          "snippet": "Feb 18, 2026 \u00b7 For the years ended December 31, 2025, 2024, and 2023, the Company incurred expense of $9.3 million, $8.5 million, and $6.3 million for matching contributions, respectively."
+        },
+        {
+          "title": "Datadog - 10-K annual report 2025 - CompaniesMarketCap.com",
+          "url": "https://companiesmarketcap.com/datadog/sec-reports-10k/0001628280-26-008819/",
+          "snippet": "Datadog, Inc. is an American software company based in New York City. It provides a cloud-based observability platform, sold by subscription, that monitors servers, databases, applications and networks for engineering teams, along with security and product analytics tools."
+        },
+        {
+          "title": "Risk Diff - Datadog Inc. 10-K Risk Factor Changes 2026 vs 2025",
+          "url": "https://riskdiff.com/ddog/2026-vs-2025/",
+          "snippet": "In addition, many of our employees work remotely and utilize network connections, computers and devices outside our premises or network, which may pose additional data security risks (including, for example, the increasing number of phishing and malicious emails we continue to receive)."
+        },
+        {
+          "title": "Datadog Annual Report 2025",
+          "url": "https://stocklight.com/stocks/us/nasdaq-ddog/datadog/annual-reports/nasdaq-ddog-2025-10K-25643433.pdf",
+          "snippet": "You should consider carefully the risks and uncertainties described below, in addition to other information contained in this Annual Report on Form 10-K, including our consolidated financial statements and related notes."
+        }
+      ],
+      "revenue_finding": 0,
+      "coverage_gaps": [],
+      "research_stats": {
+        "searches": 5,
+        "searches_empty": 0,
+        "pages_read": 3,
+        "follow_up": false,
+        "follow_up_found": false
+      }
+    },
+    "Braze Q4 2025": {
+      "findings": [
+        {
+          "claim": "Braze's total revenue for fiscal Q4 2025 (three months ended January 31, 2025; Braze's fiscal year ends January 31) was $160.4 million, up 22.5% year over year from $130.96 million in fiscal Q4 2024.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "claim": "Braze's fiscal 2025 full-year revenue (year ended January 31, 2025) was $593.41 million, up 25.8% from $471.80 million in fiscal 2024, and the company reported 26% revenue growth for the year.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            0,
+            4
+          ]
+        },
+        {
+          "claim": "Fiscal Q4 2025 GAAP gross profit was $111.09 million, with GAAP gross margin of 69.3%, up 2.1 percentage points from 67.2% in fiscal Q4 2024.",
+          "topic": "financials",
+          "confidence": "medium",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "Fiscal Q4 2025 non-GAAP gross profit was $112 million, a non-GAAP gross margin of 69.9%, versus 67.9% in fiscal Q4 2024; this non-GAAP measure differs from the GAAP margin of 69.3% for the same quarter.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Fiscal Q4 2025 GAAP operating loss was $21.56 million, against $32.29 million in fiscal Q4 2024, and the net loss for the quarter was $17.19 million, compared with $28.28 million a year earlier.",
+          "topic": "financials",
+          "confidence": "medium",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "Fiscal Q4 2025 operating cash flow was $17.08 million, up from $3.82 million in fiscal Q4 2024.",
+          "topic": "financials",
+          "confidence": "medium",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "Braze's remaining performance obligation was $793 million at January 31, 2025, up 24% year over year and 11% sequentially, and current RPO was $505 million, up 23% year over year.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2,
+            4
+          ]
+        },
+        {
+          "claim": "Braze had 2,296 customers as of January 31, 2025, up from 2,044 a year earlier.",
+          "topic": "customers",
+          "confidence": "high",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "Revenue from outside the U.S. contributed 45% of Braze's total revenue in fiscal Q4 2025, up from 44% in fiscal Q4 2024.",
+          "topic": "geography",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Non-GAAP sales and marketing expense was $60 million, or 37% of revenue, in fiscal Q4 2025, compared with $55 million, or 42% of revenue, in fiscal Q4 2024.",
+          "topic": "operating expenses",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Cash, cash equivalents and marketable securities totaled $514.0 million at January 31, 2025.",
+          "topic": "balance sheet",
+          "confidence": "high",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "Dollar-based net retention was 111% across all customers and 114% for large customers, as stated on the fiscal Q4 2025 earnings call.",
+          "topic": "customers",
+          "confidence": "medium",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Braze guided fiscal 2026 total revenue to $686 million to $691 million, about 16% year-over-year growth at the midpoint; this is forward guidance and not Q4 2025 actual revenue.",
+          "topic": "guidance",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Braze announced with its fiscal 2025 results on March 27, 2025 that it agreed to acquire OfferFit, a modern AI decisioning company.",
+          "topic": "corporate",
+          "confidence": "high",
+          "source_ids": [
+            0
+          ]
+        },
+        {
+          "claim": "Verified Market Research values the customer engagement platform market at $21.84 billion in 2025, forecast to reach $36.74 billion by 2033 at an 11.0% CAGR; a separate Emergen Research estimate puts the broader customer engagement solutions market at $25.60 billion in 2025, reflecting different market definitions.",
+          "topic": "market",
+          "confidence": "medium",
+          "source_ids": [
+            18,
+            19
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Braze Reports Fiscal Year and Fourth Quarter 2025 Results",
+          "url": "https://investors.braze.com/news/news-details/2025/Braze-Reports-Fiscal-Year-and-Fourth-Quarter-2025-Results/default.aspx",
+          "snippet": "Mar 27, 2025 \u00b7 Delivers 26% revenue growth and strong operating leverage in fiscal 2025 Introduces first quarter and full year fiscal 2026 guidance Furthers agentic AI innovation with agreement to acquire OfferFit, a modern AI decisioning company Braze (Nasdaq: BRZE) the leading customer engagement platform that empowers brands to Be Absolutely Engaging\u2122, today announced results for its fiscal year ended ..."
+        },
+        {
+          "title": "2025.01.31 - Braze, Inc. - Q4'25 Earnings Presentation",
+          "url": "https://s25.q4cdn.com/307167611/files/doc_financials/2025/q4/2025-01-31-Braze-Inc-Q4-FY-25-Earnings-Presentation-FINAL.pdf",
+          "snippet": "Jan 31, 2025 \u00b7 Braze has not reconciled its guidance as to non-GAAP operating income (loss), non-GAAP net income or non-GAAP net income per share to their most directly comparable GAAP measure as a result of uncertainty regarding, and the potential variability of, reconciling items such as stock-based compensation expense specific to equity compensation ..."
+        },
+        {
+          "title": "Braze (BRZE) Q4 2025 Earnings Call Transcript & Audio",
+          "url": "https://stockanalysis.com/stocks/brze/transcripts/257676-q4-2025/",
+          "snippet": "Mar 27, 2025 \u00b7 We delivered strong fourth quarter results, generating $160.4 million of revenue, up 22% year-over-year and 5% from the prior quarter, again demonstrating the high ROI and long-term value of the Braze customer engagement platform, along with the strong execution of our teams around the world."
+        },
+        {
+          "title": "Braze (BRZE) Q4 2025 Earnings Results & Call Transcript",
+          "url": "https://www.marketbeat.com/earnings/reports/2025-3-27-braze-inc-stock/",
+          "snippet": "Mar 27, 2025 \u00b7 Braze beat analyst expectations on both earnings and revenue in its Q4 2025 results, released March 27, 2025. The company reported EPS of $0.12 versus the $0.05 consensus estimate, while revenue of $160.40 million topped the $155.72 million estimate by $4.68 million."
+        },
+        {
+          "title": "Braze, Inc. (BRZE) Q4 FY2025 Earnings | SaaS Valuation",
+          "url": "https://www.saasvaluation.io/company/braze/earnings/q4-fy2025",
+          "snippet": "Braze, Inc. Q4 FY2025 earnings: Summary, reported figures, guidance, risks and SaaS KPIs. Revenue $160.4M."
+        },
+        {
+          "title": "2025 Braze year in review",
+          "url": "https://www.braze.com/resources/articles/braze-2025-year-in-review",
+          "snippet": "Dec 17, 2025 \u00b7 In 2025, Braze launched new features and capabilities, won industry awards, and fueled impressive growth for our customers. Here are our major launches, milestones, and achievements."
+        },
+        {
+          "title": "Braze Rewrites the Rules of Customer Engagement with Newest ...",
+          "url": "https://www.braze.com/press-releases/braze-forge-2025-ai-product-launch",
+          "snippet": "Sep 30, 2025 \u00b7 LAS VEGAS, September 30, 2025 \u2014 Braze (Nasdaq: BRZE), the leading customer engagement platform that empowers brands to Be Absolutely Engaging\u2122, is redefining customer engagement with the release of breakthrough BrazeAI\u2122 products announced today at its annual conference, Forge 2025."
+        },
+        {
+          "title": "AI Decisioning Enters Customer Engagement: Braze Forge 2025 ...",
+          "url": "https://martechedition.com/articles/ai-decisioning-enters-customer-engagement-braze-forge-2025-redefines-how-marketers-orchestrate-experiences/",
+          "snippet": "Aug 10, 2026 \u00b7 Customer engagement platforms crossed a critical threshold on September 30, 2025, when Braze unveiled its BrazeAI product suite at the Forge 2025 conference in Las Vegas."
+        },
+        {
+          "title": "Braze | Braze Unveils Powerful New Features to Supercharge ...",
+          "url": "https://investors.braze.com/news/news-details/2025/Braze-Unveils-Powerful-New-Features-to-Supercharge-Creativity-and-Help-Marketers-Build-Personalized-Real-time-Experiences-Across-Channels/default.aspx",
+          "snippet": "Sep 30, 2025 \u00b7 From Zero-copy Canvas Triggers to WhatsApp Commerce, Flows and Carousels to enhancements to RCS for Business, these new features empower marketers to launch dynamic, cross-channel campaigns with less friction, greater scale, and higher impact. The industry is at a crossroads."
+        },
+        {
+          "title": "Braze Launches New Shopify Partnership and eCommerce Features",
+          "url": "https://investors.braze.com/news/news-details/2025/Braze-Launches-New-Shopify-Partnership-and-eCommerce-Features/default.aspx",
+          "snippet": "Mar 18, 2025 \u00b7 The new Braze and Shopify strategic partnership enables enterprise brands to create seamless, personalized customer journeys by combining Shopify\u2019s eCommerce capabilities with Braze\u2019s real-time engagement platform \u2014supporting higher conversions, retention, and lifetime value."
+        },
+        {
+          "title": "Braze vs Salesforce: A Buyer\u2019s Comparison | Braze",
+          "url": "https://www.braze.com/resources/articles/braze-vs-salesforce-comparison",
+          "snippet": "Feb 19, 2026 \u00b7 Compare Braze vs Salesforce on real-time personalization, mobile engagement, journey orchestration, and TCO to choose the right fit."
+        },
+        {
+          "title": "Braze vs Salesforce 2026 | Gartner Peer Insights",
+          "url": "https://www.gartner.com/reviews/market/mobile-marketing-platforms/compare/braze-vs-salesforce",
+          "snippet": "Compare Braze vs Salesforce based on verified reviews from real users in the Mobile Marketing Platforms market, and find the best fit for your organization."
+        },
+        {
+          "title": "Braze vs. Salesforce Marketing Cloud Comparison (2026) | MoEngage",
+          "url": "https://www.moengage.com/blog/braze-vs-salesforce-marketing-cloud-comparison/",
+          "snippet": "Nov 2, 2026 \u00b7 Evaluating Braze vs. Salesforce Marketing Cloud for customer engagement? Compare their strengths, trade-offs, and pricing before making your shortlist."
+        },
+        {
+          "title": "Braze vs Salesforce Marketing Cloud, Compared for 2026",
+          "url": "https://www.zigment.ai/blog/braze-vs-salesforce-marketing-cloud",
+          "snippet": "Oct 31, 2026 \u00b7 Braze vs Salesforce Marketing Cloud compared on data model, AI, pricing models and implementation, with a decision framework for enterprise teams in 2026."
+        },
+        {
+          "title": "Braze vs. Salesforce Marketing Cloud: 2026 Comparison",
+          "url": "https://www.softwareadvice.com/email-marketing/appboy-profile/vs/salesforce-socialcrm/",
+          "snippet": "Sep 16, 2026 \u00b7 Braze vs Salesforce Marketing Cloud - See how these products stack up against each other with real user reviews, product feature comparisons and screenshots. Find out which one is best for your organization."
+        },
+        {
+          "title": "Customer Engagement Solution Market Outlook 2025-2034: Market ...",
+          "url": "https://www.researchandmarkets.com/reports/6187966/customer-engagement-solution-market-outlook",
+          "snippet": "The customer engagement solution market is poised for further growth as emerging technologies reshape how businesses interact with their customers. The rise of conversational AI, augmented reality (AR), and virtual reality (VR) will open new avenues for immersive and interactive engagement."
+        },
+        {
+          "title": "Customer Engagement Solutions Market Report: Size, Growth ...Customer Service Software Market Outlook 2025-2034: Market ...Customer Engagement Solutions Market Size, Share & Trends ...Customer Engagement Platform Market Report: Size, Growth ...Customer Engagement Software Market Size & Share & Trends ...2025 Customer Engagement Trends - Twilio",
+          "url": "https://www.verifiedmarketresearch.com/product/customer-engagement-solutions-market/",
+          "snippet": "The increasing emphasis on personalized customer experiences is propelling the adoption of customer engagement solutions. Thus, the COVID-19 pandemic has accelerated digital transformation, prompting businesses to enhance their online engagement capabilities to meet evolving customer expectations is driving the market size surpass USD 21.67 Billion... See full list on verifiedmarketresearch.com Will Rise in Adoption of Customer Relationship Management (CRM) Systems Drive Customer Engagement Solutions Market? Customer Relationship Management (CRM) systems are a critical component driving the do"
+        },
+        {
+          "title": "Customer Service Software Market Outlook 2025-2034: Market ...Customer Engagement Solutions Market Size, Share & Trends ...Customer Engagement Platform Market Report: Size, Growth ...Customer Engagement Software Market Size & Share & Trends ...2025 Customer Engagement Trends - Twilio",
+          "url": "https://www.researchandmarkets.com/reports/6186887/customer-service-software-market-outlook",
+          "snippet": "The customer service software market is poised for further innovation. The increasing use of conversational AI and natural language processing (NLP) will enhance self-service options, allowing customers to resolve many issues without direct human intervention. Jul 28, 2026 \u00b7 The global Customer Engagement Solutions market size was USD 25.60 Billion in 2025 and is expected to register a revenue CAGR of 11.4% during the forecast period. Customer Engagement Platform Market was valued at $21.84 Bn in 2025 and is forecast to reach $36.74 Bn by 2033, reflecting a 11.0% CAGR, according to analysis by"
+        },
+        {
+          "title": "Customer Engagement Solutions Market Size, Share & Trends ...",
+          "url": "https://www.emergenresearch.com/industry-report/customer-engagement-solutions-market",
+          "snippet": "Jul 28, 2026 \u00b7 The global Customer Engagement Solutions market size was USD 25.60 Billion in 2025 and is expected to register a revenue CAGR of 11.4% during the forecast period."
+        },
+        {
+          "title": "Customer Engagement Platform Market Report: Size, Growth ...",
+          "url": "https://www.verifiedmarketresearch.com/product/customer-engagement-platform-market/",
+          "snippet": "Customer Engagement Platform Market was valued at $21.84 Bn in 2025 and is forecast to reach $36.74 Bn by 2033, reflecting a 11.0% CAGR, according to analysis by Verified Market Research\u00ae."
+        },
+        {
+          "title": "Braze | Financials - Annual reports",
+          "url": "https://investors.braze.com/financials/annual-reports/default.aspx",
+          "snippet": "+1 609-964-0585. ir@braze.com. Error: Email address is required."
+        },
+        {
+          "title": "Braze Annual Report 2025",
+          "url": "https://stocklight.com/stocks/us/nasdaq-brze/braze/annual-reports/nasdaq-brze-2025-10K-25788892.pdf",
+          "snippet": "The outcome of the events described in these forward-looking statements is subject to risks, uncertainties and other factors described in the section titled \u201cRisk Factors\u201d and elsewhere in this Annual Report on Form 10-K."
+        },
+        {
+          "title": "Braze, Inc. 2025 filings \u2014 annual reports & disclosures",
+          "url": "https://financialfilings.com/companies/braze-inc/2025/",
+          "snippet": "All 127 regulatory filings released by Braze, Inc. in 2025 \u2014 annual reports, quarterly results, ad-hoc disclosures, and corporate notices, sourced directly from the official regulator."
+        },
+        {
+          "title": "Braze, Inc. - 10K - Annual Report - March 31, 2025 - Fintel",
+          "url": "https://fintel.io/doc/sec-braze-inc-1676238-10k-2025-march-31-20178-1440",
+          "snippet": "The outcome of the events described in these forward-looking statements is subject to risks, uncertainties and other factors described in the section titled \u201cRisk Factors\u201d and elsewhere in this Annual Report on Form 10-K. Moreover, we operate in a very competitive and rapidly changing environment."
+        },
+        {
+          "title": "Braze | Financials - SEC filings",
+          "url": "https://investors.braze.com/financials/sec-filings/default.aspx",
+          "snippet": "Nov 23, 2026 \u00b7 SEC filings Select Year:"
+        }
+      ],
+      "revenue_finding": 0,
+      "coverage_gaps": [],
+      "research_stats": {
+        "searches": 5,
+        "searches_empty": 0,
+        "pages_read": 3,
+        "follow_up": false,
+        "follow_up_found": false
+      }
+    }
+  }
+}
