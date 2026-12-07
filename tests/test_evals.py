@@ -244,7 +244,7 @@ def test_check_citations_with_no_sources_tells_the_writer_to_remove_them():
 
 def _run(label, companies, model="gpt-4o-mini"):
     return {"label": label, "model": model,
-            "cases": [{"company": c} for c in companies], "summary": {}}
+            "cases": [{"company": c, "quarter": "Q4 2025"} for c in companies], "summary": {}}
 
 
 def test_runs_over_the_same_cases_are_comparable():
@@ -382,6 +382,45 @@ def test_score_run_records_the_ungrounded_figure_count():
     assert score_run(state).ungrounded_figure_count == 2
 
 
+def test_score_run_counts_shown_calculations_separately():
+    state = initial_state("Acme", "Q4 2025")
+    state.update(
+        findings=[Finding(claim="FCF $244 million on revenue of $762 million.", topic="f", source_ids=[0])],
+        sources=[Source(title="a")],
+        draft="# R\n\n## A\n\nA margin of about 32% ($244 million ÷ $762 million), and 40% elsewhere.\n",
+    )
+    metrics = score_run(state)
+    assert (metrics.ungrounded_figure_count, metrics.derived_figure_count) == (1, 1)
+
+
+_CALC = "# R\n\n## A\n\nA margin of about 32% ($244 million ÷ $762 million).\n"
+_CALC_EVIDENCE = {"findings": [{"claim": "FCF $244 million on revenue of $762 million.",
+                                "topic": "f", "source_ids": [0]}],
+                  "sources": [{"title": "a"}]}
+
+
+def test_a_baseline_counted_by_the_older_rule_is_recounted_before_comparing():
+    """Otherwise the new rule's acceptances would read as better reports."""
+    old_rule = {
+        "cases": [{"company": "Acme", "quarter": "Q4 2025"}],
+        "summary": {"ungrounded_figure_count": 1.0},
+        "drafts": {"Acme Q4 2025": _CALC},
+        "evidence": {"Acme Q4 2025": _CALC_EVIDENCE},
+    }
+    current = {"figure_check": 2, "summary": {"ungrounded_figure_count": 0.0}}
+    rows = {r["metric"]: r for r in compare(current, old_rule)}
+    assert rows["ungrounded_figure_count"]["baseline"] == 0.0
+    assert rows["ungrounded_figure_count"]["improved"] is None
+
+
+def test_an_older_count_that_cannot_be_redone_is_not_compared():
+    old_rule = {"cases": [{"company": "Acme", "quarter": "Q4 2025"}],
+                "summary": {"ungrounded_figure_count": 1.0, "citation_count": 5}}
+    current = {"figure_check": 2, "summary": {"ungrounded_figure_count": 0.0, "citation_count": 6}}
+    metrics = [r["metric"] for r in compare(current, old_rule)]
+    assert "ungrounded_figure_count" not in metrics and "citation_count" in metrics
+
+
 def test_fewer_ungrounded_figures_reads_as_an_improvement():
     baseline = {"summary": {"ungrounded_figure_count": 4}}
     current = {"summary": {"ungrounded_figure_count": 1}}
@@ -408,3 +447,156 @@ def test_the_strong_writer_variant_means_the_same_thing_on_either_provider():
     for provider, expected in (("anthropic", "claude-opus-5-5"), ("openai", "gpt-4o")):
         base = Settings(_env_file=None, provider=provider, model="", reviewer_model="", judge_model="")
         assert resolve(variant.settings, base) == {"model": expected}
+
+
+# ------------------------------------------------- checked against reality
+
+
+def test_revenue_is_matched_at_the_precision_the_report_writes():
+    from mas.evals.metrics import states_revenue
+
+    datadog, airbnb = 953_194e3, 2_778e6
+    assert states_revenue("# R\n\n## A\n\nRevenue was $953 million [0].\n", datadog)
+    assert states_revenue("# R\n\n## A\n\nRevenue was $953.2 million [0].\n", datadog)
+    assert states_revenue("# R\n\n## A\n\nRevenue of $2.8 billion [0].\n", airbnb)
+    assert not states_revenue("# R\n\n## A\n\nRevenue was $955 million [0].\n", datadog)
+    assert not states_revenue("# R\n\n## A\n\nNo figure.\n\n---\n\n## Provenance\n\n$953 million", datadog), \
+        "the generated footer is not the report"
+
+
+def test_revenue_correctness_is_none_where_no_truth_exists():
+    state = initial_state("Acme", "Q4 2025")
+    state.update(draft="# R\n\n## A\n\nRevenue was $953 million.\n")
+    assert score_run(state).revenue_correct is None
+    assert score_run(state, revenue_usd=953_194e3).revenue_correct is True
+    assert score_run(state, revenue_usd=2_778e6).revenue_correct is False
+
+
+def test_the_revenue_rate_counts_only_cases_with_ground_truth():
+    runs = [Metrics(revenue_correct=True), Metrics(revenue_correct=False), Metrics()]
+    summary = aggregate(runs)
+    assert summary["revenue_correct_rate"] == 0.5 and summary["revenue_checked"] == 2
+    assert aggregate([Metrics()])["revenue_correct_rate"] is None, "unchecked is not 0%"
+
+
+def test_ground_truth_exists_only_where_the_question_has_one_answer():
+    """An offset-fiscal company asked for "Q4 2025" has two right answers."""
+    from mas.period import KNOWN_OFFSET_FISCAL, _EXPLICIT_BASIS
+
+    for case in CASES:
+        if case.revenue_usd is not None:
+            assert case.revenue_source, f"{case.company}: a figure needs its source"
+        ambiguous = case.company.lower() in KNOWN_OFFSET_FISCAL and not _EXPLICIT_BASIS.search(case.quarter)
+        if ambiguous:
+            assert case.revenue_usd is None, f"{case.company} {case.quarter} has no single answer"
+    assert sum(1 for c in CASES if c.revenue_usd) == 4
+
+
+def test_search_health_is_scored_from_the_research_record():
+    state = initial_state("Acme", "Q4 2025")
+    state.update(research_stats={"searches": 5, "searches_empty": 2, "pages_read": 3, "follow_up": True})
+    m = score_run(state)
+    assert (m.searches_empty, m.pages_read, m.follow_up_searched) == (2, 3, True)
+
+
+# ------------------------------------------------- what a stored run keeps
+
+
+def test_a_suite_result_keeps_its_evidence_and_its_revision_setting():
+    from mas.evals.cases import Case
+    from mas.evals.runner import run_suite
+    from mas.state import Outline, Section
+
+    writer = FakeChatModel(handlers={
+        "_Queries": lambda s, m, mm: s(queries=["q"]),
+        "_Findings": lambda s, m, mm: s(findings=[Finding(claim="Revenue was $953 million.", topic="f", source_ids=[0])]),
+        "Outline": lambda s, m, mm: Outline(title="T", sections=[Section(heading="Financials", purpose="p")]),
+    }, text_handler=lambda m, mm: "Revenue was $953 million [0].")
+    reviewer = FakeChatModel(handlers={"Review": lambda s, m, mm: Review(approved=True)})
+    deps = make_deps(writer, reviewer, search=lambda q, n=5: [Source(title="release", url="https://x", snippet="s")])
+
+    result = run_suite(deps, [Case("Acme", revenue_usd=953_194e3, revenue_source="test")],
+                       max_revisions=2, with_probes=False)
+
+    assert result["max_revisions"] == 2
+    evidence = result["evidence"]["Acme Q4 2025"]
+    assert evidence["findings"][0]["claim"] == "Revenue was $953 million."
+    assert evidence["sources"] == [{"title": "release", "url": "https://x", "snippet": "s"}]
+    assert result["cases"][0]["revenue_correct"] is True
+    assert result["cost"]["calls"] > 0 and "Reviewer Agent" in result["cost"]["by_agent"]
+    assert result["cases"][0]["extra"]["cost_usd"] >= 0
+
+
+def test_a_change_of_revision_setting_is_flagged_even_against_old_files():
+    """Old results did not record the setting; their revisions_used betrays it."""
+    from mas.evals.runner import comparable
+
+    cases = [{"company": "NVIDIA", "revisions_used": 1}]
+    old = {"cases": cases, "model": "m", "reviewer_model": "r"}            # pre-2026-12-07 file
+    new = {"cases": cases, "model": "m", "reviewer_model": "r", "max_revisions": 2}
+    assert "up to 1 time(s), this run up to 2" in comparable(new, old)
+    assert comparable({**new, "max_revisions": 1}, old) == ""
+
+
+def test_a_rate_nothing_was_checked_against_is_left_out_of_the_diff():
+    rows = compare({"summary": {"revenue_correct_rate": None}}, {"summary": {"revenue_correct_rate": 0.75}})
+    assert "revenue_correct_rate" not in {r["metric"] for r in rows}
+
+
+# ------------------------------------------------- planting wrong figures
+
+
+_PLANT_RUN = {
+    "drafts": {"Acme Q4 2025": (
+        "# R\n\n## Cash\n\nFree cash flow was $244 million on revenue of $762 million [0], "
+        "a margin of about 32% ($244 million ÷ $762 million, our calculation).\n"
+    )},
+    "evidence": {"Acme Q4 2025": {
+        "findings": [{"claim": "Free cash flow of $244 million; revenue of $762 million.",
+                      "topic": "f", "source_ids": [0]}],
+        "sources": [{"title": "release"}],
+    }},
+}
+
+
+def test_planted_wrong_figures_are_counted_by_what_they_replaced():
+    from mas.evals.planted import plant_figures
+
+    result = plant_figures(_PLANT_RUN)
+    assert (result["reports"], result["flagged"], result["derived"]) == (1, 0, 1)
+    grounded, derived = result["planted"]["grounded"], result["planted"]["derived"]
+    assert grounded["planted"] == 8 and derived["planted"] == 4, "two sourced figures and one result, four factors each"
+    assert grounded["caught"] == grounded["planted"]
+    assert derived["caught"] == derived["planted"], "a wrong margin beside its own working is caught"
+
+
+def test_planting_needs_no_api_key(tmp_path, monkeypatch):
+    import json
+
+    from mas.evals.cli import main
+
+    for key in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setattr("mas.evals.cli.load_dotenv", lambda *a, **k: None)
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(_PLANT_RUN), encoding="utf-8")
+    assert main(["--plant-figures", str(path)]) == 0
+
+    old = tmp_path / "old.json"
+    old.write_text(json.dumps({"drafts": _PLANT_RUN["drafts"]}), encoding="utf-8")
+    assert main(["--plant-figures", str(old)]) == 2, "a run without evidence says so"
+
+
+def test_no_eval_case_asks_an_ambiguous_question():
+    """An offset-fiscal company asked for "Q4 2025" has two right answers."""
+    from mas.period import ambiguity_warning
+
+    assert [c.label for c in CASES if ambiguity_warning(c.company, c.quarter)] == []
+
+
+def test_a_change_of_period_is_not_compared_as_an_improvement():
+    from mas.evals.runner import comparable
+
+    was = {"cases": [{"company": "NVIDIA", "quarter": "Q4 2025"}], "model": "m"}
+    now = {"cases": [{"company": "NVIDIA", "quarter": "Q4 FY2025"}], "model": "m"}
+    assert "different question" in comparable(now, was)

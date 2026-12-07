@@ -191,8 +191,9 @@ def build_server(
                 "FY2024", "H1 2025". The year is required.
             access_code: The server's code, when the access mode requires one.
             focus: Optional angle to emphasise, e.g. "AI product revenue".
-            max_revisions: Reviewer-to-Writer loops before publishing.
-                Defaults to the server's setting. More does not mean better.
+            max_revisions: Complete drafts the Reviewer sees before publishing;
+                2 means one revision round. Defaults to the server's setting.
+                More does not mean better.
         """
         args = {"company": company, "quarter": quarter, "focus": focus,
                 "max_revisions": max_revisions, "access_code": access_code}

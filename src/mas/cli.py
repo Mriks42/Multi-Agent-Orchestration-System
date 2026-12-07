@@ -57,7 +57,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--model", help="Override the drafting model")
     parser.add_argument("--reviewer-model", help="Override the reviewing model")
     parser.add_argument(
-        "--max-revisions", type=int, help="Reviewer -> Writer loops allowed before publishing"
+        "--max-revisions", type=int,
+        help="Complete drafts the Reviewer sees before publishing (default 2: one revision "
+             "round). 1 publishes the first draft with its objections unfixed.",
     )
     parser.add_argument(
         "--no-search", action="store_true", help="Skip web search; rely on model knowledge only"
@@ -96,8 +98,12 @@ def _summarise(state: ReportState) -> None:
     console.print()
     if review is None:
         return
+    gaps = state.get("coverage_gaps") or []
     if review.approved:
         console.print("[bold green]Reviewer approved the report.[/bold green]")
+    elif not review.issues:
+        console.print("[bold yellow]Not approved[/bold yellow] — the report is incomplete."
+                      if gaps else "[bold yellow]Not approved.[/bold yellow]")
     else:
         console.print(
             f"[bold yellow]Published with {len(review.issues)} unresolved issue(s)[/bold yellow] "
@@ -110,6 +116,8 @@ def _summarise(state: ReportState) -> None:
         # dropped -- every run printed its issues with no severity at all.
         detail = escape(f"[{issue.severity}] {issue.section or 'report'}: {issue.problem}")
         console.print(f"  [yellow]![/yellow] {detail}")
+    for gap in gaps:
+        console.print(f"  [bold red]Incomplete:[/bold red] {escape(gap)}")
     if review.summary:
         console.print(f"\n[dim]{escape(review.summary)}[/dim]")
 
@@ -203,7 +211,8 @@ def main(argv: list[str] | None = None) -> int:
     console.print(
         f"[bold]Market research report[/bold]: {args.company} — {args.quarter}\n"
         f"[dim]draft model {settings.model} | review model {settings.reviewer_model} | "
-        f"up to {settings.max_revisions} revision(s)[/dim]\n"
+        f"up to {settings.max_revisions} review(s), "
+        f"{max(settings.max_revisions - 1, 0)} revision round(s)[/dim]\n"
     )
 
     tid = None

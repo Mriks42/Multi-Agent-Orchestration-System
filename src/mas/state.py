@@ -127,6 +127,14 @@ class ReportState(TypedDict, total=False):
     # Research Agent
     sources: list[Source]
     findings: list[Finding]
+    revenue_finding: int | None
+    """Index of the sourced finding stating the period's revenue, if any."""
+    research_stats: dict
+    """How the search went: searches run and empty, pages read, follow-up."""
+    coverage_gaps: list[str]
+    """What research could not establish that the report must have. A gap
+    blocks approval: a report that cannot answer the basic question about its
+    period is not finished, however accurate the rest of it is."""
 
     # Planning Agent
     outline: Outline

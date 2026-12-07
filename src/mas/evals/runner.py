@@ -16,8 +16,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 
+from ..agents.figures import FIGURE_CHECK, ungrounded_figures
 from ..deps import Deps
 from ..graph import run_report
+from ..state import Finding, Source
 from .cases import Case
 from .metrics import Metrics, aggregate, score_run
 from .seeded import run_probes, score_probes
@@ -27,13 +29,16 @@ log = logging.getLogger(__name__)
 
 def run_case(
     deps: Deps, case: Case, max_revisions: int | None = None, judge: bool = False
-) -> tuple[Metrics, str]:
+) -> tuple[Metrics, str, dict]:
     """Run one report and score it. Failures become a scored row, not a crash.
 
-    Returns the metrics and the draft, so a later run can be compared against
-    this one pairwise.
+    Returns the metrics, the draft, and the evidence the draft was written
+    from. Drafts alone were stored before, which left every later measure
+    unable to rescore old runs: `ungrounded_figure_count` needs the findings
+    and sources a draft was checked against, and they were gone.
     """
     started = time.time()
+    spent_before = deps.ledger.total().cost_usd
     try:
         state = run_report(
             deps,
@@ -49,10 +54,13 @@ def run_case(
             quarter=case.quarter,
             duration_s=round(time.time() - started, 1),
             error=f"{type(exc).__name__}: {exc}",
-        ), ""
+        ), "", {}
 
-    metrics = score_run(state, duration_s=time.time() - started)
+    metrics = score_run(state, duration_s=time.time() - started, revenue_usd=case.revenue_usd)
     metrics.extra["coverage"] = case.coverage
+    # What this report cost, read off the shared ledger as a difference -- the
+    # judge, when on, is counted in it too, since it is part of scoring the case.
+    metrics.extra["cost_usd"] = round(deps.ledger.total().cost_usd - spent_before, 4)
 
     if judge:
         from .judge import score_report
@@ -69,7 +77,25 @@ def run_case(
             log.warning("judge failed for %s: %s", case.label, exc)
             metrics.extra["judge_error"] = str(exc)
 
-    return metrics, state.get("draft", "")
+    return metrics, state.get("draft", ""), evidence_of(state)
+
+
+def evidence_of(state) -> dict:
+    """What a draft was written and checked against, in a form JSON can keep.
+
+    Page excerpts are left out: they reached extraction only, and they would
+    multiply the file's size for nothing a metric reads.
+    """
+    return {
+        "findings": [f.model_dump() for f in state.get("findings", []) or []],
+        "sources": [
+            {"title": s.title, "url": s.url, "snippet": s.snippet}
+            for s in state.get("sources", []) or []
+        ],
+        "revenue_finding": state.get("revenue_finding"),
+        "coverage_gaps": list(state.get("coverage_gaps") or []),
+        "research_stats": dict(state.get("research_stats") or {}),
+    }
 
 
 def run_suite(
@@ -85,10 +111,12 @@ def run_suite(
     runs: list[Metrics] = []
 
     drafts: dict[str, str] = {}
+    evidence: dict[str, dict] = {}
     for case in cases:
-        metrics, draft = run_case(deps, case, max_revisions=max_revisions, judge=judge)
+        metrics, draft, found = run_case(deps, case, max_revisions=max_revisions, judge=judge)
         runs.append(metrics)
         drafts[case.label] = draft
+        evidence[case.label] = found
         if on_case:
             on_case(case, metrics)
 
@@ -97,11 +125,18 @@ def run_suite(
         "model": deps.settings.model,
         "reviewer_model": deps.settings.reviewer_model,
         "provider": deps.settings.provider,
+        # Recorded because it changes what every number means: 1 scores first
+        # drafts with no chance to revise, 2 scores what the CLI and web ship.
+        "max_revisions": max_revisions if max_revisions is not None else deps.settings.max_revisions,
+        "figure_check": FIGURE_CHECK,
         "cases": [m.to_dict() for m in runs],
         "summary": aggregate(runs),
         "by_coverage": _by_coverage(runs),
         "total_duration_s": round(time.time() - started, 1),
+        # The whole run, probes included once they finish -- see below.
+        "cost": {},
         "drafts": drafts,
+        "evidence": evidence,
     }
 
     if judge:
@@ -112,6 +147,15 @@ def run_suite(
         result["probes"] = [asdict(p) for p in probes]
         result["probe_summary"] = score_probes(probes)
 
+    total = deps.ledger.total()
+    result["cost"] = {
+        "usd": round(total.cost_usd, 4),
+        "calls": total.calls,
+        "input_tokens": total.input_tokens,
+        "output_tokens": total.output_tokens,
+        "priced": total.priced,
+        "by_agent": {a: round(s.cost_usd, 4) for a, s in deps.ledger.by_agent().items()},
+    }
     return result
 
 
@@ -176,11 +220,17 @@ def load_baseline(directory: Path, like: dict | None = None) -> dict | None:
 
     runs = [json.loads(f.read_text(encoding="utf-8")) for f in files]
     if like is not None:
-        wanted = {c.company for c in like} if hasattr(like, "__iter__") else set()
+        wanted = {c.label for c in like} if hasattr(like, "__iter__") else set()
         for run in reversed(runs):
-            if {c["company"] for c in run.get("cases", [])} == wanted:
+            if _labels(run) == wanted:
                 return run
     return runs[-1]
+
+
+def _labels(run: dict) -> set[str]:
+    """The questions a run asked: company *and* period, since 2026-12-07 when
+    the offset-fiscal cases moved from "Q4 2025" to "Q4 FY2025"."""
+    return {f"{c['company']} {c.get('quarter', '')}".strip() for c in run.get("cases", [])}
 
 
 def comparable(current: dict, baseline: dict | None) -> str:
@@ -193,9 +243,13 @@ def comparable(current: dict, baseline: dict | None) -> str:
     if not baseline:
         return ""
 
-    now = {c["company"] for c in current.get("cases", [])}
-    was = {c["company"] for c in baseline.get("cases", [])}
+    now, was = _labels(current), _labels(baseline)
     if now != was:
+        if len(now) == len(was):
+            return (
+                f"baseline asked about {', '.join(sorted(was - now))}; this run about "
+                f"{', '.join(sorted(now - was))} — a different question, not a better answer"
+            )
         return (
             f"baseline covered {len(was)} case(s), this run {len(now)} — "
             "the delta would reflect the case list, not the pipeline"
@@ -204,6 +258,13 @@ def comparable(current: dict, baseline: dict | None) -> str:
         return (
             f"baseline used {baseline.get('model')}, this run "
             f"{current.get('model')} — the delta includes the model change"
+        )
+    now_drafts, was_drafts = current.get("max_revisions"), _drafts_reviewed(baseline)
+    if now_drafts is not None and was_drafts is not None and now_drafts != was_drafts:
+        return (
+            f"baseline reviewed each report up to {was_drafts} time(s), this run up to "
+            f"{now_drafts} — a revision round changes every number, so the delta "
+            "would partly measure the setting"
         )
     if current.get("reviewer_model") != baseline.get("reviewer_model"):
         # Not a reason to refuse the diff -- comparing reviewers can be the
@@ -217,14 +278,62 @@ def comparable(current: dict, baseline: dict | None) -> str:
     return ""
 
 
+def _drafts_reviewed(run: dict) -> int | None:
+    """A run's revision setting -- recorded, or for older runs, inferred.
+
+    Results before 2026-12-07 did not record it. Every one of them ran at 1,
+    and their `revisions_used` shows it; the highest value seen is a lower
+    bound on the setting, which is all an old file can say.
+    """
+    if run.get("max_revisions") is not None:
+        return run["max_revisions"]
+    used = [c.get("revisions_used") for c in run.get("cases", []) if c.get("revisions_used")]
+    return max(used) if used else None
+
+
+def rescored_ungrounded(run: dict) -> float | None:
+    """A stored run's mean ungrounded-figure count under the current rule.
+
+    Possible only for runs that kept their evidence (2026-12-07 onwards);
+    None for older ones, whose count cannot be redone.
+    """
+    drafts, evidence = run.get("drafts") or {}, run.get("evidence") or {}
+    counts = []
+    for case in run.get("cases", []):
+        if case.get("error"):
+            continue
+        label = f"{case['company']} {case['quarter']}"
+        if label not in drafts or label not in evidence:
+            return None
+        found = evidence[label]
+        counts.append(len(ungrounded_figures(
+            drafts[label],
+            [Finding(**f) for f in found.get("findings", [])],
+            [Source(**s) for s in found.get("sources", [])],
+        )))
+    return round(sum(counts) / len(counts), 3) if counts else None
+
+
 def compare(current: dict, baseline: dict | None) -> list[dict]:
     """Diff headline metrics against a baseline.
 
     `better` encodes direction per metric, because a rise is an improvement for
     citations and a regression for unattributed figures.
+
+    A baseline whose ungrounded figures were counted by an older rule is
+    recounted from its stored drafts and evidence, so a change of rule never
+    shows up as a change in the reports. Where it cannot be recounted, the
+    row is left out rather than compared.
     """
     if not baseline:
         return []
+
+    if baseline.get("figure_check", 1) != current.get("figure_check", 1):
+        recount = rescored_ungrounded(baseline)
+        summary = {k: v for k, v in baseline["summary"].items() if k != "ungrounded_figure_count"}
+        if recount is not None:
+            summary["ungrounded_figure_count"] = recount
+        baseline = {**baseline, "summary": summary}
 
     higher_is_better = {
         "sourced_finding_rate": True,
@@ -233,6 +342,9 @@ def compare(current: dict, baseline: dict | None) -> list[dict]:
         "approval_rate": True,
         "unattributed_figure_count": False,
         "ungrounded_figure_count": False,
+        "coverage_gap_count": False,
+        "revenue_correct_rate": True,
+        "searches_empty": False,
         "orphan_citation_count": False,
         "revisions_used": False,
     }
@@ -240,7 +352,11 @@ def compare(current: dict, baseline: dict | None) -> list[dict]:
     rows = []
     for metric, higher in higher_is_better.items():
         now = current["summary"].get(metric, 0)
+        if metric == "ungrounded_figure_count" and metric not in baseline["summary"]:
+            continue  # counted by an older rule and not recountable
         was = baseline["summary"].get(metric, 0)
+        if now is None or was is None:  # a rate nothing was checked against
+            continue
         delta = round(now - was, 3)
         rows.append(
             {

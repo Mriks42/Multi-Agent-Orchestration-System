@@ -25,23 +25,56 @@ class Case:
     firm.
     """
 
+    revenue_usd: float | None = None
+    """The company's actual total revenue for `quarter`, from its own filing.
+
+    Every other measure compares the report with its own findings, so a report
+    can state the wrong revenue consistently and score perfectly. This is the
+    one comparison against reality. None where the question has no single
+    answer -- see the note above CASES.
+    """
+
+    revenue_source: str = ""
+
     @property
     def label(self) -> str:
         return f"{self.company} {self.quarter}"
 
 
+# Ground-truth revenue, verified on 2026-12-07 against each company's own
+# release -- the income-statement table, not a headline or a news summary --
+# rather than recalled. Recall got Snowflake's fiscal year wrong in this
+# project once already.
+#
+# Only four cases carry it so far. NVIDIA, Microsoft, Snowflake, Zscaler and
+# Braze run offset fiscal years, and until 2026-12-07 they were asked for
+# "Q4 2025", which names two different quarters for them. Live runs paid for
+# it: NVIDIA's research decided it had no "Q4 2025" revenue while the report
+# stated fiscal Q4's $39.3 billion, and a Braze report called fiscal Q4 2026
+# "the following quarter". They now ask for Q4 FY2025 -- the reading every
+# stored report had already chosen -- so each has one right answer, which
+# ground truth can be added for once verified against the filings. Results
+# from before the change asked a different question; `comparable` says so.
+#
+# Confluent was acquired by IBM on 2026-03-17 and no longer reports. Its Q4
+# 2025 release (2026-02-10) predates the close, so this case still has an
+# answer; a later quarter would not.
 CASES: list[Case] = [
     # Well-covered public companies: earnings are published and indexed.
-    Case("NVIDIA", coverage="high"),
-    Case("Microsoft", coverage="high"),
-    Case("Shopify", coverage="high"),
-    Case("Datadog", coverage="high"),
-    Case("Snowflake", coverage="high"),
-    Case("Airbnb", coverage="high"),
+    Case("NVIDIA", quarter="Q4 FY2025", coverage="high"),
+    Case("Microsoft", quarter="Q4 FY2025", coverage="high"),
+    Case("Shopify", coverage="high", revenue_usd=3_672e6,
+         revenue_source="Shopify Q4 2025 investor press release, income statement (US$ millions)"),
+    Case("Datadog", coverage="high", revenue_usd=953_194e3,
+         revenue_source="Datadog Q4 FY2025 release, 2026-02, income statement (US$ thousands)"),
+    Case("Snowflake", quarter="Q4 FY2025", coverage="high"),
+    Case("Airbnb", coverage="high", revenue_usd=2_778e6,
+         revenue_source="Airbnb Q4 2025 shareholder letter, income statement (US$ millions)"),
     # Public but less saturated coverage.
-    Case("Zscaler", coverage="medium"),
-    Case("Confluent", coverage="medium"),
-    Case("Braze", coverage="medium"),
+    Case("Zscaler", quarter="Q4 FY2025", coverage="medium"),
+    Case("Confluent", coverage="medium", revenue_usd=314_819e3,
+         revenue_source="Confluent Q4 FY2025 release, 2026-02-10, income statement (US$ thousands)"),
+    Case("Braze", quarter="Q4 FY2025", coverage="medium"),
     # Private: no quarterly reporting exists, so honest output should be
     # heavily unsourced and hedged rather than confidently numeric.
     Case("Stripe", coverage="low"),

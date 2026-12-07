@@ -139,7 +139,7 @@ _REVIEW_CAVEAT = (
 )
 
 
-def review_footer(review) -> str:
+def review_footer(review, gaps=()) -> str:
     """Render the review verdict for publication.
 
     The report ships whether or not the Reviewer signed off -- the revision
@@ -162,6 +162,13 @@ def review_footer(review) -> str:
 
     if review.approved:
         parts.append("**Approved.** The Reviewer raised no blocking or major issues.")
+    elif not review.issues:
+        # Unapproved with nothing to fix happens for one reason worth naming:
+        # the report is incomplete in a way no revision could repair.
+        parts.append(
+            "**Not approved.** The Reviewer raised no issue the Writer could fix"
+            + (", but the report is incomplete." if gaps else ".")
+        )
     else:
         blockers = sum(1 for i in serious if i.severity == "blocker")
         parts.append(
@@ -178,11 +185,15 @@ def review_footer(review) -> str:
             for i in serious
         ]
 
+    if gaps:
+        parts += ["", "**Incomplete.** Research could not establish:", ""]
+        parts += [f"- {gap}" for gap in gaps]
+
     parts += ["", _REVIEW_CAVEAT]
     return "\n".join(parts)
 
 
-def stamp_review(draft: str, review) -> str:
+def stamp_review(draft: str, review, gaps=()) -> str:
     """Append the review verdict to a finished draft, exactly once.
 
     Applied after the graph rather than inside `assemble`, because assemble runs
@@ -193,7 +204,7 @@ def stamp_review(draft: str, review) -> str:
     """
     if not draft or REVIEW_HEADING in draft:
         return draft
-    return draft.rstrip() + "\n\n" + review_footer(review) + "\n"
+    return draft.rstrip() + "\n\n" + review_footer(review, gaps) + "\n"
 
 
 def _issues_for(heading: str, issues: list[Issue]) -> list[Issue]:

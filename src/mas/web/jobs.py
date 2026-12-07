@@ -257,7 +257,9 @@ def run_job(store: JobStore, job: Job, deps, max_revisions: int | None = None) -
         sourced=sum(1 for f in findings if f.source_ids),
         total_findings=len(findings),
         approved=bool(review and review.approved),
-        open_issues=[
+        # Gaps first: "this report cannot answer the basic question" outranks
+        # any single defect, and the page and the MCP caller both read this list.
+        open_issues=[f"[incomplete] {gap}" for gap in state.get("coverage_gaps") or []] + [
             f"[{i.severity}] {i.section or 'report'}: {i.problem}"
             for i in (review.issues if review and not review.approved else [])
         ],

@@ -1,8 +1,16 @@
 """Reviewer Agent: fact-checks the draft and decides whether it ships.
 
-It gets the findings as ground truth and the draft as the thing under test. Its
-verdict drives the one cycle in the graph: not approved sends the draft back to
-the Writer with actionable fixes attached.
+It gets the findings, and the text of the sources behind them, as the evidence;
+the draft is the thing under test. Its verdict drives the one cycle in the graph:
+not approved sends the draft back to the Writer with actionable fixes attached.
+
+A claim counts as supported when a finding backs it or when the source it cites
+states it. Findings alone were the bar until 2026-12-07, while the Writer was
+shown the same sources and told to cite them, and `check_figures` counted their
+text as evidence: two live runs spent major issues and blockers on details the
+cited source plainly stated -- objections the Writer could only answer by
+deleting a supported, cited fact. The evidence is still the research, never the
+Reviewer's own knowledge.
 """
 
 from __future__ import annotations
@@ -14,24 +22,28 @@ import re
 from ..deps import Deps
 from ..state import Issue, ReportState, Review
 from .base import ask, format_findings, format_sources, report_body, split_sections
-from .figures import check_figures
+from .figures import check_figures, extract_figures
 
 log = logging.getLogger(__name__)
 
 SYSTEM = (
     "You are a fact-checker and editor. You are adversarial about evidence: a "
-    "statement is unsupported unless the findings back it. You are specific about "
-    "fixes so the writer can act on them without guessing."
+    "statement is unsupported unless a finding backs it or the source it cites "
+    "states it. You are specific about fixes so the writer can act on them "
+    "without guessing."
 )
 
 PROMPT = """Company: {company} | Period: {quarter}
 
-Ground truth — the findings the research agent gathered. Nothing outside this
-list counts as established fact:
+Evidence — the findings the research agent gathered:
 {findings}
 
-Sources behind those findings:
+The sources behind them, with the text retrieved from each:
 {sources}
+
+A statement is supported if a finding backs it, or if it cites a source [n]
+whose text above states it. Nothing else counts as established fact -- not your
+own knowledge, and not a source the statement does not cite.
 
 Draft report under review:
 ---
@@ -39,9 +51,9 @@ Draft report under review:
 ---
 
 Review the draft and report back.
-1. Flag every statement that the findings do not support, especially invented
-   figures, dates, percentages and named entities. List them in
-   `unsupported_claims` and raise a matching issue.
+1. Flag every statement that neither a finding nor the text of the source it
+   cites supports, especially invented figures, dates, percentages and named
+   entities. List them in `unsupported_claims` and raise a matching issue.
 1a. A finding marked UNSOURCED is model recollection, NOT established fact. If
    the draft states an unsourced figure flatly ("revenue was $3 billion")
    instead of attributing it ("reportedly around $3 billion"), that is a
@@ -61,7 +73,7 @@ Review the draft and report back.
 4. Every issue needs a `fix` the writer can execute directly.
 5. Set `approved` to true only if there are no blocker or major issues.
 
-This is revision {revision} of at most {max_revisions}."""
+This is draft {revision} of at most {max_revisions}."""
 
 
 _CITATION = re.compile(r"\[(\d+)\]")
@@ -153,6 +165,49 @@ def resolve_section(name: str, headings: list[str]) -> str:
     return ""
 
 
+def _financial_section(outline) -> str:
+    """Where a missing revenue figure belongs: the financial section if there is
+    one, else the summary, else the first section -- never report-wide, which
+    would send every section back to add one number."""
+    if outline is None or not outline.sections:
+        return ""
+    for section in outline.sections:
+        if re.search(r"financ|revenue|results|performance", section.heading, re.I):
+            return section.heading
+    for section in outline.sections:
+        if section.is_synthesising:
+            return section.heading
+    return outline.sections[0].heading
+
+
+def check_period_revenue(draft: str, findings, index: int | None, quarter: str,
+                         section: str = "") -> list[Issue]:
+    """Raise it when research found the period's revenue and the draft omits it.
+
+    The writer can fix this one -- the figure is in the findings -- so it is an
+    issue. When research found no figure at all, no revision can supply it, and
+    raising an issue would only spend the revision budget on an objection
+    nothing can satisfy; that case is a coverage gap instead, which blocks
+    approval without asking the writer for the impossible.
+    """
+    if index is None or not 0 <= index < len(findings):
+        return []
+    finding = findings[index]
+    wanted = [f for f in extract_figures(finding.claim) if f.kind == "quantity"]
+    stated = extract_figures(report_body(draft))
+    if not wanted or any(w.matches(s) for w in wanted for s in stated):
+        return []
+    cite = "".join(f"[{i}]" for i in finding.source_ids)
+    return [Issue(
+        severity="major",
+        section=section,
+        problem=f"The report never states the {quarter} revenue, which the findings give: "
+                f"\"{finding.claim}\" A quarterly report that omits it has not answered "
+                f"the first question a reader asks.",
+        fix=f"State the {quarter} revenue from that finding, citing {cite}.",
+    )]
+
+
 def make_reviewer_node(deps: Deps):
     """Build the graph node that reviews the draft."""
 
@@ -189,8 +244,16 @@ def make_reviewer_node(deps: Deps):
             verdict.issues = list(verdict.issues) + ungrounded
             log.info("reviewer: %d ungrounded figure(s) caught mechanically", len(ungrounded))
 
-        # Pin every issue to a real heading, so the revision reaches it.
         outline = state.get("outline")
+        missing = check_period_revenue(
+            draft, state.get("findings", []), state.get("revenue_finding"),
+            state["quarter"], _financial_section(outline),
+        )
+        if missing:
+            verdict.issues = list(verdict.issues) + missing
+            log.info("reviewer: the period's revenue is in the findings but not the draft")
+
+        # Pin every issue to a real heading, so the revision reaches it.
         if outline is not None:
             headings = [section.heading for section in outline.sections]
             for issue in verdict.issues:
@@ -202,6 +265,12 @@ def make_reviewer_node(deps: Deps):
             i.severity in ("blocker", "major") for i in verdict.issues
         ):
             verdict.approved = False
+
+        # A coverage gap is not something the writer can fix, so it adds no
+        # issue -- but an incomplete report is not an approved one.
+        if verdict.approved and state.get("coverage_gaps"):
+            verdict.approved = False
+            log.info("reviewer: approval withheld for coverage gaps")
 
         log.info(
             "reviewer: approved=%s, %d issues, %d unsupported claims",

@@ -9,9 +9,11 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from ..config import load_settings
+from ..cost import format_usd
 from ..deps import Deps
 from ..llm import MissingAPIKey
 from .cases import CASES, SMOKE, by_name
@@ -34,7 +36,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run only the seeded-error probes (5 LLM calls, no reports)",
     )
     parser.add_argument("--no-probes", action="store_true", help="Skip the seeded-error probes")
-    parser.add_argument("--max-revisions", type=int, default=1, help="Cap revisions (default 1)")
+    parser.add_argument(
+        "--max-revisions", type=int, default=2,
+        help="Complete drafts the Reviewer sees per report (default 2: one revision round, "
+             "as the CLI and web ship). 1 scores first drafts only -- cheaper, but blind to "
+             "the revision loop. Results before 2026-12-07 all ran at 1.",
+    )
     parser.add_argument("--no-search", action="store_true", help="Disable web search")
     parser.add_argument("--out", type=Path, default=Path("evals"), help="Where results are stored")
     parser.add_argument("--model", help="Override the drafting model")
@@ -47,6 +54,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--rescore",
         type=Path,
         help="Re-score a stored run's drafts with the current rubric (no new reports)",
+    )
+    parser.add_argument(
+        "--plant-figures",
+        type=Path,
+        metavar="RESULT",
+        help="Plant wrong figures in a stored run's reports and count how many the "
+             "figure check still catches (offline, no API key)",
     )
     parser.add_argument("--verbose", "-v", action="store_true")
     return parser
@@ -75,7 +89,9 @@ def _summary_table(summary: dict) -> Table:
     for key in (
         "succeeded", "failed", "sourced_finding_rate", "cited_section_rate",
         "citation_count", "unattributed_figure_count", "ungrounded_figure_count",
-        "orphan_citation_count",
+        "derived_figure_count",
+        "revenue_correct_rate", "revenue_checked", "coverage_gap_count",
+        "searches_empty", "pages_read", "orphan_citation_count",
         "approval_rate", "word_count", "duration_s",
     ):
         table.add_row(key, str(summary.get(key, "-")))
@@ -133,9 +149,43 @@ def _rescore(args, deps) -> int:
     return 0
 
 
+def _plant(path: Path) -> int:
+    """Report what the figure check lets through when the figures are wrong."""
+    import json as _json
+
+    from .planted import plant_figures
+
+    result = plant_figures(_json.loads(path.read_text(encoding="utf-8")))
+    if not result["reports"]:
+        console.print(f"[red]{path.name} stores no evidence to check against "
+                      "(runs before 2026-12-07 did not keep it).[/red]")
+        return 2
+    console.print(
+        f"[bold]{result['reports']} report(s)[/bold] from {path.name}: the check flags "
+        f"{result['flagged']} figure(s) and accepts {result['derived']} as shown calculations.\n"
+    )
+    table = Table(title="Wrong figures planted, one at a time")
+    table.add_column("planted over")
+    table.add_column("planted", justify="right")
+    table.add_column("caught", justify="right")
+    table.add_column("let through", justify="right")
+    for group, label in (("grounded", "a sourced figure"), ("derived", "a calculation's result")):
+        row = result["planted"][group]
+        share = row["accepted"] / row["planted"] if row["planted"] else 0
+        table.add_row(label, str(row["planted"]), str(row["caught"]),
+                      f"{row['accepted']} ({share:.1%})")
+    console.print(table)
+    for item in result["accepted"][:10]:
+        console.print(f"  [dim]{escape(item['report'])}: {escape(item['was'])} -> "
+                      f"{escape(item['planted'])} let through[/dim]")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     load_dotenv()
+    if args.plant_figures:
+        return _plant(args.plant_figures)
     logging.basicConfig(
         level=logging.INFO if args.verbose else logging.WARNING,
         format="%(levelname)s %(name)s: %(message)s",
@@ -177,7 +227,11 @@ def main(argv: list[str] | None = None) -> int:
                 f"[dim]sourced {metrics.sourced_finding_rate:.0%} | "
                 f"{metrics.citation_count} citations | "
                 f"{metrics.unattributed_figure_count} unattributed | "
-                f"{metrics.ungrounded_figure_count} ungrounded | "
+                f"{metrics.ungrounded_figure_count} ungrounded "
+                f"({metrics.derived_figure_count} shown as calculations) | "
+                + ("" if metrics.revenue_correct is None else
+                   f"revenue {'right' if metrics.revenue_correct else 'WRONG/MISSING'} | ")
+                + f"{metrics.searches_empty} empty search(es) | "
                 f"{metrics.duration_s}s[/dim]"
             )
 
@@ -200,13 +254,22 @@ def main(argv: list[str] | None = None) -> int:
         table.add_column("cases", justify="right")
         table.add_column("sourced", justify="right")
         table.add_column("unattributed figures", justify="right")
+        table.add_column("ungrounded figures", justify="right")
         for coverage, row in result["by_coverage"].items():
             table.add_row(
                 coverage, str(row["cases"]),
                 f"{row['sourced_finding_rate']:.0%}",
                 str(row["unattributed_figure_count"]),
+                str(row["ungrounded_figure_count"]),
             )
         console.print(table)
+
+    cost = result.get("cost") or {}
+    if cost:
+        console.print(
+            f"\n[bold]Cost[/bold] {format_usd(cost['usd'])} over {cost['calls']} calls"
+            + ("" if cost["priced"] else " [yellow](a floor: some model unpriced)[/yellow]")
+        )
 
     if "probe_summary" in result:
         ps = result["probe_summary"]

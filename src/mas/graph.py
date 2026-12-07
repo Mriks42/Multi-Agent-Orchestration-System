@@ -218,5 +218,7 @@ def run_report(
     # The verdict is stamped here, not in `assemble`, because assemble runs
     # before the review that judges it. Every caller -- CLI, web and evals --
     # comes through this function, so the published artifact always carries it.
-    final["draft"] = stamp_review(final.get("draft", ""), final.get("review"))
+    final["draft"] = stamp_review(
+        final.get("draft", ""), final.get("review"), final.get("coverage_gaps") or ()
+    )
     return final

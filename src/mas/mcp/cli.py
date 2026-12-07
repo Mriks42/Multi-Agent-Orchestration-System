@@ -39,7 +39,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--max-revisions", type=int, default=None,
-        help="Reviewer -> Writer loops before publishing.",
+        help="Complete drafts the Reviewer sees before publishing (default 2: one revision round).",
     )
     parser.add_argument("--verbose", "-v", action="store_true", help="Log every tool call")
     return parser

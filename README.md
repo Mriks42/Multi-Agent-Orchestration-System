@@ -461,7 +461,7 @@ than quietly starting a second one; `--fresh` forces a new run.
 | Flag | Effect |
 | --- | --- |
 | `--focus "pricing pressure"` | Extra angle every agent emphasises |
-| `--max-revisions 3` | How many Reviewer → Writer loops before publishing anyway |
+| `--max-revisions 3` | Complete drafts the Reviewer sees before publishing anyway: 2 (the default) is one revision round, 1 publishes the first draft unfixed |
 | `--no-search` | Skip web search; rely on model knowledge only |
 | `--model` / `--reviewer-model` | Override either model |
 | `-v` | Log every agent call |
@@ -495,14 +495,69 @@ every redirect hop — that does not resolve to the public internet, which is wh
 keeps the deployed demo from becoming a proxy into its own host's metadata
 endpoint. Verified against the real web without a model: the release page
 yielded "$762 million, an increase of 25%", guidance and cash flow, with the
-safe-harbour text dropped. Its effect on a finished report is not yet measured —
-the one live run since had its release search fail outright.
+safe-harbour text dropped.
+
+**A quarterly report must state the quarter's revenue, or say why it cannot.**
+The first approved report in this project's history contained no Q1 revenue at
+all: DuckDuckGo throttled three of five searches, the release never reached the
+evidence, and the Reviewer — which checks consistency with the findings, not
+completeness against the request — found nothing false and approved. Three
+layers now close that. Throttled searches retry with backoff, and the trace says
+when any still came back empty, so a report built on two queries no longer looks
+like one built on five. Research asks whether it holds a *sourced* revenue
+figure for the period; if the company publishes results and it does not, it
+searches once more for the release by the title releases use ("Datadog announces
+first quarter 2025 financial results"). And a report still missing it is never
+approved: when the figure is in the findings but not the draft, that is a major
+issue sent to the financial section; when research never found it, no revision
+could supply it, so instead of an unanswerable issue it is a disclosed coverage
+gap that withholds approval. A private company is exempt — demanding a figure
+that is not published is how a writer is taught to invent one.
+
+Live, n=1 each: Datadog Q1 2025 stated "$762 million, up 25% year over year [2]"
+in four sections, with margins, cash flow and guidance, every finding sourced;
+Stripe said its Q1 revenue "is not publicly reported", labelled every estimate
+as one, invented nothing, and was approved. Datadog was not — and why is the
+next thing worth knowing. Its only major issues were six figures `check_figures`
+could not trace, and all six were derivations written out in the sentence:
+"$244 million ÷ $762 million gives a free cash flow margin of about 32%. This is
+our calculation." The check's own fix text asks the writer to show its working,
+then cannot recognise working once shown.
+
+**Fixed, and measured from both sides.** `check_figures` now accepts a figure
+missing from the evidence when the report shows it as arithmetic on figures that
+are there. Where the sentence writes the working out — "$9.4 billion ÷ $27.2
+billion ≈ 34.6%", "$2.5B + $0.57B + $0.511B ≈ $3.6B" — the figure must be that
+calculation's result. Where it only says so in words ("our calculation",
+"gives"), a difference, sum, ratio, growth rate, midpoint or applied percentage
+on grounded figures close by will do, and a plain change between two adjacent
+figures ("up from 30,000: 2,700 more, or roughly 9% growth") needs no words at
+all. Operands are never invented figures, count as written, and a restatement
+must keep the precision of what it restates.
+
+Accepting arithmetic opens a door, so both sides were measured:
+`mas-eval --plant-figures` writes wrong numbers into stored reports one at a
+time and counts what the check lets through. The first version of the rule
+cleared 31 of the first suite's 36 false flags and looked safe on those reports
+— 7% of wrong calculation results let through. On three fresh reports it let
+through **27%**: it searched for *any* pair of nearby figures that fitted, and
+the fresh reports, written to the new issue text, were dense with worked
+arithmetic for a wrong number to coincide with. Checking the working actually
+written beside a figure fixed it. Now 4% and 7% of wrong calculation results
+get through on the two runs, 0.6% and 2.7% of misquoted sourced figures, and
+32 of the 36 false flags stay cleared. A rule tuned on the reports it was built
+from looked better than it was, and only new reports showed it.
 
 **Evidence stays attached to claims.** The Research Agent emits `Finding`s
 carrying `source_ids` into the source list, and the Research node drops any index
 that points past the end — a hallucinated `[7]` never reaches the Writer as a
-real footnote. The Reviewer then gets those findings as its *only* ground truth,
-which is what makes fact-checking mean something concrete rather than a vibe check.
+real footnote. The Reviewer then gets those findings, and the text of the
+sources behind them, as its only evidence: a claim stands if a finding backs it
+or the source it cites states it, and never on the Reviewer's own knowledge.
+That is what makes fact-checking mean something concrete rather than a vibe
+check. (Findings alone were the bar until two live runs spent blockers on
+details the cited source plainly stated — while the Writer was told to cite
+those same sources.)
 
 **The loop is bounded and the exit condition is enforced.** `route_after_review`
 ([graph.py](src/mas/graph.py#L68)) sends an unapproved draft back to the Writer
@@ -586,7 +641,8 @@ source that did not exist, which is why `check_citations` now verifies indices i
 code. `check_figures` extends the same idea to numbers
 ([figures.py](src/mas/agents/figures.py)): every currency amount, percentage and
 magnitude in the draft is parsed and matched against the findings and sources,
-and anything appearing in neither is raised as an issue. Point a reviewer that
+and anything appearing in neither is raised as an issue — unless the draft
+shows it as arithmetic on figures that do appear. Point a reviewer that
 approves everything at the probe suite and the code alone still catches three of
 the four planted defects. The evals run the same check over every published
 report as `ungrounded_figure_count`: the one score here no model sets, which is
@@ -648,7 +704,7 @@ pip install -e ".[dev]"     # pytest and httpx; not needed just to run a report
 pytest
 ```
 
-418 tests covering the routing table, the revision loop and which sections it reaches, budget exhaustion,
+480 tests covering the routing table, the revision loop and which sections it reaches, budget exhaustion,
 citation validation, figure grounding, provenance labelling, cost accounting,
 both model providers -- including the real Claude SDK over a mock transport --
 MCP access modes and audit masking,
@@ -705,6 +761,7 @@ src/mas/
     label.py            human label collection and judge agreement
     ablate.py           one company, several configurations
     seeded.py           planted-defect probes + clean control
+    planted.py          wrong figures planted in stored reports: what the check lets through
     judge.py            LLM-as-judge with position/verbosity bias controls
     cases.py            the case set, spanning evidence coverage
     runner.py           suite execution, baselines, diffing
@@ -736,7 +793,7 @@ tests/
   test_agents.py        per-agent behaviour with fakes
   test_provenance.py    unsourced findings never read as verified fact
   test_access.py        access modes, the code check, misconfiguration
-  test_figures.py       figure parsing, rounding tolerance, what must not flag
+  test_figures.py       figure parsing, rounding tolerance, what must not flag, shown arithmetic
   test_cost.py          pricing, per-agent tallies, what an unpriced model must not claim
   test_claude.py        provider choice, the Claude adapter, the real SDK's requests
   test_review_footer.py published verdict, idempotent stamping, metric isolation
@@ -747,6 +804,7 @@ tests/
   test_search.py        backend selection, graceful failure
   test_fetch.py         page reading, excerpts, the address guard, failure is harmless
   test_revision.py      issues reach their sections; resolved headings; revise prompt rules
+  test_coverage.py      failed searches shown, the follow-up for revenue, gaps block approval
   test_checkpoint.py    resume skips completed work
   test_evals.py         metric determinism, aggregation, probes
   test_judge.py         position-bias control, judge validation
@@ -806,3 +864,44 @@ tallies, so the orchestrator's total under-reports and says so.
 `mas-eval` costs more: the full 12-case suite is ~12 reports plus 5 probe calls,
 so start with `--probes-only` (5 calls) or `--smoke` (2 cases). `--judge` adds
 one call per case.
+
+**What the eval scores, and what it used to miss.** It now runs each report the
+way the CLI and web ship it — two reviews, one revision round. Every stored
+result before 2026-12-07 ran at `--max-revisions 1`, so "0 of 12 approved" was
+a first-draft score: no report in the main suite ever got the chance to fix
+what the Reviewer raised, and the revision loop was invisible to it. Each
+result now records its setting, and the baseline diff refuses to call a change
+of setting an improvement — inferring it from `revisions_used` for older files,
+which did not record it.
+
+Each result also keeps the evidence behind every draft — findings, sources,
+search health — because a new measure is only as useful as the old runs it can
+rescore, and `ungrounded_figure_count` could not rescore any of them: drafts
+were stored, the findings they were checked against were not.
+
+And four cases are now scored **against reality**: `revenue_correct` asks
+whether the report states the quarter's actual revenue, taken from each
+company's own income statement (Shopify, Datadog, Airbnb, Confluent). Every
+other measure compares a report with its own findings, which a report can
+satisfy while stating the wrong number consistently. The five offset-fiscal
+companies (NVIDIA, Microsoft, Snowflake, Zscaler, Braze) used to be asked for
+"Q4 2025", which names two quarters for them, and live runs stumbled on it.
+They now ask for "Q4 FY2025", so each has one right answer; their ground truth
+is still to be added from the filings.
+
+**The first full suite on Claude** (2026-12-07; 12 cases, two reviews each,
+$3.05, the Reviewer 91% of it): every finding sourced, 59 citations per report
+against the GPT baseline's 27, revenue correct in all 4 ground-truth cases, no
+coverage gaps, all four planted probe defects caught with no false alarm, and 1
+of 12 approved (Databricks). It is not a like-for-like comparison — the GPT
+baseline scored first drafts — and it is one run per company. Its 36
+ungrounded figures, read by hand, were all correct arithmetic, which is what
+led to the derivation fix above.
+
+**Four live runs of the three cases it flagged most** (NVIDIA, Datadog, Braze;
+$0.71–0.85 each) then tracked the fix: figures flagged 23 → 6 → 5 → 3, and the
+last three were correct arithmetic the check then learned to read ("$8.0
+million − (−$21.56 million)"). What still blocks approval there is real: one
+NVIDIA draft said Data Center revenue sits outside the company total, one
+Datadog draft asserted something about market definitions that no source
+states. None of the three was approved in any run; each run is n=1 per company.

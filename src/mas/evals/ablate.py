@@ -62,7 +62,7 @@ VARIANTS: list[Variant] = [
     ),
     Variant(
         name="more-revisions",
-        why="three reviewer passes instead of one",
+        why="three reviews (two revision rounds) instead of two",
         settings={},
         max_revisions=3,
         expect="fewer open issues; possibly better grounding",
@@ -101,7 +101,8 @@ def run_variant(
         deps = Deps.from_settings(settings)
         state = run_report(
             deps, company=company, quarter=quarter,
-            max_revisions=variant.max_revisions if variant.max_revisions is not None else 1,
+            # 2 by default: the configuration the CLI and web actually ship.
+            max_revisions=variant.max_revisions if variant.max_revisions is not None else 2,
         )
     except Exception as exc:
         log.exception("variant %s failed", variant.name)

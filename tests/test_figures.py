@@ -121,3 +121,220 @@ def test_no_findings_and_no_sources_flags_every_figure():
     """The --no-search path: nothing is grounded, and the check should say so."""
     issues = check_figures("Revenue was $3 billion, up 12%.", [], [])
     assert len(issues) == 2
+
+
+# ------------------------------------------------------------- derivations
+#
+# The first full Claude eval (2026-12-07) flagged 36 figures and every one was
+# correct arithmetic written out in the sentence. These pin both halves of the
+# fix: shown working is accepted, and nothing else gets in on its back.
+
+
+def _flagged(draft: str, *claims: str) -> list[str]:
+    from mas.agents.figures import ungrounded_figures
+
+    return [f.text for f in ungrounded_figures(draft, [_finding(c) for c in claims], [])]
+
+
+FCF = ("Free cash flow was $244 million.", "Revenue was $762 million.")
+
+
+def test_a_ratio_with_its_working_shown_is_accepted():
+    draft = "Free cash flow was $244 million on revenue of $762 million, a margin of about 32% ($244 million ÷ $762 million, our calculation)."
+    assert _flagged(draft, *FCF) == []
+
+
+def test_the_same_ratio_without_working_is_still_flagged():
+    draft = "Free cash flow was $244 million on revenue of $762 million. Margins were about 32%."
+    assert _flagged(draft, *FCF) == ["32%"]
+
+
+def test_wrong_arithmetic_is_flagged_even_when_shown():
+    draft = "The margin was about 38% ($244 million ÷ $762 million, our calculation)."
+    assert _flagged(draft, *FCF) == ["38%"]
+
+
+def test_nothing_is_derived_from_an_invented_figure():
+    """Two inventions must not vouch for each other."""
+    draft = "Free cash flow was $244 million, about 32% of revenue ($244 million ÷ $762 million)."
+    assert _flagged(draft, "Revenue was $762 million.") == ["$244 million", "32%"]
+
+
+def test_a_derived_figure_can_feed_the_next_calculation():
+    draft = (
+        "Payments processed $84 billion, up 38% [0]. Dividing $84 billion by 1.38 gives about "
+        "$60.9 billion a year earlier. Dividing that by the $94.46 billion of total GMV gives about 64%."
+    )
+    assert _flagged(draft, "Payments GMV was $84 billion, up 38%.", "Total GMV was $94.46 billion.") == []
+
+
+def test_a_change_between_two_figures_beside_it_needs_no_calculation_words():
+    draft = "It had about 32,700 customers, up from about 30,000 a year earlier: 2,700 more, or roughly 9% growth."
+    assert _flagged(draft, "About 32,700 customers, up from about 30,000.") == []
+
+
+def test_a_points_change_may_follow_the_two_margins():
+    draft = "Gross margin was 69.3%, up from 67.2% a year earlier [0]. The margin rose 2.1 percentage points."
+    assert _flagged(draft, "Gross margin of 69.3% versus 67.2%.") == []
+
+
+def test_a_band_applied_to_guidance():
+    draft = ("Management guided revenue to $43.0 billion, plus or minus 2% [0]. "
+             "Applying that band gives $42.1 billion to $43.9 billion (our calculation).")
+    assert _flagged(draft, "Guidance of $43.0 billion, plus or minus 2%.") == []
+
+
+def test_basis_points_added_to_a_margin():
+    draft = ("Guided GAAP gross margin is 70.6%, plus or minus 50 basis points [0]. "
+             "The range therefore runs from 70.1% to 71.1% (our calculation).")
+    assert _flagged(draft, "GAAP gross margin of 70.6%, plus or minus 50 basis points.") == []
+
+
+def test_an_amount_restated_without_its_magnitude_is_the_same_figure():
+    draft = ("The $43.0 billion midpoint is about 9% above revenue of $39.3 billion "
+             "($43.0 ÷ $39.3, our calculation).")
+    assert _flagged(draft, "Guidance of $43.0 billion.", "Revenue of $39.3 billion.") == []
+
+
+def test_operands_more_than_three_sentences_back_do_not_count():
+    filler = " ".join(f"Sentence {w} adds context." for w in ("one", "two", "three", "four"))
+    draft = f"Free cash flow was $244 million and revenue $762 million. {filler} So the margin was about 32% (our calculation)."
+    assert _flagged(draft, *FCF) == ["32%"]
+
+
+def test_operands_in_another_section_do_not_count():
+    draft = ("## Cash\n\nFree cash flow was $244 million and revenue $762 million.\n\n"
+             "## Outlook\n\nThe margin was about 32% (our calculation).")
+    assert _flagged(draft, *FCF) == ["32%"]
+
+
+def test_a_number_divided_by_its_own_restatement_is_not_a_derivation():
+    draft = ("Revenue was $39.3 billion. Data Center made up about 100% of revenue, "
+             "calculated as $39.3 billion divided by $39.3 billion.")
+    assert _flagged(draft, "Revenue of $39.3 billion.") == ["100%"]
+
+
+def test_a_round_derived_figure_does_not_vouch_for_the_same_number_elsewhere():
+    """A report carries many small round percentages; one derived 9% proves no other."""
+    draft = ("## Customers\n\n32,700 customers, up from 30,000: roughly 9% growth.\n\n"
+             "## Market\n\nMarket share rose 9% in the year.")
+    assert _flagged(draft, "About 32,700 customers, up from about 30,000.") == ["9%"]
+
+
+def test_a_precise_derived_figure_may_be_restated_elsewhere():
+    """An outlook repeats the calculation's result, not its working."""
+    draft = ("## Guidance\n\nGuidance is $43.0 billion, plus or minus 2% [0]. Applying that band gives "
+             "$42.1 billion to $43.9 billion (our calculation).\n\n"
+             "## Outlook\n\nExpect revenue between $42.1 billion and $43.9 billion.")
+    assert _flagged(draft, "Guidance of $43.0 billion, plus or minus 2%.") == []
+
+
+def test_the_issue_tells_the_writer_what_shown_working_looks_like():
+    (issue,) = check_figures("Margins were about 32%.", [_finding("Revenue was $762 million.")], [])
+    assert "÷" in issue.fix and "calculation" in issue.fix
+
+
+# ------------------------------------------- written calculations (2026-12-07)
+#
+# A live three-report run, after the derivation rule above, showed a wrong
+# figure beside its own written working was accepted 27% of the time: the
+# check searched for *any* pair that fit instead of checking the one written.
+
+
+def test_a_figure_must_match_the_calculation_written_beside_it():
+    """4,310 ÷ 3,610 from the sentence before gives 16%; the working written here gives 13%."""
+    draft = ("About 4,310 customers spent over $100,000, up from about 3,610. "
+             "They are about 16% of all customers (4,310 ÷ 32,700 ≈ 13%).")
+    claims = ("About 4,310 customers spent over $100,000, up from about 3,610.", "About 32,700 customers in total.")
+    assert _flagged(draft, *claims) == ["16%"]
+    assert _flagged(draft.replace("about 16%", "about 13%"), *claims) == []
+
+
+def test_a_run_of_additions_is_one_sum():
+    draft = "Three segments together contributed about $3.6 billion ($2.5B + $0.57B + $0.511B ≈ $3.6B)."
+    claims = ("Gaming $2.5B.", "Automotive $0.57B.", "Professional Visualization $0.511B.")
+    assert _flagged(draft, *claims) == []
+
+
+def test_a_written_calculation_on_an_invented_figure_proves_nothing():
+    draft = "The margin was about 32% ($244 million ÷ $762 million)."
+    assert _flagged(draft, "Revenue was $762 million.") == ["32%", "$244 million"]
+
+
+def test_minus_signs_and_points_are_arithmetic():
+    draft = ("Guided margin is 70.6%, plus or minus 50 basis points [0]. "
+             "The band runs from 70.1% (70.6% − 0.5 points) to 71.1% (70.6% + 0.5 points).")
+    assert _flagged(draft, "Gross margin of 70.6%, plus or minus 50 basis points.") == []
+
+
+def test_points_as_a_verb_is_not_a_figure():
+    assert extract_figures("Guidance for 2026 points to slower growth") == []
+    assert extract_figures("margin fell 0.3 points")[0].value == 0.3
+
+
+def test_a_calculation_in_the_next_sentence_counts_only_if_it_refers_back():
+    """Last year's figure written as this year's must not pass on a neighbour's "÷"."""
+    claims = ("Professional Visualization revenue was $511 million, up 10% year over year.",
+              "Total revenue was $39.3 billion.")
+    wrong = ("Professional Visualization revenue was $460 million, up 10% year over year [2]. "
+             "It is about 1.3% of revenue ($0.511B ÷ $39.3B ≈ 1.3%).")
+    assert "$460 million" in _flagged(wrong, *claims)
+
+    working = ("The segment was about 1.3% of revenue. "
+               "This is our calculation: $511 million divided by $39.3 billion.")
+    assert _flagged(working, *claims) == []
+
+
+def test_a_restatement_must_keep_the_precision_it_restates():
+    """A wrong "70%" sits within rounding of a derived "70.1%"; that is not a restatement."""
+    draft = ("## Outlook\n\nGuided margin is 70.6%, plus or minus 50 basis points [0]. "
+             "The band runs from 70.1% (70.6% − 0.5 points) to 71.1% (70.6% + 0.5 points).\n\n"
+             "## Summary\n\nRevenue grew 70% year over year.")
+    assert _flagged(draft, "Gross margin of 70.6%, plus or minus 50 basis points.") == ["70%"]
+
+
+def test_a_round_figure_may_be_restated_within_its_own_section():
+    """A closing bullet repeats "the roughly 19% rate" calculated a few lines up."""
+    draft = ("## Customers\n\nAbout 4,310 large customers, up from about 3,610, a rise of "
+             "roughly 19% (4,310 ÷ 3,610 ≈ 1.19).\n\nOther context.\n\nMore context.\n\nStill more.\n\n"
+             "- Track growth against the roughly 19% rate of 2025.")
+    assert _flagged(draft, "About 4,310 large customers, up from about 3,610.") == []
+
+
+def test_the_issue_goes_only_where_the_working_is_missing():
+    """A live Datadog run told three sections that showed "(4,310 ÷ 3,610)" to show it."""
+    draft = ("## Summary\n\nAbout 4,310 large customers, up from about 3,610, roughly 19% "
+             "more (4,310 ÷ 3,610 ≈ 1.19) [0].\n\n"
+             "## Outlook\n\nWatch growth against the roughly 19% rate.")
+    issues = check_figures(draft, [_finding("About 4,310 large customers, up from about 3,610.")], [])
+    assert [i.section for i in issues] == ["Outlook"]
+
+
+def test_the_whole_needs_no_source_when_it_is_working():
+    draft = "These customers produce about 90% of ARR [0]. The rest produce about 10% (100% less 90%)."
+    assert _flagged(draft, "About 90% of ARR comes from large customers.") == []
+
+
+def test_a_bare_hundred_percent_is_still_a_claim():
+    assert _flagged("Revenue grew 100% year over year.", "Revenue was $762 million.") == ["100%"]
+
+
+def test_a_round_result_may_be_rounded_off():
+    """32,700 less 4,310 is 28,390, written as "about 28,400"."""
+    draft = "The other customers number about 28,400 (32,700 less 4,310) [2]."
+    assert _flagged(draft, "About 32,700 customers, of which 4,310 are large.") == []
+
+
+def test_rounding_off_is_capped_so_round_numbers_stay_checkable():
+    """29,000 is not "about 30,000": the zeros allow half a percent, not a sixth."""
+    draft = "The other customers number about 30,000 (32,700 less 3,700) [2]."
+    assert _flagged(draft, "About 32,700 customers, of which 3,700 are large.") == ["30,000"]
+
+
+def test_subtracting_a_loss_is_an_addition():
+    """A live Braze report: non-GAAP income less a GAAP loss, written with the sign."""
+    draft = ("- **Operating line:** $8.0 million non-GAAP income − (−$21.56 million) GAAP loss "
+             "= $29.56 million, or about $29.6 million.")
+    claims = ("Non-GAAP operating income of $8.0 million.", "GAAP operating loss of $21.56 million.")
+    assert _flagged(draft, *claims) == []
+    assert _flagged(draft.replace("$29.56 million", "$13.56 million"), *claims) == ["$13.56 million"]

@@ -17,7 +17,7 @@ import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from ..agents.figures import ungrounded_figures
+from ..agents.figures import Figure, audit_figures, extract_figures
 
 # A figure stated as established fact: "revenue was $3 billion", "rose 20%".
 # Attribution verbs ("reportedly", "estimated at") must NOT precede it.
@@ -50,7 +50,9 @@ class Metrics:
     orphan_citation_count: int = 0
     unattributed_figure_count: int = 0
     ungrounded_figure_count: int = 0
-    """Material figures in the final report that no finding or source contains.
+    """Material figures in the final report that no finding or source contains,
+    and that are not shown as arithmetic on figures that do. Results made
+    before 2026-12-07 (`figure_check` 1) counted shown calculations as well.
 
     The one measure here that no model touches: `check_figures` run on the
     published draft. Open issues depend on which Reviewer raised them, so
@@ -58,7 +60,26 @@ class Metrics:
     with it, which is what makes a cross-provider comparison mean something.
     Like the Reviewer it checks against the findings, not reality -- see
     `agents/figures.py` for what it cannot see."""
+    derived_figure_count: int = 0
+    """Figures accepted only because the report shows them as a calculation.
+    Neither good nor bad on its own; a jump means the check is accepting
+    more, which is worth reading before believing a fall in ungrounded."""
     provenance_footer: bool = False
+    revenue_correct: bool | None = None
+    """Whether the report states the period's actual revenue, from the filing.
+    None when the case has no ground truth. The only measure here checked
+    against reality rather than against the report's own findings.
+
+    It asks whether the right figure appears, not whether it is labelled as
+    revenue: a correct number quoted in the wrong context would still count.
+    A first, honest approximation -- not a parser of meaning."""
+
+    searches_empty: int = 0
+    pages_read: int = 0
+    follow_up_searched: bool = False
+    coverage_gap_count: int = 0
+    """What research could not establish that the report needed -- today, the
+    period's revenue for a company that publishes it."""
 
     # Grounding
     citation_count: int = 0
@@ -132,7 +153,19 @@ def cited_section_rate(draft: str) -> float:
     return sum(1 for _, text in sections if _CITATION.search(text)) / len(sections)
 
 
-def score_run(state, duration_s: float = 0.0, error: str = "") -> Metrics:
+def states_revenue(draft: str, revenue_usd: float) -> bool:
+    """Does the report body state this revenue, to whatever precision it writes?
+
+    "$953 million" matches $953,194K and "$2.8 billion" matches $2,778M: the
+    tolerance comes from the precision the report chose, exactly as
+    `check_figures` treats rounding.
+    """
+    truth = Figure(kind="quantity", value=revenue_usd, tolerance=0.0, text="")
+    return any(f.matches(truth) for f in extract_figures(_body(draft)))
+
+
+def score_run(state, duration_s: float = 0.0, error: str = "",
+              revenue_usd: float | None = None) -> Metrics:
     """Reduce a finished ReportState to its metrics."""
     draft = state.get("draft", "") or ""
     findings = state.get("findings", []) or []
@@ -141,6 +174,7 @@ def score_run(state, duration_s: float = 0.0, error: str = "") -> Metrics:
     body = _body(draft)
 
     cited = {int(m.group(1)) for m in _CITATION.finditer(body)}
+    ungrounded, derived = audit_figures(draft, findings, sources)
 
     return Metrics(
         company=state.get("company", ""),
@@ -148,8 +182,14 @@ def score_run(state, duration_s: float = 0.0, error: str = "") -> Metrics:
         sourced_finding_rate=round(sourced_finding_rate(findings), 3),
         orphan_citation_count=orphan_citations(body, sources),
         unattributed_figure_count=unattributed_figures(draft),
-        ungrounded_figure_count=len(ungrounded_figures(draft, findings, sources)),
+        ungrounded_figure_count=len(ungrounded),
+        derived_figure_count=len(derived),
         provenance_footer="## Provenance" in draft,
+        coverage_gap_count=len(state.get("coverage_gaps") or []),
+        revenue_correct=None if revenue_usd is None else states_revenue(draft, revenue_usd),
+        searches_empty=(state.get("research_stats") or {}).get("searches_empty", 0),
+        pages_read=(state.get("research_stats") or {}).get("pages_read", 0),
+        follow_up_searched=bool((state.get("research_stats") or {}).get("follow_up")),
         citation_count=len(_CITATION.findall(body)),
         cited_section_rate=round(cited_section_rate(draft), 3),
         distinct_sources_cited=len(cited),
@@ -162,6 +202,12 @@ def score_run(state, duration_s: float = 0.0, error: str = "") -> Metrics:
         duration_s=round(duration_s, 1),
         error=error,
     )
+
+
+def _rate(values) -> float | None:
+    """Share of True among the values that exist; None when none were checked."""
+    checked = [v for v in values if v is not None]
+    return round(sum(checked) / len(checked), 3) if checked else None
 
 
 def aggregate(runs: list[Metrics]) -> dict[str, Any]:
@@ -182,6 +228,12 @@ def aggregate(runs: list[Metrics]) -> dict[str, Any]:
         "citation_count": mean("citation_count"),
         "unattributed_figure_count": mean("unattributed_figure_count"),
         "ungrounded_figure_count": mean("ungrounded_figure_count"),
+        "derived_figure_count": mean("derived_figure_count"),
+        "coverage_gap_count": mean("coverage_gap_count"),
+        "revenue_correct_rate": _rate([m.revenue_correct for m in ok]),
+        "revenue_checked": sum(1 for m in ok if m.revenue_correct is not None),
+        "searches_empty": mean("searches_empty"),
+        "pages_read": mean("pages_read"),
         "orphan_citation_count": sum(m.orphan_citation_count for m in ok),
         "approval_rate": round(sum(1 for m in ok if m.approved) / len(ok), 3) if ok else 0.0,
         "revisions_used": mean("revisions_used"),

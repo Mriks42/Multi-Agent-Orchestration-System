@@ -127,6 +127,119 @@ The same day, **the OpenAI key in `.env` was found dead** -- a 401 on a free
   the binding constraint. That run is also the first approval; see Known
   problems for why it means little.
 
+**Later still on 2026-12-07: a report must answer the basic question.**
+Search retries with backoff and the trace reports empty searches; research
+checks for a *sourced* revenue figure for the period and, for a company that
+publishes results, searches again for the release; a report still missing it
+is never approved (a major issue if the figure is in the findings, a disclosed
+coverage gap if research never found it -- no unanswerable issue either way).
+Private companies are exempt. Live, n=1 each, $0.24 and $0.26: Datadog stated
+"$762 million, up 25% [2]" with margins, cash flow and guidance; Stripe said Q1
+revenue "is not publicly reported", invented nothing, and was approved.
+
+**Datadog went unapproved for one reason**: all of its major issues were six
+`check_figures` hits, and all six were derivations written out in the sentence
+("$244 million ÷ $762 million ... about 32%. This is our calculation"). The
+check told the writer to show its working and then could not recognise working
+once shown -- an unanswerable objection of exactly the kind `report_body` was
+added to stop. Fixed the same day; see the full-suite entry below.
+
+**The first full suite on Claude** (2026-12-07, `evals/eval-20261207T205803Z.json`,
+12 cases at the shipped setting of two reviews): 12/12 succeeded, $3.05 over
+219 calls with the Reviewer 91% of it, 100% of findings sourced, 59 citations
+per report (GPT baseline 27), revenue correct in 4/4 ground-truth cases, no
+coverage gaps, ~0.6 empty searches per report, probes 4/4 with no false alarm,
+and 1/12 approved (Databricks). Not comparable with the GPT baseline, which
+scored first drafts; n=1 per company.
+
+Its 36 ungrounded figures were all read by hand, and **all 36 were correct
+arithmetic** (33 calculations, two "$43.0"-for-"$43.0 billion" shorthands, one
+stated convention). So `check_figures` now accepts shown derivations
+(`_derived_in` and `_written` in `agents/figures.py`). The rule's shape came from measurement,
+not design, and each part has a reason recorded in the code:
+- **written working is checked, not searched around**: when the sentence
+  writes "A ÷ B", "A − B" or "A + B + C", a figure beside it must be that
+  result (`_written`). Only sentences without written working fall back to
+  searching nearby grounded figures, and then the full operation set needs
+  calculation words, one operand in the figure's sentence or the one either
+  side, and a next sentence lends its words only if it refers back ("This is
+  our calculation: ...");
+- operands are grounded or already derived, never invented, and count **as
+  written, with no allowance for their rounding**, matched strictly;
+- a derived figure covers restatements written to the *same precision* -- in
+  its own section always, in other sections only with three significant
+  digits ("$42.1 billion", not "88%");
+- issues go only to the sections where the figure is actually unshown;
+- "100%" is known when it is working ("100% less 90%"), never as a claim, and
+  a whole number ending in zeros may round off by up to half a percent
+  ("about 28,400" for 28,390) -- both were the whole of Datadog's remaining
+  majors on the second live rerun.
+
+**The first version overfit, and only a live run showed it.** Tuned on the
+12 stored reports, it cleared 31 of 36 flags and let through 7% of planted
+wrong calculation results. A live three-report run (Datadog, NVIDIA, Braze;
+$0.71) took figure flags from 23 to 6 -- and `--plant-figures` on those fresh
+reports let through **27%**, because the rule searched for any nearby pair that
+fitted and the new reports, written to the new issue text, were dense with
+worked arithmetic. The same run exposed issues raised in every section holding
+a number rather than the one restating it bare (five issues from two bullets
+on Datadog), and showed every remaining flag was again correct arithmetic.
+After the fixes above: 4.1% / 7.4% of wrong calculation results and 0.6% /
+2.7% of misquoted sourced figures get through (stored suite / fresh three),
+and 32 of 36 false flags stay cleared. Both runs have now been tuned against;
+the next live run is the next independent test. **Re-run `mas-eval
+--plant-figures` on every stored result after any change to `figures.py`.**
+
+**Four live runs of NVIDIA, Datadog and Braze** ($0.71, $0.85, $0.73 for the
+three after the full suite; `evals/eval-20261207T212838Z.json`,
+`...215230Z.json`, `...230254Z.json`):
+
+| | full suite | run 2 | run 3 | run 4 |
+| --- | --- | --- | --- | --- |
+| figures flagged | 23 | 6 | 5 | 3 |
+| open issues | 39 | 23 | 23 | 18 |
+| blockers | 0 | 3 | 0 | 1 |
+| approved | 0 | 0 | 0 | 0 |
+
+Run 4 was the first with the Reviewer accepting cited source text and the
+offset-fiscal cases on "Q4 FY2025". Its blocking issues: NVIDIA, a real
+blocker (Data Center revenue described as outside the company total);
+Datadog, a real major (market-definition claim no finding *or cited source*
+states -- the new rule visibly applied); Braze, three `check_figures` majors,
+all "$8.0 million − (−$21.56 million)" arithmetic, fixed afterwards and
+verified offline only. So approval is now blocked by real defects in two of
+three, and by nothing known in the third; whether Braze then passes needs a
+live run. Budget ran out before one.
+
+`ungrounded_figure_count` uses the new rule; results record `figure_check`, and
+`compare` recounts an older-rule baseline from its stored evidence rather than
+reporting the change of rule as better reports.
+
+**The eval was scoring first drafts.** `mas-eval` and `mas-ablate` defaulted to
+`--max-revisions 1` -- one review, no revision -- so every stored main-suite
+result (all 6, 2026-09-03/04) is a first-draft score, and "0 of 12 approved"
+never gave a report the chance to fix anything. Only the four `evals/revise-*`
+experiments (at 3) ever measured the revision loop. Both now default to 2, the
+setting the CLI and web ship; results record it, and `comparable()` flags a
+change of setting, inferring it from `revisions_used` for files that predate
+the field. Read any old figure with that in mind.
+
+Each result now also stores the evidence (findings, sources, search health)
+so later measures can rescore it, and four cases carry **ground-truth
+revenue** verified against the companies' own income statements on
+2026-12-07: Shopify $3,672M, Datadog $953,194K, Airbnb $2,778M, Confluent
+$314,819K, all Q4 2025. `revenue_correct` is the project's first measure
+against reality rather than against the findings. Open items:
+- **The five offset-fiscal cases now ask for "Q4 FY2025"** (decided
+  2026-12-07, after NVIDIA and Braze stumbled on "Q4 2025" in live runs), the
+  reading every stored report had already chosen. They are scoreable but have
+  **no ground truth yet** -- add it from each company's own filing, not from
+  recall. `comparable` and `load_baseline` now match cases by company *and*
+  period, so an older "Q4 2025" result is never diffed against them.
+- **Confluent was acquired by IBM on 2026-03-17** and no longer reports. Its
+  Q4 2025 case still has an answer; any later quarter would not, so it should
+  move to the private tier if the eval period ever moves.
+
 ## Next steps, in priority order
 
 Ask which of these to take up rather than starting one unprompted -- they differ
@@ -314,9 +427,12 @@ wrong.
   alone now catch 3 of 4 planted defects, up from 1. **It has now caught one
   live too**: a "13%" grounded in nothing, on the Datadog run of 2026-09-24 --
   the third live run to exercise it. What it does **not** do:
-  - It cannot tell a derived figure ("up 31%", computed from two findings) from
-    an invented one, which is why it raises "major" and not "blocker", and why
-    the fix text offers the writer the derivation route explicitly.
+  - It recognises a derived figure only when the working is shown beside it
+    (since 2026-12-07; see the full-suite entry above). Unshown arithmetic, or
+    arithmetic written in words ("a three-point tailwind"), is still flagged,
+    which is why it raises "major" and not "blocker". Accepting arithmetic
+    lets some wrong numbers through by coincidence -- up to 2.7% of misquoted
+    sourced figures and 7.4% of wrong calculation results, by `--plant-figures`.
   - It says nothing about attribution. A figure can be grounded and still stated
     too flatly; that is the UNSOURCED rule's job, and the one probe the
     mechanical checks still miss (`unsourced_stated_as_fact`) is exactly that
@@ -408,9 +524,11 @@ grounding -- verified on three companies.
 
 Do not "fix" these without discussing; each was a considered trade-off.
 
-- **The Reviewer checks the draft against the findings, not against reality.**
-  If research collects something wrong, the fact-checker will faithfully approve
-  it. Provenance labelling mitigates this; only an independent verification pass
+- **The Reviewer checks the draft against the evidence, not against reality.**
+  The evidence is the findings plus the text of the source a claim cites (the
+  latter since 2026-12-07: findings alone made it object to cited, stated
+  facts the Writer had been told to use). If research collects something
+  wrong, the fact-checker will faithfully approve it. Provenance labelling mitigates this; only an independent verification pass
   would solve it.
 - **The judge's absolute scores barely vary across reports from this pipeline.**
   Calibration anchors were tried and moved every score in lockstep (4 -> 3)
