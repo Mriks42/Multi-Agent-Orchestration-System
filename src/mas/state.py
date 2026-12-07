@@ -19,6 +19,12 @@ class Source(BaseModel):
     title: str = Field(description="Title of the source")
     url: str = Field(default="", description="URL, or empty for model-recalled knowledge")
     snippet: str = Field(default="", description="Relevant excerpt")
+    content: str = Field(
+        default="",
+        description="Passages read from the page itself, when it was fetched. "
+                    "Shown to research only: the writer and reviewer work from "
+                    "the findings distilled out of it.",
+    )
 
 
 class Finding(BaseModel):

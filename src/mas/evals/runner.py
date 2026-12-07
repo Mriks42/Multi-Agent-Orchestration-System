@@ -96,6 +96,7 @@ def run_suite(
         "label": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
         "model": deps.settings.model,
         "reviewer_model": deps.settings.reviewer_model,
+        "provider": deps.settings.provider,
         "cases": [m.to_dict() for m in runs],
         "summary": aggregate(runs),
         "by_coverage": _by_coverage(runs),
@@ -145,6 +146,9 @@ def _by_coverage(runs: list[Metrics]) -> dict:
             "sourced_finding_rate": round(sum(m.sourced_finding_rate for m in ms) / len(ms), 3),
             "unattributed_figure_count": round(
                 sum(m.unattributed_figure_count for m in ms) / len(ms), 2
+            ),
+            "ungrounded_figure_count": round(
+                sum(m.ungrounded_figure_count for m in ms) / len(ms), 2
             ),
             "citation_count": round(sum(m.citation_count for m in ms) / len(ms), 1),
         }
@@ -201,6 +205,15 @@ def comparable(current: dict, baseline: dict | None) -> str:
             f"baseline used {baseline.get('model')}, this run "
             f"{current.get('model')} — the delta includes the model change"
         )
+    if current.get("reviewer_model") != baseline.get("reviewer_model"):
+        # Not a reason to refuse the diff -- comparing reviewers can be the
+        # point -- but open issues and approval are raised *by* the reviewer,
+        # so a new one changes the ruler as well as the thing measured.
+        return (
+            f"baseline was reviewed by {baseline.get('reviewer_model')}, this run by "
+            f"{current.get('reviewer_model')} — open issues and approval come from a "
+            "different reviewer; read ungrounded_figure_count, which no model sets"
+        )
     return ""
 
 
@@ -219,6 +232,7 @@ def compare(current: dict, baseline: dict | None) -> list[dict]:
         "citation_count": True,
         "approval_rate": True,
         "unattributed_figure_count": False,
+        "ungrounded_figure_count": False,
         "orphan_citation_count": False,
         "revisions_used": False,
     }

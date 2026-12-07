@@ -148,7 +148,7 @@ def _report_spend(ledger, distributed: bool = False) -> None:
 
     if not total.priced:
         console.print(
-            f"  [yellow]No published price for {', '.join(sorted(ledger.unpriced_models()))}"
+            f"  [yellow]Not fully priced: {escape(', '.join(sorted(ledger.unpriced_models())))}"
             f"[/yellow] — the total above is a floor, not the bill."
         )
     if distributed:

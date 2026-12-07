@@ -231,7 +231,8 @@ def build_server(
             # Never echo the exception's text wholesale: a misconfiguration can
             # carry the key. The type is enough to act on.
             return error("model_unavailable", f"Cannot reach the model ({type(exc).__name__}).",
-                         "Check OPENAI_API_KEY on the server. It is never returned here.")
+                         "Check the server's model API key (ANTHROPIC_API_KEY or "
+                         "OPENAI_API_KEY, by provider). It is never returned here.")
 
         job = store.create(company.strip(), quarter.strip(), (focus or "").strip())
         runner(job)

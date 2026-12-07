@@ -35,7 +35,7 @@ import re
 from dataclasses import dataclass
 
 from ..state import Issue
-from .base import report_body
+from .base import report_body, split_sections
 
 # Multipliers for magnitude suffixes. Single letters are allowed because drafts
 # use them ("$11.6B"), and are safe only with the trailing \b in _FIGURE below:
@@ -138,17 +138,14 @@ def _evidence_text(findings, sources) -> str:
     return "\n".join(parts)
 
 
-def check_figures(draft: str, findings, sources) -> list[Issue]:
-    """Flag material figures in the draft that appear nowhere in the evidence.
+def ungrounded_figures(draft: str, findings, sources) -> list[Figure]:
+    """Distinct material figures in the draft that appear nowhere in the evidence.
 
-    Deliberately not a blocker: derived figures are legitimate and cannot be
-    matched, so a blocker here would stall reports on correct arithmetic. The
-    fix offers the writer all three honest routes out.
+    Distinct by meaning, not spelling: a figure repeated in three sections is
+    one defect. Shared by the Reviewer's check and the eval metric, so the
+    number a run is scored on is exactly the number the Reviewer was shown.
     """
     evidence = extract_figures(_evidence_text(findings, sources))
-
-    # Distinct by meaning, not spelling: a figure repeated in three sections is
-    # one defect, and the writer should not be told about it three times.
     ungrounded: list[Figure] = []
     for figure in extract_figures(_body(draft)):
         if any(figure.matches(known) for known in evidence):
@@ -156,28 +153,52 @@ def check_figures(draft: str, findings, sources) -> list[Issue]:
         if any(figure.matches(seen) for seen in ungrounded):
             continue
         ungrounded.append(figure)
+    return ungrounded
 
-    issues = [
-        Issue(
-            severity="major",
-            section="",
-            problem=f"The figure \"{figure.text}\" does not appear in any finding or "
-                    f"source. Either it was derived from the evidence, or it was invented.",
-            fix=f"If \"{figure.text}\" follows from the findings, say which ones and how "
-                f"in the sentence itself. If it came from a source, cite it. Otherwise "
-                f"remove the figure and the claim that rests on it.",
-        )
-        for figure in ungrounded[:_MAX_ISSUES]
-    ]
-    if len(ungrounded) > _MAX_ISSUES:
-        remaining = len(ungrounded) - _MAX_ISSUES
-        issues.append(
-            Issue(
+
+def check_figures(draft: str, findings, sources) -> list[Issue]:
+    """Flag material figures in the draft that appear nowhere in the evidence.
+
+    Deliberately not a blocker: derived figures are legitimate and cannot be
+    matched, so a blocker here would stall reports on correct arithmetic. The
+    fix offers the writer all three honest routes out.
+
+    Each issue names the section the figure sits in. These issues were once
+    section-less, and the Writer reads a section-less issue as report-wide --
+    so one invented "13%" sent all seven sections back for a rewrite, six of
+    them told to fix a figure they did not contain. Every needless rewrite is
+    a fresh chance to invent something new, which is how the revision loop
+    treadmills. A figure repeated in two sections is raised in both, because
+    each section's writer has to change its own copy.
+    """
+    ungrounded = ungrounded_figures(draft, findings, sources)
+    if not ungrounded:
+        return []
+    shown, overflow = ungrounded[:_MAX_ISSUES], ungrounded[_MAX_ISSUES:]
+
+    issues: list[Issue] = []
+    for heading, text in split_sections(draft):
+        here = extract_figures(text)
+        for figure in shown:
+            if any(figure.matches(f) for f in here):
+                issues.append(Issue(
+                    severity="major",
+                    section=heading,
+                    problem=f"The figure \"{figure.text}\" does not appear in any finding or "
+                            f"source. Either it was derived from the evidence, or it was invented.",
+                    fix=f"If \"{figure.text}\" follows from the findings, say which ones and how "
+                        f"in the sentence itself. If it came from a source, cite it. Otherwise "
+                        f"remove the figure and the claim that rests on it.",
+                ))
+        # A draft full of invented numbers needs a rewrite, not forty issues:
+        # past the cap, one issue per section lists the rest.
+        extra = [f for f in overflow if any(f.matches(h) for h in here)]
+        if extra:
+            issues.append(Issue(
                 severity="major",
-                section="",
-                problem=f"{remaining} further figure(s) in the draft appear in no finding "
-                        f"or source: {', '.join(f.text for f in ungrounded[_MAX_ISSUES:])}.",
+                section=heading,
+                problem=f"{len(extra)} further figure(s) here appear in no finding "
+                        f"or source: {', '.join(f.text for f in extra)}.",
                 fix="Ground each against a cited source, show the derivation, or remove it.",
-            )
-        )
+            ))
     return issues

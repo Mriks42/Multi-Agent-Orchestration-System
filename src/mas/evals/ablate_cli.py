@@ -66,6 +66,7 @@ def main(argv: list[str] | None = None) -> int:
             console.print(
                 f"  [green]OK[/green] {run.variant.name:16} "
                 f"[dim]{m.citation_count} citations | {m.unattributed_figure_count} unattributed "
+                f"| {m.ungrounded_figure_count} ungrounded "
                 f"| sourced {m.sourced_finding_rate:.0%} | {m.duration_s}s[/dim]"
             )
 
@@ -79,19 +80,21 @@ def main(argv: list[str] | None = None) -> int:
     table.add_column("sourced", justify="right")
     table.add_column("cites", justify="right")
     table.add_column("unattributed", justify="right")
+    table.add_column("ungrounded", justify="right")
     table.add_column("words", justify="right")
     table.add_column("judge overall", justify="right")
     table.add_column("grounding", justify="right")
     for run in runs:
         m = run.metrics
         if m.error:
-            table.add_row(run.variant.name, "—", "—", "—", "—", "—", "[red]failed[/red]")
+            table.add_row(run.variant.name, "—", "—", "—", "—", "—", "—", "[red]failed[/red]")
             continue
         table.add_row(
             run.variant.name,
             f"{m.sourced_finding_rate:.0%}",
             str(m.citation_count),
             str(m.unattributed_figure_count),
+            str(m.ungrounded_figure_count),
             str(m.word_count),
             str(run.judge.get("overall", "—")),
             str(run.judge.get("grounding", "—")),
@@ -106,6 +109,10 @@ def main(argv: list[str] | None = None) -> int:
         check.add_column("baseline", justify="right")
         check.add_column("no-search", justify="right")
         check.add_column("")
+        # Not ungrounded_figure_count: it compares the draft against the
+        # findings, and no-search findings are invented, so the writer's
+        # figures match them and pass. It cannot separate these two by design
+        # -- that limit is documented, not something this table should rediscover.
         for key in ("sourced_finding_rate", "citation_count", "unattributed_figure_count",
                     "grounding", "overall"):
             d = discriminates(runs, key)

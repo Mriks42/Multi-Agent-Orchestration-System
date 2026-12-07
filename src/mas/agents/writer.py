@@ -34,6 +34,21 @@ SYSTEM = (
     "filler. You never state a fact the findings do not support."
 )
 
+# Shared by the draft and the revision prompts. The revision prompt once had
+# neither this block nor the period discipline, so the one pass whose job is to
+# fix unsupported claims was the one pass not told the rules for supporting
+# them -- and on a live Shopify run, revising took the issue count from 3 to 10.
+# No braces inside: both prompts are filled with str.format.
+PROVENANCE_RULES = """Provenance rules - these are not style preferences:
+- A finding marked UNSOURCED is the model's recollection, not verified fact.
+  Never state its figures as established. Attribute them ("reportedly",
+  "estimated at around") or leave them out. A precise unsourced number stated
+  flatly is the worst failure this report can contain.
+- A finding with sources may be stated directly; cite it as [n].
+- If a key point has no supporting finding, note the gap in one short clause and
+  move on. Do not invent detail to fill it, and do not pad the section with
+  paragraphs about what you could not determine."""
+
 DRAFT_PROMPT = """Report: {title}
 Audience: {audience}
 Company: {company} | Period: {quarter}
@@ -58,15 +73,7 @@ introduction to the report, and do not cover other sections' material.
 
 {discipline}
 
-Provenance rules - these are not style preferences:
-- A finding marked UNSOURCED is the model's recollection, not verified fact.
-  Never state its figures as established. Attribute them ("reportedly",
-  "estimated at around") or leave them out. A precise unsourced number stated
-  flatly is the worst failure this report can contain.
-- A finding with sources may be stated directly; cite it as [n].
-- If a key point has no supporting finding, note the gap in one short clause and
-  move on. Do not invent detail to fill it, and do not pad the section with
-  paragraphs about what you could not determine."""
+""" + PROVENANCE_RULES
 
 REVISE_PROMPT = """You are revising one section of a market research report.
 
@@ -84,6 +91,10 @@ Sources, cite by index as [n]:
 
 The reviewer raised these issues:
 {issues}
+
+{discipline}
+
+""" + PROVENANCE_RULES + """
 
 Rewrite the section so every issue is resolved. Keep what already works, change
 what was flagged, and stay near {target_words} words. Output the revised body
@@ -275,6 +286,7 @@ def make_write_section_node(deps: Deps):
                     issues="\n".join(
                         f"- [{i.severity}] {i.problem}\n  Fix: {i.fix}" for i in task["issues"]
                     ),
+                    discipline=task.get("discipline", ""),
                     target_words=task["target_words"],
                 ),
                 meter=deps.meter("Writer Agent"),

@@ -54,8 +54,10 @@ VARIANTS: list[Variant] = [
     ),
     Variant(
         name="strong-writer",
-        why="gpt-4o drafts instead of gpt-4o-mini, at roughly 15x the token cost",
-        settings={"model": "gpt-4o"},
+        why="the review model drafts too, instead of the cheap drafting model",
+        # A reference rather than a model name, so the variant means the same
+        # thing on either provider: gpt-4o on OpenAI, Opus 5.5 on Claude.
+        settings={"model": "$reviewer_model"},
         expect="better, if paying for the stronger model is worth it",
     ),
     Variant(
@@ -76,11 +78,23 @@ class AblationRun:
     draft: str = ""
 
 
+def resolve(overrides: dict, base: Settings) -> dict:
+    """Replace "$field" values with that field of the base settings.
+
+    Lets a variant say "draft with the review model" without naming a model,
+    which would tie it to one provider.
+    """
+    return {
+        key: getattr(base, value[1:]) if isinstance(value, str) and value.startswith("$") else value
+        for key, value in overrides.items()
+    }
+
+
 def run_variant(
     variant: Variant, company: str, quarter: str, base: Settings, judge: bool = True
 ) -> AblationRun:
     """Run one company under one configuration and score it."""
-    settings = load_settings(**{**base.model_dump(), **variant.settings})
+    settings = load_settings(**{**base.model_dump(), **resolve(variant.settings, base)})
     started = time.time()
 
     try:

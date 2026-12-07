@@ -72,14 +72,26 @@ def ask_text(llm: ChatModel, system: str, user: str, meter=None) -> str:
     return str(content).strip()
 
 
-def format_sources(sources, limit: int | None = None) -> str:
-    """Render sources as a numbered list the model can cite by index."""
+def format_sources(sources, limit: int | None = None, with_content: bool = False) -> str:
+    """Render sources as a numbered list the model can cite by index.
+
+    `with_content` adds the passages read from each fetched page. Only research
+    asks for them: the writer and reviewer get the findings distilled out of
+    them, so their prompts -- sent many times per report -- stay the size they
+    were.
+    """
     chosen = sources[:limit] if limit else sources
     if not chosen:
         return "(no external sources retrieved)"
-    return "\n".join(
-        f"[{i}] {s.title} — {s.url or 'no url'}\n    {s.snippet}" for i, s in enumerate(chosen)
-    )
+
+    def render(i, s) -> str:
+        text = f"[{i}] {s.title} — {s.url or 'no url'}\n    {s.snippet}"
+        if with_content and getattr(s, "content", ""):
+            page = s.content.replace("\n", "\n      ")
+            text += f"\n    From the page itself:\n      {page}"
+        return text
+
+    return "\n".join(render(i, s) for i, s in enumerate(chosen))
 
 
 def format_findings(findings) -> str:
@@ -126,3 +138,20 @@ def report_body(draft: str) -> str:
     does not control.
     """
     return _GENERATED_FOOTER.split(draft or "")[0]
+
+
+_SECTION_HEADING = re.compile(r"^## (.+?)\s*$", re.MULTILINE)
+
+
+def split_sections(draft: str) -> list[tuple[str, str]]:
+    """The report body as (heading, text) pairs, in order.
+
+    Text before the first section -- the title -- comes back under "", which
+    downstream reads as "belongs to no one section". Lets a mechanical check
+    say *where* a defect is, which is what lets a revision rewrite only the
+    section that has it.
+    """
+    parts = _SECTION_HEADING.split(report_body(draft))
+    sections = [("", parts[0])] if parts[0].strip() else []
+    sections += [(heading.strip(), text) for heading, text in zip(parts[1::2], parts[2::2])]
+    return sections

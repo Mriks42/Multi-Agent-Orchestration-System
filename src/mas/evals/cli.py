@@ -74,7 +74,8 @@ def _summary_table(summary: dict) -> Table:
     table.add_column("value", justify="right")
     for key in (
         "succeeded", "failed", "sourced_finding_rate", "cited_section_rate",
-        "citation_count", "unattributed_figure_count", "orphan_citation_count",
+        "citation_count", "unattributed_figure_count", "ungrounded_figure_count",
+        "orphan_citation_count",
         "approval_rate", "word_count", "duration_s",
     ):
         table.add_row(key, str(summary.get(key, "-")))
@@ -176,6 +177,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"[dim]sourced {metrics.sourced_finding_rate:.0%} | "
                 f"{metrics.citation_count} citations | "
                 f"{metrics.unattributed_figure_count} unattributed | "
+                f"{metrics.ungrounded_figure_count} ungrounded | "
                 f"{metrics.duration_s}s[/dim]"
             )
 

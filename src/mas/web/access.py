@@ -1,7 +1,7 @@
 """Who may spend the API key, and what everyone else gets instead.
 
 A public URL is what makes this project visible to someone who will not clone
-it. It is also an open invitation to spend the owner's OpenAI credits at
+it. It is also an open invitation to spend the owner's API credits at
 roughly 25 calls a report, from anyone who finds the link.
 
 The answer here is not to lock the door. A locked page proves nothing to a

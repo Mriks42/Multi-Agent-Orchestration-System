@@ -70,6 +70,11 @@ def route_after_review(state: ReportState) -> Literal["revise", "publish"]:
     review = state.get("review")
     if review is None or review.approved:
         return "publish"
+    if not review.issues:
+        # Unapproved with nothing to act on: a revision pass would dispatch no
+        # section, and the next review would read an identical draft.
+        log.warning("review withheld approval but raised no issue; publishing")
+        return "publish"
     if state.get("revision", 0) >= state.get("max_revisions", 2):
         log.warning("revision budget exhausted; publishing with %d open issue(s)",
                     len(review.issues))

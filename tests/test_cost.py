@@ -222,3 +222,16 @@ def test_a_whole_run_attributes_its_spend_to_the_four_agents():
     # The Reviewer runs the expensive model, so its per-call cost is higher
     # even though it makes far fewer calls than the Writer.
     assert by_agent["Reviewer Agent"].input_tokens == 200
+
+
+def test_a_prompt_past_a_price_tier_makes_the_total_a_floor():
+    """Haiku 5.5 costs more above 100K input tokens; the table models only the
+    base rate, so such a call must not be read as the bill."""
+    ledger = Ledger()
+    ledger.record("Writer Agent", "claude-haiku-5-5", 99_000, 100)
+    assert ledger.total().priced, "under the line is the published rate"
+
+    ledger.record("Writer Agent", "claude-haiku-5-5", 120_000, 100)
+    assert not ledger.total().priced
+    assert ledger.total().cost_usd > 0, "the base-rate floor is still shown"
+    assert ledger.unpriced_models() == {"claude-haiku-5-5 (prompt over 100,000 tokens)"}

@@ -383,6 +383,9 @@ def test_sanitise_keeps_whether_a_code_was_supplied():
     assert sanitise({"access_code": "secret"})["access_code"] == "***"
     assert sanitise({"access_code": ""})["access_code"] is None
     assert sanitise({"company": "Acme"}) == {"company": "Acme"}
+    # Both providers' key names, in any casing, should one ever reach a tool.
+    assert sanitise({"ANTHROPIC_API_KEY": "sk-ant-x"})["ANTHROPIC_API_KEY"] == "***"
+    assert sanitise({"openai_api_key": "sk-x"})["openai_api_key"] == "***"
 
 
 def test_the_audit_log_never_blocks_on_a_full_queue(tmp_path):

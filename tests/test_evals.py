@@ -353,3 +353,58 @@ def test_a_metric_where_higher_means_worse_is_read_the_right_way_round():
 
     runs = _ablation({"unattributed_figure_count": 2}, {"unattributed_figure_count": 4})
     assert discriminates(runs, "unattributed_figure_count")["verdict"] == "correct"
+
+
+# ------------------------------------------------- comparing providers fairly
+
+
+def test_ungrounded_figures_count_what_no_finding_or_source_contains():
+    from mas.agents.figures import ungrounded_figures
+
+    findings = [Finding(claim="Revenue was $2.1 billion.", topic="f", source_ids=[0])]
+    sources = [Source(title="release", snippet="gross margin 81%")]
+    draft = (
+        "# R\n\n## A\n\nRevenue was $2.1 billion [0] with an 81% margin. "
+        "Net retention reached 118%, and 118% again in the summary.\n\n"
+        "---\n\n## Provenance\n\n1 of 1 findings are backed; 37% of nothing."
+    )
+    texts = [f.text for f in ungrounded_figures(draft, findings, sources)]
+    assert texts == ["118%"], "grounded figures pass, a repeat is one defect, the footer is ignored"
+
+
+def test_score_run_records_the_ungrounded_figure_count():
+    state = initial_state("Acme", "Q4 2025")
+    state.update(
+        findings=[Finding(claim="Revenue was $2.1 billion.", topic="f", source_ids=[0])],
+        sources=[Source(title="a")],
+        draft="# R\n\n## A\n\nRevenue was $2.1 billion [0], up 31%, margin 40%.\n",
+    )
+    assert score_run(state).ungrounded_figure_count == 2
+
+
+def test_fewer_ungrounded_figures_reads_as_an_improvement():
+    baseline = {"summary": {"ungrounded_figure_count": 4}}
+    current = {"summary": {"ungrounded_figure_count": 1}}
+    rows = {r["metric"]: r for r in compare(current, baseline)}
+    assert rows["ungrounded_figure_count"]["improved"] is True
+
+
+def test_a_change_of_reviewer_is_flagged_before_open_issues_are_compared():
+    from mas.evals.runner import comparable
+
+    cases = [{"company": "NVIDIA"}]
+    was = {"cases": cases, "model": "m", "reviewer_model": "gpt-4o"}
+    now = {"cases": cases, "model": "m", "reviewer_model": "claude-opus-5-5"}
+    note = comparable(now, was)
+    assert "different reviewer" in note and "ungrounded_figure_count" in note
+    assert comparable(was, was) == ""
+
+
+def test_the_strong_writer_variant_means_the_same_thing_on_either_provider():
+    from mas.config import Settings
+    from mas.evals.ablate import VARIANTS, resolve
+
+    variant = next(v for v in VARIANTS if v.name == "strong-writer")
+    for provider, expected in (("anthropic", "claude-opus-5-5"), ("openai", "gpt-4o")):
+        base = Settings(_env_file=None, provider=provider, model="", reviewer_model="", judge_model="")
+        assert resolve(variant.settings, base) == {"model": expected}

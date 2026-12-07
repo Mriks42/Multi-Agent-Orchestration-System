@@ -17,8 +17,8 @@ features.
 python -m venv .venv
 .venv/Scripts/activate          # Windows; bin/activate elsewhere
 pip install -e ".[dev]"         # the [dev] extra is what brings in pytest
-cp .env.example .env            # then add a real OPENAI_API_KEY
-pytest                          # 356 tests, all offline — no API key needed
+cp .env.example .env            # then add ANTHROPIC_API_KEY (and OPENAI_API_KEY for GPT runs)
+pytest                          # all offline — no API key needed
 ```
 
 Built on Python 3.14. Seven commands: `mas` (write a report), `mas-serve` (web
@@ -82,6 +82,50 @@ worth knowing before changing that area:
 - Hugging Face Spaces, the platform this file recommended, stopped being free
 
 None of those were visible from the code. Prefer running the thing.
+
+**As of 2026-12-07.** Claude is now the default provider (`MAS_PROVIDER`,
+`src/mas/claude.py`): Haiku 5.5 drafts, Opus 5.5 reviews and judges, and
+OpenAI remains one setting away with its setup unchanged. The adapter is
+verified offline -- against a fake client and against the real `anthropic`
+SDK over a mock HTTP transport -- and the whole graph runs on it. **First live
+run the same day** (Datadog Q1 2025, n=1): 19 calls, 2m10s, **$0.27, ~7x a GPT
+run**, the Reviewer 91% of it (Opus thinking at `high` effort: 8,261 output
+tokens over 2 calls). Zero figures `check_figures` could not trace; issues went
+9 -> 7 across the revision, graded 2 major / 5 minor with no blockers, and every
+one was a real defect -- a merged range across market definitions, an
+unsupported "fastest", SME relabelled as SMB. But the report was thin: search
+retrieved the Q1 results release by title without its figures, so the writer
+refused to state Q1 financials (correctly, by its rules) and padded with
+caveats. **Search depth, not the model, is now the visible bottleneck.** The
+revision pass rewrote 7 of 7 sections, consistent with the report-wide-issue
+fan-out problem, though the output alone cannot confirm the cause. Every other
+number in this file and the README was measured on OpenAI. The user's motive is report quality; the evidence so far does not
+settle it either way (a stronger OpenAI writer, gpt-4o, was within noise on
+NVIDIA, n=1), so a live comparison is owed before claiming Claude is better.
+`ungrounded_figure_count` was added to the evals for exactly that: it is
+`check_figures` over the published report, the one score no reviewing model
+sets, so swapping the Reviewer does not swap the ruler.
+
+The same day, **the OpenAI key in `.env` was found dead** -- a 401 on a free
+`models.list` call, with the `.env` line itself well-formed. It worked on
+2026-10-12. If Render holds the same key, new runs on the live demo fail too
+(the gallery still serves).
+
+**Later on 2026-12-07: the revision loop and research were fixed.**
+- Mechanical issues (`check_figures`, `check_citations`) now name their
+  section; the Reviewer's paraphrased section names are resolved onto real
+  headings (`resolve_section`); an unapproved review with no issues publishes
+  instead of re-reviewing an identical draft; the revise prompt carries the
+  provenance and period rules. Offline-verified; the second live run's revision
+  touched 6 of 7 sections, so the fan-out is no longer total.
+- Research reads the top six source pages (`tools/fetch.py`, stdlib, with an
+  SSRF guard on every hop) and shows only extraction a figure-dense excerpt.
+  Verified on the real web without a model ($762M, guidance, cash flow from the
+  release). Its effect on a report is **unmeasured**: the one live run since
+  (n=1, $0.24, 18 calls) had DuckDuckGo return "No results found" for 3 of 5
+  queries, the release among them, so search reliability -- not reading -- was
+  the binding constraint. That run is also the first approval; see Known
+  problems for why it means little.
 
 ## Next steps, in priority order
 
@@ -295,9 +339,15 @@ wrong.
     that research collected is a figure the check will happily approve. This
     also rules out `--no-search` as an adversarial test of it: the writer takes
     its figures from the invented findings, so they match and pass.
-- **No report has ever been approved** -- 0 of 12 in the full suite, every run,
-  and none of the live runs since has been approved either -- eight of them as
-  of 2026-09-24, across the CLI, the web UI and the compose stack. Largely downstream of
+- **No GPT-reviewed report has ever been approved** -- 0 of 12 in the full
+  suite, every run, and none of the live runs since -- eight of them as of
+  2026-09-24, across the CLI, the web UI and the compose stack. **The first
+  approval came on 2026-12-07 from the Opus Reviewer, and it proves little**:
+  search failed on 3 of 5 queries, the Q1 release never reached the evidence,
+  and the approved report contained no Q1 revenue at all -- accurate about what
+  it had, silent on the question asked. Approval checks consistency with the
+  findings, never completeness against the request; and a new Reviewer is a new
+  ruler held to the same bar. Largely downstream of
   the above: the reviewer keeps finding invented figures and is right to. Worth
   knowing that approval also requires no *major* issues, so a single substantive
   gap blocks a report; that bar is a judgement call rather than a bug.
@@ -406,6 +456,32 @@ Do not "fix" these without discussing; each was a considered trade-off.
   throughput across many reports — claim those, not a speedup.
 
 ## Traps
+
+- **A model line in `.env` beats `MAS_PROVIDER`.** An explicit model always
+  wins over the provider's defaults (that is how runs mix providers), so a
+  leftover `MAS_MODEL=gpt-4o-mini` silently keeps a "Claude" setup drafting on
+  GPT while the judge -- unset -- goes to Claude. The CLI banner prints the
+  models in use; read it.
+- **Current Claude models reject sampling parameters.** `temperature` is never
+  sent on the Claude path, so a Claude judge is pinned by model id alone and
+  its repeat scores of one report can vary. Depth is `effort` instead.
+- **The SDK's `parse` validates before the stop reason can be read.** A refusal
+  or a reply truncated at `max_tokens` surfaces as a pydantic `ValidationError`
+  inside the SDK, not as a `stop_reason` -- `claude.py` converts it to a named
+  error. Plain-text calls do get to check `stop_reason`, and do.
+- **LangGraph warns that checkpoint deserialisation of `mas.state` types will
+  be blocked in a future version** ("Deserializing unregistered type
+  mas.state.Source from checkpoint"). Today it only warns; after a LangGraph
+  upgrade `--resume` could fail to load saved runs. The fix is registering the
+  types in the serializer's allowed modules -- not done yet, check the
+  installed LangGraph's API before writing it.
+- **DuckDuckGo search fails silently under load.** Three of five queries came
+  back "No results found" on a run made minutes after several others; the
+  search tool logs a warning and returns nothing, by design. A report built on
+  two queries looks the same as one built on five unless the warnings are read.
+- **Haiku 5.5 has a price tier**: $0.50 / $2.50 above 100K prompt tokens. The
+  table holds the base rate, and the ledger marks any call past the line
+  unpriced rather than under-reporting. Prompts here are far below it.
 
 - **The MCP SDK renamed `FastMCP` to `MCPServer` in 2.x.** v1 code importing
   `mcp.server.fastmcp` dies with a message pointing at the migration guide.

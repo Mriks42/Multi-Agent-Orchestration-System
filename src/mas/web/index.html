@@ -652,7 +652,7 @@ function spend(job) {
   // the bill: a model missing from the price table contributes tokens but no
   // dollars, and saying so is the difference between a floor and an answer.
   const caveat = c.priced ? "" :
-    `<div class="caveat">No published price for ${esc((c.unpriced_models || []).join(", "))}` +
+    `<div class="caveat">Not fully priced: ${esc((c.unpriced_models || []).join(", "))}` +
     ` — the total is a floor, not the bill.</div>`;
   return `<div class="spend"><h4>Cost</h4><table>` +
     c.agents.map(row).join("") +

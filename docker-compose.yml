@@ -6,7 +6,7 @@
 # containers, separate filesystems, reaching one queue over the network.
 #
 #   docker compose up --build            # redis, one orchestrator, two workers
-#   docker compose run --rm orchestrator mas --company Datadog --quarter "Q1 2025" \
+#   docker compose run --rm orchestrator --company Datadog --quarter "Q1 2025" \
 #       --distributed --queue redis://redis:6379/0
 #
 # Worth knowing before reading anything into the timings: distribution is
@@ -41,9 +41,13 @@ services:
       redis:
         condition: service_healthy
     environment:
-      OPENAI_API_KEY: ${OPENAI_API_KEY:?set it in .env or the environment}
-      MAS_MODEL: ${MAS_MODEL:-gpt-4o-mini}
-      MAS_REVIEWER_MODEL: ${MAS_REVIEWER_MODEL:-gpt-4o}
+      # Only the key for MAS_PROVIDER is needed. Empty model lines mean "the
+      # provider's defaults"; a default here would pin one provider's models.
+      MAS_PROVIDER: ${MAS_PROVIDER:-anthropic}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      MAS_MODEL: ${MAS_MODEL:-}
+      MAS_REVIEWER_MODEL: ${MAS_REVIEWER_MODEL:-}
     # Override the image's web CMD: this container is a queue consumer.
     entrypoint: ["mas-worker"]
     command: ["--queue", "redis://redis:6379/0"]
@@ -61,9 +65,13 @@ services:
       redis:
         condition: service_healthy
     environment:
-      OPENAI_API_KEY: ${OPENAI_API_KEY:?set it in .env or the environment}
-      MAS_MODEL: ${MAS_MODEL:-gpt-4o-mini}
-      MAS_REVIEWER_MODEL: ${MAS_REVIEWER_MODEL:-gpt-4o}
+      # Only the key for MAS_PROVIDER is needed. Empty model lines mean "the
+      # provider's defaults"; a default here would pin one provider's models.
+      MAS_PROVIDER: ${MAS_PROVIDER:-anthropic}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      MAS_MODEL: ${MAS_MODEL:-}
+      MAS_REVIEWER_MODEL: ${MAS_REVIEWER_MODEL:-}
     entrypoint: ["mas"]
     # Overridden by `docker compose run`; this is the default demonstration.
     command:

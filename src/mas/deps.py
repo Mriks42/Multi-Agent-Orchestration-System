@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from .config import Settings, load_settings
 from .cost import Ledger
 from .llm import ChatModel, build_chat_model
-from .tools import SearchTool, build_search_tool
+from .tools import FetchTool, SearchTool, build_fetch_tool, build_search_tool
 
 
 @dataclass
@@ -27,6 +27,10 @@ class Deps:
     """When set, section writing is farmed out to worker processes instead of
     running as in-process concurrent branches. Typed loosely to keep the
     distributed package an optional import."""
+
+    fetch: FetchTool | None = None
+    """Reads a source's page. None reads nothing -- the test default, so the
+    suite never touches the network."""
 
     ledger: Ledger = field(default_factory=Ledger)
     """Token and cost tally for this run. Injected like everything else, so a
@@ -44,6 +48,11 @@ class Deps:
             writer_llm=build_chat_model(settings, "default"),
             reviewer_llm=build_chat_model(settings, "reviewer"),
             search=build_search_tool(settings.search_backend),
+            # No search means no URLs, so nothing to read.
+            fetch=build_fetch_tool(
+                settings.fetch_pages > 0 and settings.search_backend not in ("none", "off", ""),
+                timeout=settings.fetch_timeout,
+            ),
             broker=broker,
         )
 

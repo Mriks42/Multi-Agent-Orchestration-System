@@ -1,7 +1,8 @@
 # Multi-Agent Orchestration System
 
 Four specialised agents collaborate to produce a market research report. Built on
-[LangGraph](https://langchain-ai.github.io/langgraph/) with OpenAI models.
+[LangGraph](https://langchain-ai.github.io/langgraph/), running on Claude by default or on
+OpenAI with one setting — see [Choosing a model provider](#choosing-a-model-provider).
 
 **[Live demo](https://multi-agent-research-k2ag.onrender.com)** — four saved
 reports are readable without a code, including the evidence behind every
@@ -65,7 +66,7 @@ Writer. See [What a run costs](#what-a-run-costs).
 
 | Agent | Responsibility |
 | --- | --- |
-| **Research Agent** | Plans search queries, runs them, distils hits into `Finding`s tied to their sources |
+| **Research Agent** | Plans search queries, runs them, reads the most promising pages, distils it all into `Finding`s tied to their sources |
 | **Planning Agent** | Turns findings into an outline: sections, purpose, key points, target length |
 | **Writer Agent** | Drafts each section from the outline and findings; on revision, rewrites only what was flagged |
 | **Reviewer Agent** | Fact-checks the draft against the findings, flags unsupported claims, approves or sends it back |
@@ -75,7 +76,7 @@ Writer. See [What a run costs](#what-a-run-costs).
 ```bash
 python -m venv .venv && .venv/Scripts/activate     # Windows; use bin/activate elsewhere
 pip install -e .
-cp .env.example .env                                # then add your OPENAI_API_KEY
+cp .env.example .env                                # then add your ANTHROPIC_API_KEY
 
 mas --company "Shopify" --quarter "Q1 2025"
 ```
@@ -111,7 +112,8 @@ Cost
   total           15 call(s)   33,650 in   4,977 out    $0.0378
 ```
 
-That is one real run on 2026-09-24, pasted rather than composed, and it shows
+That is one real run on 2026-09-24 — on OpenAI, before Claude became the
+default — pasted rather than composed, and it shows
 two things worth not hiding. **The revision made the issue count worse** — 3
 before, 10 after — which is the documented behaviour, not a bad day: each
 rewrite is a fresh chance to write a sentence the findings do not support,
@@ -121,9 +123,14 @@ effectiveness" — rather than a wrong number. The prompt reserves `blocker` for
 factual errors, so the severity is arguably too high; that inconsistency is
 known and is why blocker counts are never read without reading the text.
 
-**That ending is the normal one, and it is deliberate.** No report has yet been
-approved: approval requires no blocking *or major* issues, so a single
-substantive gap holds a report back, and the Reviewer keeps finding real ones.
+**That ending is the normal one, and it is deliberate.** Every GPT-reviewed
+report has shipped unapproved: approval requires no blocking *or major* issues,
+so a single substantive gap holds a report back, and the Reviewer keeps finding
+real ones. The first approval came on 2026-12-07, from the Opus Reviewer — and it
+is worth less than it sounds. Search failed on three of five queries that run, the
+earnings release never reached the evidence, and the approved report said nothing
+about Q1 revenue. Approval means *consistent with the findings*, not *answers the
+question*; and a new Reviewer is a new ruler held to the same bar.
 Lowering that bar would raise the number and teach you nothing. The report ships
 anyway, carrying a Review status footer that says it was published unapproved
 and lists what is still open — a reader is told rather than left to assume.
@@ -131,6 +138,57 @@ and lists what is still open — a reader is told rather than left to assume.
 **Use a real, publicly reporting company.** A fictional name gives the Research
 Agent nothing to find, and the model will invent a company from scratch — the
 Provenance footer then reports that nothing is sourced.
+
+## Choosing a model provider
+
+```bash
+MAS_PROVIDER=anthropic    # the default
+MAS_PROVIDER=openai       # the original setup, unchanged
+```
+
+| role | `anthropic` | `openai` |
+| --- | --- | --- |
+| drafting (Research, Planning, Writer) | `claude-haiku-5-5` | `gpt-4o-mini` |
+| review (Reviewer) | `claude-opus-5-5` | `gpt-4o` |
+| judge (evals only) | `claude-opus-5-5` | `gpt-4o-2024-11-20` |
+
+The split is the same on both: a cheap model for the high-volume drafting, a
+strong one for the step that decides whether a claim is supported. Each model's
+name picks its own provider and key, so the two can be mixed —
+`MAS_JUDGE_MODEL=gpt-4o-2024-11-20` keeps the judge on GPT while Claude writes,
+which is the fair way to compare the providers: one fixed judge for both sides.
+
+No agent, node or edge changed to add Claude. The agents only ever call
+`invoke` and `with_structured_output` on a model handed to them through `Deps`;
+[claude.py](src/mas/claude.py) gives Claude that shape over the official
+`anthropic` SDK. What it has to translate is what differs between the two APIs:
+
+- **No sampling parameters.** Current Claude models reject `temperature`, so it
+  is never sent, and depth is set with `effort` instead — `medium` for drafting,
+  `high` for review and judging. One consequence: a Claude judge is pinned by
+  model id alone, not also by temperature 0.
+- **A refusal or a reply cut off at `max_tokens` raises** instead of returning a
+  half-written section that would publish looking finished. Opus requests opt
+  into the server-side fallback, which re-runs a declined request on another
+  model inside the same call; the ledger bills whichever model actually answered.
+- **Thinking is counted.** Opus 5.5 always thinks before answering, and thinking
+  bills as output tokens, so the Reviewer's cost is more than its visible text.
+
+**What is and is not verified.** The adapter is tested offline both against a
+fake client and against the real SDK over a mock HTTP transport, so the request
+bodies are checked byte-for-byte without a paid call — and the whole graph runs
+end to end on it. It has been run live **once** (n=1): Datadog Q1 2025 on
+2026-12-07, 19 calls, 2m10s, **$0.27 — about seven times the OpenAI runs**, and
+the Reviewer took 91% of it, mostly in thinking tokens at `high` effort. The
+final draft carried no figure `check_figures` could not trace, and the issues
+left open were real and correctly graded (2 major, 5 minor, no blockers). It was
+also thin: search found Datadog's Q1 results release but not its numbers, so the
+writer declined to state Q1 financials and filled the space with caveats. Every
+other figure in this README — costs, call counts, the probe results — was
+measured on OpenAI, and stays true as a statement about those runs. Whether Claude produces better
+reports is the open question, and `ungrounded_figure_count` (see
+[How it works](#how-it-works)) is the measure built to answer it, because it is
+the one score no reviewing model sets.
 
 ## The web UI
 
@@ -207,7 +265,7 @@ The existing `MAS_ACCESS` modes carry over unchanged:
 Like `mas-serve`, the server **refuses to start** in `gallery` or `locked` mode
 with no `MAS_ACCESS_CODE` — a deployment that silently exposed the key because
 a variable was misspelled is the failure that exists to prevent. Codes are
-compared in constant time, and neither the code nor `OPENAI_API_KEY` appears in
+compared in constant time, and neither the code nor the model API key appears in
 any response, error or log.
 
 One thing a person did not need: **a ceiling on spending.** A person clicks
@@ -239,7 +297,7 @@ logged as an event without the guess being written down.
     "mas": {
       "command": "/path/to/.venv/bin/mas-mcp",
       "env": {
-        "OPENAI_API_KEY": "sk-...",
+        "ANTHROPIC_API_KEY": "sk-ant-...",
         "MAS_ACCESS": "gallery",
         "MAS_ACCESS_CODE": "your-code",
         "MAS_MCP_AUDIT": "/path/to/mas-mcp-audit.jsonl"
@@ -267,7 +325,7 @@ choice rather than something baked into the code:
 ```bash
 docker build -t mas .
 docker run -p 7860:7860 \
-  -e OPENAI_API_KEY=sk-... \
+  -e ANTHROPIC_API_KEY=sk-ant-... \
   -e MAS_ACCESS=gallery -e MAS_ACCESS_CODE=your-code \
   mas
 ```
@@ -297,7 +355,7 @@ times out at 29s and nothing guarantees the poll reaches the same container.
 
 ### Who may spend the key
 
-A public URL is an open invitation to spend your OpenAI credits at ~25 calls a
+A public URL is an open invitation to spend your API credits at ~25 calls a
 report. The answer is not to lock the door — a page that shows a stranger
 nothing is a worse link than no link — so the default serves **real saved
 reports** to everyone and gates only the part that costs money.
@@ -422,6 +480,24 @@ a year silently.
 the updates, so no agent mutates another's data. `trace` is annotated with
 `operator.add`, which makes it append-only across the whole run.
 
+**Research reads pages, not just snippets.** A search snippet rarely carries
+the figures; the first live Claude run found Datadog's Q1 results release by
+title, got no numbers from its snippet, and the writer — correctly — declined to
+state any Q1 financials. So research now ranks its sources by whether the title
+names the company, the period and "results", reads the top six pages
+([fetch.py](src/mas/tools/fetch.py), standard library only), and keeps about
+2,500 characters per page: the passages with the most figures and mentions of
+the company and period, in page order. Only extraction sees those excerpts — the
+writer and reviewer, whose prompts go out many times per report, work from the
+findings distilled out of them. The fetcher is the one part of the system that
+requests URLs on a stranger's behalf, so it refuses any address — including
+every redirect hop — that does not resolve to the public internet, which is what
+keeps the deployed demo from becoming a proxy into its own host's metadata
+endpoint. Verified against the real web without a model: the release page
+yielded "$762 million, an increase of 25%", guidance and cash flow, with the
+safe-harbour text dropped. Its effect on a finished report is not yet measured —
+the one live run since had its release search fail outright.
+
 **Evidence stays attached to claims.** The Research Agent emits `Finding`s
 carrying `source_ids` into the source list, and the Research node drops any index
 that points past the end — a hallucinated `[7]` never reaches the Writer as a
@@ -436,7 +512,18 @@ approval that contradicts its own blocker issues rather than trusting the model
 to be self-consistent.
 
 **Revisions are surgical.** `plan_sections` dispatches only the sections with
-an issue naming them (plus any report-wide issue naming none). An approved
+an issue naming them (plus any report-wide issue naming none). That only holds
+if issues name their sections, and two live runs showed they did not: the
+mechanical checks raised every issue section-less, so one invented figure sent
+all seven sections back; and the Reviewer, being a model, paraphrases headings
+("Financial performance analysis" for "Financial Performance"), so its issue
+reached no section and a full review was spent on an identical draft. Now
+`check_figures` and `check_citations` name the section holding each defect, and
+`resolve_section` maps the Reviewer's names onto real headings — exact, then by
+case and punctuation, then by shared words, then by spelling — falling back to
+report-wide rather than ever dropping an issue. The revise prompt also gained
+the provenance and period rules the draft prompt always had: the one pass whose
+job is to fix unsupported claims was the one pass not told the rules. An approved
 section is never redrafted — it survives because the `sections` reducer merges
 branches rather than replacing the map, so a section nobody dispatched simply
 stays. A revision pass costs a fraction of a full redraft.
@@ -501,10 +588,15 @@ code. `check_figures` extends the same idea to numbers
 magnitude in the draft is parsed and matched against the findings and sources,
 and anything appearing in neither is raised as an issue. Point a reviewer that
 approves everything at the probe suite and the code alone still catches three of
-the four planted defects. The LLM judge covers what neither can reach — redundancy, purpose fit,
+the four planted defects. The evals run the same check over every published
+report as `ungrounded_figure_count`: the one score here no model sets, which is
+what makes it usable when the thing being compared is the reviewing model
+itself — a new Reviewer changes the open-issue count by being stricter or
+looser, but cannot change this. The LLM judge covers what neither can reach — redundancy, purpose fit,
 specificity — with its known biases controlled: pairwise comparisons run in both
 orderings and a flipped verdict is scored as a tie, the rubric states outright
-that length is not quality, and the judge is pinned at temperature 0. Its
+that length is not quality, and the judge is pinned to one model (and to
+temperature 0 on OpenAI; Claude accepts no sampling parameters). Its
 absolute scores compress at the ceiling, so pairwise deltas are the signal.
 
 **The period is validated, and periods are kept apart.** A live Shopify run
@@ -556,8 +648,9 @@ pip install -e ".[dev]"     # pytest and httpx; not needed just to run a report
 pytest
 ```
 
-356 tests covering the routing table, the revision loop, budget exhaustion,
+418 tests covering the routing table, the revision loop and which sections it reaches, budget exhaustion,
 citation validation, figure grounding, provenance labelling, cost accounting,
+both model providers -- including the real Claude SDK over a mock transport --
 MCP access modes and audit masking,
 fan-out dispatch,
 that section drafting genuinely overlaps in time rather than only nominally,
@@ -591,7 +684,8 @@ src/mas/
   graph.py              node wiring, routing, run_report()
   deps.py               dependency container (models, search, broker)
   config.py             env-backed settings
-  llm.py                model factory — the only place OpenAI is constructed
+  llm.py                model factory — the only place a model client is built
+  claude.py             Claude behind the agents' two-method model interface
   cli.py                `mas` entry point
   checkpoint.py         durable run state, thread ids, resume
   period.py             reporting-period validation and fiscal hints
@@ -605,6 +699,7 @@ src/mas/
     base.py             structured + free-text LLM calls, prompt rendering
   tools/
     search.py           DuckDuckGo backend + null backend
+    fetch.py            reads the top source pages; refuses non-public addresses
   evals/
     metrics.py          deterministic scores from a finished state
     label.py            human label collection and judge agreement
@@ -643,12 +738,15 @@ tests/
   test_access.py        access modes, the code check, misconfiguration
   test_figures.py       figure parsing, rounding tolerance, what must not flag
   test_cost.py          pricing, per-agent tallies, what an unpriced model must not claim
+  test_claude.py        provider choice, the Claude adapter, the real SDK's requests
   test_review_footer.py published verdict, idempotent stamping, metric isolation
   test_cli_output.py    severity and model text survive rich markup
   test_graph.py         full graph end to end, fan-out, revision loop
   test_broker.py        Broker conformance suite: every backend, same guarantees
   test_distributed.py   workers, crash recovery, two real subprocesses
   test_search.py        backend selection, graceful failure
+  test_fetch.py         page reading, excerpts, the address guard, failure is harmless
+  test_revision.py      issues reach their sections; resolved headings; revise prompt rules
   test_checkpoint.py    resume skips completed work
   test_evals.py         metric determinism, aggregation, probes
   test_judge.py         position-bias control, judge validation
@@ -680,18 +778,26 @@ Cost
   total           18 call(s)   45,957 in   5,637 out    $0.0395
 ```
 
-That is a real Confluent Q2 2025 run. **The Reviewer made 2 of the 18 calls and
+That is a real Confluent Q2 2025 run, on OpenAI. **The Reviewer made 2 of the 18 calls and
 spent 79% of the money**, because review is the one step on
 the stronger model and gpt-4o costs roughly 16x gpt-4o-mini per token. Counting
 calls would have told you the opposite of where the money goes, which is the
 reason this is measured.
+
+On Claude the shape should hold — Opus 5.5 reviews at $4 / $20 per million
+tokens against Haiku 5.5's $0.10 / $0.50 for drafting — and the first live
+Claude run bore it out harder than the price table predicted: the Reviewer took
+91% of a $0.27 run, because Opus's thinking at `high` effort bills as output
+(8,261 output tokens over 2 calls). `MAS_REVIEWER_EFFORT=medium` or a Sonnet
+reviewer are the levers, and neither has been measured yet.
 
 Concurrency cuts wall-clock time, not cost — the same calls are made, just at
 once. `--max-revisions 1` and `--no-search` cut a run further.
 
 A model missing from the price table in `cost.py` reports its tokens and says
 the cost is unknown, rather than quietly contributing $0.00. Prices were
-checked against OpenAI's published pricing on 2026-09-24; they will go stale,
+checked against OpenAI's published pricing on 2026-09-24 and Anthropic's on
+2026-12-07; they will go stale,
 and the table says when it was last verified.
 
 In `--distributed` mode the drafting happens in worker processes with their own

@@ -38,7 +38,9 @@ log = logging.getLogger(__name__)
 DEFAULT_PATH = "mas-mcp-audit.jsonl"
 
 #: Argument names whose values must never be written, in any casing.
-SECRET_ARGS = frozenset({"access_code", "code", "api_key", "openai_api_key", "token", "password"})
+SECRET_ARGS = frozenset({
+    "access_code", "code", "api_key", "openai_api_key", "anthropic_api_key", "token", "password",
+})
 
 MASK = "***"
 

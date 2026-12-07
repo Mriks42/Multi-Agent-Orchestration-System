@@ -85,6 +85,7 @@ def create_app(deps: Deps | None = None, store: JobStore | None = None,
         settings = load_settings()
         return {
             "ok": True,
+            "provider": settings.provider,
             "model": settings.model,
             "reviewer_model": settings.reviewer_model,
             "jobs": len(app.state.store.recent(limit=1000)),

@@ -22,8 +22,15 @@ services:
       - key: MAS_ACCESS
         value: gallery
 
+      # Claude by default; set this to openai to run the demo on GPT instead.
+      - key: MAS_PROVIDER
+        value: anthropic
+
       # sync: false means "ask me in the dashboard, never store it here".
-      # Both are secrets and neither belongs in a file that is committed.
+      # These are secrets and none belongs in a file that is committed. Only
+      # the key for MAS_PROVIDER is needed; the other may stay empty.
+      - key: ANTHROPIC_API_KEY
+        sync: false
       - key: OPENAI_API_KEY
         sync: false
       - key: MAS_ACCESS_CODE

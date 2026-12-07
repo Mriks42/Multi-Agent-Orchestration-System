@@ -7,12 +7,13 @@ the Writer with actionable fixes attached.
 
 from __future__ import annotations
 
+import difflib
 import logging
 import re
 
 from ..deps import Deps
 from ..state import Issue, ReportState, Review
-from .base import ask, format_findings, format_sources, report_body
+from .base import ask, format_findings, format_sources, report_body, split_sections
 from .figures import check_figures
 
 log = logging.getLogger(__name__)
@@ -73,20 +74,83 @@ def check_citations(draft: str, sources) -> list[Issue]:
     planting `[47]` against two sources passed review untouched. Anything code
     can verify exactly should not be delegated to a model that verifies it
     sometimes -- the LLM judges meaning, arithmetic like this is checked here.
+
+    Raised against the section holding the citation, for the same reason as
+    `check_figures`: a section-less issue sends every section back.
     """
-    orphans = sorted({int(m.group(1)) for m in _CITATION.finditer(draft)
-                      if int(m.group(1)) >= len(sources)})
-    return [
-        Issue(
-            severity="blocker",
-            section="",
-            problem=f"Citation [{n}] refers to a source that does not exist "
-                    f"(only {len(sources)} source(s) were retrieved).",
-            fix=f"Remove [{n}] or replace it with a valid source index "
-                f"(0-{len(sources) - 1})." if sources else f"Remove [{n}]; no sources were retrieved.",
-        )
-        for n in orphans
+    issues = []
+    for heading, text in split_sections(draft):
+        orphans = sorted({int(m.group(1)) for m in _CITATION.finditer(text)
+                          if int(m.group(1)) >= len(sources)})
+        issues += [
+            Issue(
+                severity="blocker",
+                section=heading,
+                problem=f"Citation [{n}] refers to a source that does not exist "
+                        f"(only {len(sources)} source(s) were retrieved).",
+                fix=f"Remove [{n}] or replace it with a valid source index "
+                    f"(0-{len(sources) - 1})." if sources else f"Remove [{n}]; no sources were retrieved.",
+            )
+            for n in orphans
+        ]
+    return issues
+
+
+def _normalise(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+_FILLER = frozenset({"a", "an", "and", "the", "of", "for", "in", "on", "to", "section"})
+
+
+def _words(text: str) -> frozenset[str]:
+    """Content words, crudely singular: "Risks" and "risk factors" share "risk"."""
+    return frozenset(
+        w[:-1] if len(w) > 3 and w.endswith("s") else w
+        for w in _normalise(text).split() if w not in _FILLER
+    )
+
+
+def resolve_section(name: str, headings: list[str]) -> str:
+    """The outline heading an issue's `section` means, or "" if none.
+
+    The Writer routes an issue to a section by exact heading, and the Reviewer
+    is a model: it writes "Financial performance analysis" for a section
+    headed "Financial Performance". An unmatched issue reached no section at
+    all, so the revision pass rewrote nothing and the most expensive call in
+    the pipeline re-reviewed an identical draft.
+
+    Matched in order of confidence: exact, then ignoring case and punctuation,
+    then one name's content words containing the other's ("Risk factors" for
+    "Risks"), then close spelling. Word matching counts only when exactly one
+    heading qualifies -- two candidates is a guess. An issue that still matches
+    nothing becomes report-wide. That over-revises, but it never
+    strands the issue -- and a stranded issue costs a whole review for nothing.
+    """
+    if not name.strip():
+        return ""
+    if name in headings:
+        return name
+
+    by_norm = {_normalise(h): h for h in headings}
+    wanted = _normalise(name)
+    if wanted in by_norm:
+        return by_norm[wanted]
+
+    words = _words(name)
+    overlapping = [
+        h for h in headings
+        if words and _words(h) and (_words(h) <= words or words <= _words(h))
     ]
+    if len(overlapping) == 1:
+        return overlapping[0]
+
+    close = difflib.get_close_matches(wanted, list(by_norm), n=1, cutoff=0.75)
+    if close:
+        return by_norm[close[0]]
+
+    log.warning("reviewer: issue section %r matches no heading; treating it as report-wide", name)
+    return ""
 
 
 def make_reviewer_node(deps: Deps):
@@ -124,6 +188,13 @@ def make_reviewer_node(deps: Deps):
         if ungrounded:
             verdict.issues = list(verdict.issues) + ungrounded
             log.info("reviewer: %d ungrounded figure(s) caught mechanically", len(ungrounded))
+
+        # Pin every issue to a real heading, so the revision reaches it.
+        outline = state.get("outline")
+        if outline is not None:
+            headings = [section.heading for section in outline.sections]
+            for issue in verdict.issues:
+                issue.section = resolve_section(issue.section, headings)
 
         # The model is asked to be consistent here, but the graph's exit
         # condition depends on it, so enforce it rather than trusting it.

@@ -13,11 +13,15 @@ A judge is only worth having if it is built against its own failure modes:
 * **Position bias** -- in a pairwise comparison the first option wins more
   often. Every comparison is run twice with the order swapped; a result that
   flips is recorded as a tie rather than a win.
-* **Self-preference** -- a model rates text from its own family higher. Worth
-  knowing here, since the judge and the writer are both OpenAI models; it is a
-  reason to trust pairwise deltas over absolute scores.
-* **Drift** -- the judge is pinned to an explicit model at temperature 0, so a
-  score change means the reports changed, not the judge.
+* **Self-preference** -- a model rates text from its own family higher. By
+  default the judge and the writer come from the same provider, which is a
+  reason to trust pairwise deltas over absolute scores. `MAS_JUDGE_MODEL` can
+  put the judge on the other provider, and a comparison *between* providers
+  should do exactly that: one fixed judge for both sides.
+* **Drift** -- the judge is pinned to an explicit model, so a score change means
+  the reports changed, not the judge. On OpenAI it also runs at temperature 0.
+  Current Claude models accept no sampling parameters, so a Claude judge is
+  pinned by model id alone and repeat scores of one report can vary slightly.
 
 And the step that is usually skipped: `agreement()` scores the judge against
 human labels. An unvalidated judge produces numbers that feel rigorous and mean

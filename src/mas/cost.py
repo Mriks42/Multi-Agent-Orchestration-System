@@ -24,17 +24,36 @@ from dataclasses import dataclass
 
 # USD per 1,000,000 tokens, as (input, output).
 #
-# Verified against developers.openai.com/api/docs/pricing on 2026-09-24 rather
-# than recalled: this file has the same failure mode as the hosting advice and
-# the fiscal calendar, both of which were wrong from memory. Dated snapshots
-# ("gpt-4o-2024-11-20") are not listed separately and price as their base model,
-# which is what the prefix match below is for.
+# Verified against the providers' published pricing rather than recalled: this
+# file has the same failure mode as the hosting advice and the fiscal calendar,
+# both of which were wrong from memory.
+#   OpenAI    developers.openai.com/api/docs/pricing               2026-09-24
+#   Anthropic platform.claude.com/docs/en/about-claude/pricing     2026-12-07
+# Dated snapshots ("gpt-4o-2024-11-20") are not listed separately and price as
+# their base model, which is what the prefix match below is for.
 PRICES: dict[str, tuple[float, float]] = {
     "gpt-4o-mini": (0.15, 0.60),
     "gpt-4o": (2.50, 10.00),
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-opus-5-5": (4.00, 20.00),
+    # Not chosen by default, but what an Opus 5.5 refusal can fall back to, and
+    # a fallback that went unpriced would make a total read as a floor.
+    "claude-opus-5": (5.00, 25.00),
+    "claude-opus-4-8": (5.00, 25.00),
+    "claude-sonnet-5": (2.00, 10.00),
 }
 
-PRICES_VERIFIED = "2026-09-24"
+PRICES_VERIFIED = "2026-12-07"
+
+# Models whose rate rises once a single request's prompt passes a size: Haiku
+# 5.5 costs $0.50 / $2.50 above 100,000 input tokens. This project's prompts sit
+# far below that, so the table keeps the base rate -- but a call over the line
+# marks its row unpriced, so the total says it is a floor instead of quietly
+# under-reporting.
+TIERED_ABOVE: dict[str, int] = {
+    "claude-haiku-5-5": 100_000,
+}
 
 
 def price_for(model: str) -> tuple[float, float] | None:
@@ -82,15 +101,20 @@ class Ledger:
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
-        self._rows: dict[tuple[str, str], list[int]] = defaultdict(lambda: [0, 0, 0])
+        # [calls, input tokens, output tokens, calls over a price tier]
+        self._rows: dict[tuple[str, str], list[int]] = defaultdict(lambda: [0, 0, 0, 0])
 
     def record(self, agent: str, model: str, input_tokens: int, output_tokens: int) -> None:
         """Add one call. Called once per LLM round-trip."""
+        model = model or "unknown"
+        input_tokens = int(input_tokens or 0)
         with self._lock:
-            row = self._rows[(agent or "unattributed", model or "unknown")]
+            row = self._rows[(agent or "unattributed", model)]
             row[0] += 1
-            row[1] += int(input_tokens or 0)
+            row[1] += input_tokens
             row[2] += int(output_tokens or 0)
+            if input_tokens > _tier_limit(model):
+                row[3] += 1
 
     def meter(self, agent: str):
         """A callable the agent layer can use without knowing about Ledger."""
@@ -103,8 +127,8 @@ class Ledger:
         out: dict[str, Spend] = {}
         with self._lock:
             rows = list(self._rows.items())
-        for (agent, model), (calls, inp, out_tok) in rows:
-            out[agent] = out.get(agent, Spend()) + _spend(model, calls, inp, out_tok)
+        for (agent, model), (calls, inp, out_tok, over) in rows:
+            out[agent] = out.get(agent, Spend()) + _spend(model, calls, inp, out_tok, over)
         return out
 
     def total(self) -> Spend:
@@ -114,23 +138,39 @@ class Ledger:
         return total
 
     def unpriced_models(self) -> set[str]:
-        """Models seen that PRICES has no entry for."""
+        """Models whose cost here is incomplete: not in PRICES at all, or with a
+        call past a price tier the table does not model (named as such)."""
         with self._lock:
-            models = {model for _, model in self._rows}
-        return {m for m in models if price_for(m) is None}
+            rows = list(self._rows.items())
+        out = set()
+        for (_, model), (*_, over) in rows:
+            if price_for(model) is None:
+                out.add(model)
+            elif over:
+                out.add(f"{model} (prompt over {_tier_limit(model):,} tokens)")
+        return out
 
     def __bool__(self) -> bool:
         with self._lock:
             return bool(self._rows)
 
 
-def _spend(model: str, calls: int, input_tokens: int, output_tokens: int) -> Spend:
+def _tier_limit(model: str) -> float:
+    """Prompt size above which `model` costs more than PRICES says, if any."""
+    matches = [name for name in TIERED_ABOVE if model.startswith(name)]
+    return TIERED_ABOVE[max(matches, key=len)] if matches else float("inf")
+
+
+def _spend(model: str, calls: int, input_tokens: int, output_tokens: int,
+           over_tier: int = 0) -> Spend:
     rates = price_for(model)
     if rates is None:
         return Spend(calls, input_tokens, output_tokens, 0.0, priced=False)
     per_in, per_out = rates
     cost = (input_tokens * per_in + output_tokens * per_out) / 1_000_000
-    return Spend(calls, input_tokens, output_tokens, cost, priced=True)
+    # Over a tier, the base-rate cost is a floor: still worth showing, but not
+    # to be read as the bill.
+    return Spend(calls, input_tokens, output_tokens, cost, priced=not over_tier)
 
 
 def usd_places(amounts) -> int:

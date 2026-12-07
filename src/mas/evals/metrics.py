@@ -17,6 +17,8 @@ import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
+from ..agents.figures import ungrounded_figures
+
 # A figure stated as established fact: "revenue was $3 billion", "rose 20%".
 # Attribution verbs ("reportedly", "estimated at") must NOT precede it.
 _FIGURE = re.compile(
@@ -47,6 +49,15 @@ class Metrics:
     sourced_finding_rate: float = 0.0
     orphan_citation_count: int = 0
     unattributed_figure_count: int = 0
+    ungrounded_figure_count: int = 0
+    """Material figures in the final report that no finding or source contains.
+
+    The one measure here that no model touches: `check_figures` run on the
+    published draft. Open issues depend on which Reviewer raised them, so
+    swapping the reviewing model swaps the ruler; this count does not move
+    with it, which is what makes a cross-provider comparison mean something.
+    Like the Reviewer it checks against the findings, not reality -- see
+    `agents/figures.py` for what it cannot see."""
     provenance_footer: bool = False
 
     # Grounding
@@ -137,6 +148,7 @@ def score_run(state, duration_s: float = 0.0, error: str = "") -> Metrics:
         sourced_finding_rate=round(sourced_finding_rate(findings), 3),
         orphan_citation_count=orphan_citations(body, sources),
         unattributed_figure_count=unattributed_figures(draft),
+        ungrounded_figure_count=len(ungrounded_figures(draft, findings, sources)),
         provenance_footer="## Provenance" in draft,
         citation_count=len(_CITATION.findall(body)),
         cited_section_rate=round(cited_section_rate(draft), 3),
@@ -169,6 +181,7 @@ def aggregate(runs: list[Metrics]) -> dict[str, Any]:
         "cited_section_rate": mean("cited_section_rate"),
         "citation_count": mean("citation_count"),
         "unattributed_figure_count": mean("unattributed_figure_count"),
+        "ungrounded_figure_count": mean("ungrounded_figure_count"),
         "orphan_citation_count": sum(m.orphan_citation_count for m in ok),
         "approval_rate": round(sum(1 for m in ok if m.approved) / len(ok), 3) if ok else 0.0,
         "revisions_used": mean("revisions_used"),
