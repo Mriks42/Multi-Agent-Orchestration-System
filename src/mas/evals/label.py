@@ -34,6 +34,11 @@ class Pair:
     b: str
     human: str = ""
     note: str = ""
+    evidence_a: dict | None = None
+    evidence_b: dict | None = None
+    """What each report was written from, when its run kept it -- the judge
+    needs it to judge grounding. Findings and source snippets only: page text
+    would multiply the file for nothing the judge is shown."""
 
     @property
     def labelled(self) -> bool:
@@ -83,19 +88,21 @@ def pairs_from_runs(runs: list[dict], seed: int = 0) -> list[Pair]:
     A/B order is shuffled so the human is not always shown the newer one first.
     """
     rng = random.Random(seed)
-    by_company: dict[str, list[tuple[str, str]]] = {}
+    by_company: dict[str, list[tuple[str, str, dict | None]]] = {}
 
     for run in runs:
+        stored = run.get("evidence") or {}
         for label, draft in (run.get("drafts") or {}).items():
             if draft:
-                by_company.setdefault(label, []).append((run["label"], draft))
+                by_company.setdefault(label, []).append(
+                    (run["label"], draft, _slim(stored.get(label))))
 
     pairs: list[Pair] = []
     for label, versions in sorted(by_company.items()):
         for i in range(len(versions) - 1):
-            (run_a, draft_a), (run_b, draft_b) = versions[i], versions[i + 1]
+            (run_a, draft_a, ev_a), (run_b, draft_b, ev_b) = versions[i], versions[i + 1]
             if rng.random() < 0.5:  # hide which run is which
-                (run_a, draft_a), (run_b, draft_b) = (run_b, draft_b), (run_a, draft_a)
+                (run_a, draft_a, ev_a), (run_b, draft_b, ev_b) = (run_b, draft_b, ev_b), (run_a, draft_a, ev_a)
             company, _, quarter = label.partition(" ")
             pairs.append(
                 Pair(
@@ -109,9 +116,22 @@ def pairs_from_runs(runs: list[dict], seed: int = 0) -> list[Pair]:
                     quarter=quarter,
                     a=draft_a,
                     b=draft_b,
+                    evidence_a=ev_a,
+                    evidence_b=ev_b,
                 )
             )
     return pairs
+
+
+def _slim(evidence: dict | None) -> dict | None:
+    """Findings and source snippets: what the judge is shown, nothing more."""
+    if not evidence:
+        return None
+    return {
+        "findings": evidence.get("findings", []),
+        "sources": [{k: v for k, v in s.items() if k != "content"}
+                    for s in evidence.get("sources", [])],
+    }
 
 
 def _pair_id(label: str, run_a: str, run_b: str) -> str:
@@ -131,7 +151,8 @@ def score_against_judge(deps: Deps, labels: LabelSet, on_pair=None) -> tuple[Agr
     """
     judge_labels: dict[str, str] = {}
     for pair in labels.labelled:
-        verdict = compare_reports(deps, pair.company, pair.quarter, pair.a, pair.b)
+        verdict = compare_reports(deps, pair.company, pair.quarter, pair.a, pair.b,
+                                  pair.evidence_a, pair.evidence_b)
         judge_labels[pair.item] = verdict.winner
         if on_pair:
             on_pair(pair, verdict)

@@ -137,6 +137,13 @@ def _score(args) -> int:
         console.print(
             f"[dim]Label at least {10 - result.n} more pair(s) before trusting this number.[/dim]"
         )
+    blind = sum(1 for p in labelset.labelled if not (p.evidence_a and p.evidence_b))
+    if blind:
+        console.print(
+            f"[yellow]{blind} of {result.n} pair(s) came from runs that kept no evidence, "
+            f"so the judge compared them without grounding.[/yellow] The agreement above "
+            f"says nothing about whether it can tell a sourced report from an invented one."
+        )
     return 0
 
 

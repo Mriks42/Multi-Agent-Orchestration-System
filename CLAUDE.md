@@ -375,7 +375,14 @@ a lot in cost and in how much of the user's own time they need.
    grounding and 2 non-redundancy on the Opus judge ($0.35): the absolute
    scores cannot see an approval's worth of difference, as recorded below,
    but every report losing on repetition is a consistent signal nothing else
-   in the pipeline raises.) 28 pairs are built and
+   in the pipeline raises. The pairwise path, `compare_reports`, had the same
+   flaw -- two drafts, no evidence, a rubric asking about "a finding below" --
+   and it is the one `mas-label score` uses, so the human-agreement number would
+   have measured a judge blind to grounding. Fixed: each report is shown its own
+   evidence, swapped with it; without evidence for both, grounding leaves the
+   rubric and the score output says so. **The 28 existing pairs come from
+   September runs that kept no evidence**, so their agreement will cover every
+   criterion but grounding; pairs built from 2026-12-07 results onward carry it.) 28 pairs are built and
    committed, so no further eval runs are needed. It waits only on the user
    spending ~20 minutes in `mas-label`. Lower priority than it looks: the
    ablation already validated the judge where it counts.

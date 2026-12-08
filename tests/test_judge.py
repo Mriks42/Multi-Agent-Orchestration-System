@@ -356,3 +356,63 @@ def test_rescoring_without_evidence_drops_the_blind_grounding_score():
     scores = rescore_drafts(_rescoring_judge([]), {"drafts": {"Acme Q4 2025": DRAFT_A}})
     assert "grounding" not in scores["Acme Q4 2025"]
     assert scores["Acme Q4 2025"]["no_evidence"] is True
+
+
+# ------------------------------------------------- comparisons see the evidence
+
+
+EVIDENCE_A = {"findings": [{"claim": "Revenue was $2.1 billion.", "topic": "f", "source_ids": [0]}],
+              "sources": [{"title": "Q4 release A", "snippet": "revenue $2.1 billion",
+                           "content": "page text the judge is not shown"}]}
+EVIDENCE_B = {"findings": [{"claim": "Things went well.", "topic": "f"}],
+              "sources": [{"title": "Blog post B", "snippet": "a blog"}]}
+
+
+def _comparing_judge(seen):
+    def handler(schema, messages, model):
+        seen.append(messages[-1]["content"])
+        return Verdict(winner="A", reason="r")
+    model = FakeChatModel(handlers={"Verdict": handler})
+    deps = make_deps(model)
+    deps.judge_llm = model
+    return deps
+
+
+def test_a_comparison_shows_each_report_its_own_evidence_in_both_orders():
+    """The comparison once showed the drafts alone -- the setup that scored fabrication 5/5."""
+    seen: list[str] = []
+    result = compare_reports(_comparing_judge(seen), "X", "Q4", DRAFT_A, DRAFT_B, EVIDENCE_A, EVIDENCE_B)
+
+    forward, swapped = seen
+    assert forward.index("Q4 release A") < forward.index("Blog post B")
+    assert swapped.index("Blog post B") < swapped.index("Q4 release A"), "evidence travels with its report"
+    assert "grounding:" in forward and "page text the judge is not shown" not in forward
+    assert result.grounding_judged is True
+
+
+def test_without_evidence_for_both_grounding_leaves_the_rubric():
+    seen: list[str] = []
+    result = compare_reports(_comparing_judge(seen), "X", "Q4", DRAFT_A, DRAFT_B, EVIDENCE_A, None)
+    assert "- grounding:" not in seen[0] and "Grounding is not judged" in seen[0]
+    assert result.grounding_judged is False
+
+
+def test_label_pairs_carry_evidence_and_shuffle_it_with_the_draft():
+    from mas.evals.label import pairs_from_runs
+
+    runs = [
+        {"label": "r1", "drafts": {"Acme Q4": "draft one"}, "evidence": {"Acme Q4": EVIDENCE_A}},
+        {"label": "r2", "drafts": {"Acme Q4": "draft two"}, "evidence": {"Acme Q4": EVIDENCE_B}},
+    ]
+    for seed in range(6):
+        (pair,) = pairs_from_runs(runs, seed=seed)
+        mine = EVIDENCE_A if pair.a == "draft one" else EVIDENCE_B
+        assert pair.evidence_a["sources"][0]["title"] == mine["sources"][0]["title"]
+        assert "content" not in pair.evidence_a["sources"][0], "page text stays out of labels.json"
+
+
+def test_pairs_saved_before_evidence_still_load():
+    from mas.evals.label import Pair
+
+    old = {"item": "i", "company": "Acme", "quarter": "Q4", "a": "x", "b": "y", "human": "A", "note": ""}
+    assert Pair(**old).evidence_a is None

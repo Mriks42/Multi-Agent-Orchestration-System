@@ -140,6 +140,8 @@ COMPARE_PROMPT = """Two market research reports on {company} ({quarter}).
 === REPORT B ===
 {b}
 
+{evidence}
+
 Rubric:
 {criteria}
 
@@ -185,6 +187,9 @@ class Comparison:
     swapped: str = ""
     reason: str = ""
     error: str = ""
+    grounding_judged: bool = False
+    """Whether the judge saw each report's evidence. Without it, grounding is
+    left out of the rubric rather than judged blind."""
 
     @property
     def winner(self) -> str:
@@ -206,8 +211,38 @@ class Comparison:
         return self.forward != {"A": "B", "B": "A", "tie": "tie"}[self.swapped]
 
 
-def _criteria_block() -> str:
-    return "\n".join(f"- {name}: {desc}" for name, desc in CRITERIA.items())
+def _criteria_block(grounding: bool = True) -> str:
+    return "\n".join(f"- {name}: {desc}" for name, desc in CRITERIA.items()
+                     if grounding or name != "grounding")
+
+
+# Grounding asks whether claims trace to "a finding below"; a comparison shows
+# two reports, so each needs its own evidence, labelled as its own.
+_COMPARE_GROUNDING = (
+    "- grounding: Every substantive claim is traceable to the evidence shown for "
+    "that report, cited as [n]. A confident, fluent claim with no finding behind "
+    "it is the WORST case, not a neutral one -- score it low however well it "
+    "reads. Claims from UNSOURCED findings must be hedged."
+)
+
+_NO_EVIDENCE = (
+    "Grounding is not judged in this comparison: the evidence these reports were "
+    "written from was not kept, and judging whether claims are supported without "
+    "seeing what supports them is how a fabricated report once scored 5/5. Judge "
+    "the remaining criteria only."
+)
+
+
+def _evidence_block(name: str, evidence: dict) -> str:
+    from ..agents.base import format_findings, format_sources
+    from ..state import Finding, Source
+
+    findings = [Finding(**f) for f in evidence.get("findings", [])]
+    sources = [Source(**{k: v for k, v in s.items() if k != "content"})
+               for s in evidence.get("sources", [])]
+    return (f"=== EVIDENCE BEHIND REPORT {name} ===\n"
+            f"Findings (UNSOURCED means the writer's recollection):\n{format_findings(findings)}\n"
+            f"Sources it may cite by index:\n{format_sources(sources)}")
 
 
 def score_report(deps: Deps, state) -> JudgeScore:
@@ -239,24 +274,41 @@ def score_report(deps: Deps, state) -> JudgeScore:
     )
 
 
-def compare_reports(deps: Deps, company: str, quarter: str, a: str, b: str) -> Comparison:
+def compare_reports(deps: Deps, company: str, quarter: str, a: str, b: str,
+                    evidence_a: dict | None = None, evidence_b: dict | None = None) -> Comparison:
     """Compare two drafts in both orderings.
 
     Two calls rather than one, deliberately: a single ordering measures the
     judge's position bias as much as the reports.
+
+    Each report is shown with the evidence it was written from, which travels
+    with it when the order is swapped -- two runs research separately, so one
+    report's findings say nothing about the other's. Without evidence for both,
+    grounding leaves the rubric. This path once showed the judge the two drafts
+    alone, the setup `score_report` was fixed for in September; it was missed
+    because nothing had run it since.
     """
     from ..agents.base import ask
 
-    result = Comparison(company=company)
+    grounded = bool(evidence_a and evidence_b)
+    result = Comparison(company=company, grounding_judged=grounded)
+    if grounded:
+        criteria = "\n".join([_COMPARE_GROUNDING, _criteria_block(grounding=False)])
+    else:
+        criteria = _criteria_block(grounding=False)
     try:
-        for label, (first, second) in (("forward", (a, b)), ("swapped", (b, a))):
+        orders = (("forward", (a, evidence_a), (b, evidence_b)),
+                  ("swapped", (b, evidence_b), (a, evidence_a)))
+        for label, (first, first_ev), (second, second_ev) in orders:
+            evidence = ("\n\n".join([_evidence_block("A", first_ev), _evidence_block("B", second_ev)])
+                        if grounded else _NO_EVIDENCE)
             verdict = ask(
                 deps.judge,
                 Verdict,
                 SYSTEM,
                 COMPARE_PROMPT.format(
                     company=company, quarter=quarter, a=_body(first), b=_body(second),
-                    criteria=_criteria_block(), scale=SCALE,
+                    evidence=evidence, criteria=criteria, scale=SCALE,
                 ),
                 meter=deps.meter("Judge"),
             )
