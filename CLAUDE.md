@@ -486,6 +486,12 @@ service staying awake fits *inside* the allowance.
 - `.github/workflows/keep-warm.yml` -- pings `/api/health` every 10 minutes.
   Needs a `DEMO_URL` repo secret; exits quietly without it.
 - `web/access.py`, `web/gallery.py`, `gallery/*.json` -- four real saved reports.
+  Replaced 2026-12-08 with Claude reports from `evals/eval-20261208T095601Z.json`
+  (Shopify, Datadog, Stripe approved; Snowflake not, its three open issues all real
+  Reviewer catches about an unsupported GAAP label), built
+  from the eval's drafts and evidence. The eval keeps no per-agent timings or
+  cost, so these entries have empty `steps` and no cost table; a regenerated
+  entry from a live web job would carry both.
 
 **The three steps left for the user:** create the Blueprint at
 dashboard.render.com, paste `OPENAI_API_KEY` and `MAS_ACCESS_CODE` when asked,

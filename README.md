@@ -370,9 +370,12 @@ reports** to everyone and gates only the part that costs money.
 falling back to open: a deployment that exposed the key because a variable was
 misspelled is the exact failure the setting exists to prevent.
 
-The saved reports in [gallery/](gallery/) are genuine runs kept whole —
-timings, fan-out, evidence, and the reviewer's unresolved objections. A gallery
+The saved reports in [gallery/](gallery/) are genuine runs from the final full
+eval (2026-12-08, on Claude): three it approved — Shopify, Datadog, Stripe —
+and one it did not, Snowflake, shown with the Reviewer's unresolved objections. A gallery
 showing only the flattering parts would be a worse advertisement than none.
+Each keeps its findings, sources and verdict; the eval does not record
+per-agent timings or cost, so these entries show no timeline.
 
 ## Running it distributed
 
