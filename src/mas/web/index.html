@@ -706,7 +706,11 @@ function render(job) {
       `<span class="detail">${running && i === 0 ? '<span class="spin"></span> working' : "waiting"}</span></li>`
     ).join("");
 
-  let html = `<div class="card"><ul class="agents">${rows}</ul></div>`;
+  // A finished saved report with no recorded steps would otherwise list every
+  // agent as "waiting", as if the run had never ended.
+  let html = job.status === "done" && !done.length
+    ? `<div class="card"><div class="detail" style="color:var(--dim)">Agent timeline not recorded for this saved run.</div></div>`
+    : `<div class="card"><ul class="agents">${rows}</ul></div>`;
 
   if (job.status === "done") {
     const p = job.provenance || {};
