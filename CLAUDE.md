@@ -326,7 +326,15 @@ a lot in cost and in how much of the user's own time they need.
    The through-line is stated once and is the actual pitch: none of the four
    was visible from reading the code.
 
-5. **Validate the LLM judge -- deferred, and unblocked.** 28 pairs are built and
+5. **Validate the LLM judge -- deferred, and unblocked.** (2026-12-08: the
+   re-scoring path, `rescore_drafts`, was showing the judge drafts *without*
+   their evidence -- the setup that scored fabrication 5/5 -- because no stored
+   run kept evidence until 2026-12-07. Fixed and tested. Five stored Claude
+   reports, two approved and three not, then all scored 3 overall, 4
+   grounding and 2 non-redundancy on the Opus judge ($0.35): the absolute
+   scores cannot see an approval's worth of difference, as recorded below,
+   but every report losing on repetition is a consistent signal nothing else
+   in the pipeline raises.) 28 pairs are built and
    committed, so no further eval runs are needed. It waits only on the user
    spending ~20 minutes in `mas-label`. Lower priority than it looks: the
    ablation already validated the judge where it counts.

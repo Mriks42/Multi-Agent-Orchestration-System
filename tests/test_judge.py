@@ -317,3 +317,42 @@ def test_a_judge_with_no_findings_still_scores_rather_than_crashing():
     deps.judge_llm = model
 
     assert score_report(deps, {"company": "X", "quarter": "Q4", "draft": DRAFT_A}).overall == 3
+
+
+# ------------------------------------------------------------- re-scoring
+
+
+def _rescoring_judge(seen):
+    def score(schema, messages, model):
+        seen.append(messages[-1]["content"])
+        return JudgeScore(scores=[CriterionScore(criterion=c, score=4, reason="r") for c in CRITERIA],
+                          overall=4)
+    model = FakeChatModel(handlers={"JudgeScore": score})
+    deps = make_deps(model)
+    deps.judge_llm = model
+    return deps
+
+
+def test_rescoring_shows_the_judge_each_drafts_stored_evidence():
+    """Re-scoring once passed the draft alone: the setup that scored fabrication 5/5."""
+    from mas.evals.judge import rescore_drafts
+
+    seen: list[str] = []
+    run = {
+        "drafts": {"Acme Q4 2025": DRAFT_A},
+        "evidence": {"Acme Q4 2025": {
+            "findings": [{"claim": "Revenue was $2.1B in Q4.", "topic": "f", "source_ids": [0]}],
+            "sources": [{"title": "Acme Q4 earnings release", "snippet": "revenue $2.1B"}],
+        }},
+    }
+    scores = rescore_drafts(_rescoring_judge(seen), run)
+    assert "Revenue was $2.1B in Q4." in seen[0] and "Acme Q4 earnings release" in seen[0]
+    assert scores["Acme Q4 2025"]["grounding"] == 4
+
+
+def test_rescoring_without_evidence_drops_the_blind_grounding_score():
+    from mas.evals.judge import rescore_drafts
+
+    scores = rescore_drafts(_rescoring_judge([]), {"drafts": {"Acme Q4 2025": DRAFT_A}})
+    assert "grounding" not in scores["Acme Q4 2025"]
+    assert scores["Acme Q4 2025"]["no_evidence"] is True

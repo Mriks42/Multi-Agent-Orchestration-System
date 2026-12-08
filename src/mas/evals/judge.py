@@ -323,17 +323,33 @@ def rescore_drafts(deps: Deps, run: dict, on_score=None) -> dict:
     A rubric change should be testable without regenerating twelve reports:
     the drafts are already saved, and holding them fixed isolates the judge's
     behaviour from the pipeline's.
+
+    The judge sees each draft's stored findings and sources, as `score_report`
+    always intended. This path once passed the draft alone -- the very setup
+    that had the judge score a fabricated report 5/5 on grounding -- and went
+    unnoticed because no stored run kept its evidence until 2026-12-07. A run
+    without evidence is still scored, but its grounding score is dropped and
+    the row says why: a grounding score made blind is worse than none.
     """
+    from ..state import Finding, Source
+
+    stored = run.get("evidence") or {}
     scores: dict[str, dict] = {}
     for label, draft in (run.get("drafts") or {}).items():
         if not draft:
             continue
         company, _, quarter = label.partition(" ")
+        found = stored.get(label)
+        state = {"company": company, "quarter": quarter, "draft": draft}
+        if found:
+            state["findings"] = [Finding(**f) for f in found.get("findings", [])]
+            state["sources"] = [Source(**s) for s in found.get("sources", [])]
         try:
-            verdict = score_report(
-                deps, {"company": company, "quarter": quarter, "draft": draft}
-            )
+            verdict = score_report(deps, state)
             scores[label] = {"overall": verdict.overall, **verdict.by_criterion()}
+            if not found:
+                scores[label].pop("grounding", None)
+                scores[label]["no_evidence"] = True
         except Exception as exc:
             log.warning("rescore failed for %s: %s", label, exc)
             scores[label] = {"error": f"{type(exc).__name__}: {exc}"}
