@@ -15,7 +15,6 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from rich.console import Console
-from rich.panel import Panel
 
 from ..config import load_settings
 from ..deps import Deps
@@ -37,12 +36,19 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--labels", type=Path, default=DEFAULT_PATH)
     parser.add_argument("--evals", type=Path, default=Path("evals"))
     parser.add_argument("--limit", type=int, default=None, help="Label at most this many")
+    parser.add_argument(
+        "--evidence-only", action="store_true",
+        help="build: pair only runs that kept their evidence (2026-12-07 on), so the "
+             "judge can be checked on grounding too",
+    )
     return parser
 
 
 def _build(args) -> int:
     runs = [json.loads(Path(f).read_text(encoding="utf-8"))
             for f in sorted(glob.glob(str(args.evals / "eval-*.json")))]
+    if args.evidence_only:
+        runs = [r for r in runs if r.get("evidence")]
     if len(runs) < 2:
         console.print(
             f"[yellow]Need at least two stored eval runs to build pairs; found {len(runs)}.[/yellow]\n"
@@ -80,20 +86,26 @@ def _label(args) -> int:
 
     console.print(
         f"[bold]{len(todo)} pair(s) to label.[/bold] Which report is better overall?\n"
-        "[dim]a / b / t (tie) / s (skip) / q (save and quit). "
+        "[dim]Each report opens in full in a pager: scroll with space or arrows, q to close.\n"
+        "Then a / b / t (tie) / s (skip) / q (save and quit), or 1 / 2 to reread A / B. "
         "You are not told which is which — that is the point.[/dim]\n"
     )
 
     for i, pair in enumerate(todo, 1):
         console.rule(f"[bold]{i}/{len(todo)}[/bold]  {pair.company} {pair.quarter}")
-        for name, draft in (("A", pair.a), ("B", pair.b)):
-            console.print(Panel(_body(draft)[:2200], title=f"REPORT {name}", expand=False))
+        reports = {"1": ("A", pair.a), "2": ("B", pair.b)}
+        for key in ("1", "2"):
+            console.input(f"[dim]Enter to read report {reports[key][0]}[/dim] ")
+            _read(*reports[key])
 
         while True:
-            choice = console.input("[bold]better? (a/b/t/s/q)[/bold] ").strip().lower()
+            choice = console.input("[bold]better? (a/b/t/s/q, 1/2 reread)[/bold] ").strip().lower()
+            if choice in reports:
+                _read(*reports[choice])
+                continue
             if choice in ("a", "b", "t", "s", "q"):
                 break
-            console.print("[dim]a, b, t, s or q[/dim]")
+            console.print("[dim]a, b, t, s, q, or 1 / 2 to reread[/dim]")
 
         if choice == "q":
             break
@@ -145,6 +157,19 @@ def _score(args) -> int:
             f"says nothing about whether it can tell a sourced report from an invented one."
         )
     return 0
+
+
+def _read(name: str, draft: str) -> None:
+    """The whole report, as the judge sees it, in a pager.
+
+    It once printed the first 2,200 characters -- the title and executive
+    summary, about a seventh of a report -- while the judge read every word,
+    so the human-agreement score would have compared two different readings.
+    Markup off: rich would otherwise swallow every "[2]" citation.
+    """
+    with console.pager():
+        console.rule(f"REPORT {name}")
+        console.print(_body(draft), markup=False, highlight=False)
 
 
 def _status(args) -> int:

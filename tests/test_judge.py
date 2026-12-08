@@ -416,3 +416,31 @@ def test_pairs_saved_before_evidence_still_load():
 
     old = {"item": "i", "company": "Acme", "quarter": "Q4", "a": "x", "b": "y", "human": "A", "note": ""}
     assert Pair(**old).evidence_a is None
+
+
+def test_the_labeller_reads_the_whole_report_citations_and_all(monkeypatch, tmp_path):
+    """It once showed the first 2,200 characters while the judge read every word."""
+    import contextlib
+    import io
+
+    from rich.console import Console
+
+    from mas.evals import label_cli
+    from mas.evals.label import LabelSet, Pair
+
+    long_tail = "Closing section with the decisive figure, $9 million [3]."
+    draft = "# R\n\n## A\n\n" + ("Filler sentence about the quarter. " * 120) + "\n\n## Z\n\n" + long_tail
+    path = tmp_path / "labels.json"
+    LabelSet(pairs=[Pair(item="i", company="Acme", quarter="Q4", a=draft, b="# R\n\n## B\n\nShort.")]).save(path)
+
+    out = io.StringIO()
+    fake = Console(file=out, width=200)
+    monkeypatch.setattr(fake, "pager", lambda *a, **k: contextlib.nullcontext())
+    answers = iter(["", "", "1", "b"])  # read A, read B, reread A, choose B
+    monkeypatch.setattr(fake, "input", lambda *a, **k: next(answers))
+    monkeypatch.setattr(label_cli, "console", fake)
+
+    assert label_cli.main(["label", "--labels", str(path)]) == 0
+    shown = out.getvalue()
+    assert shown.count(long_tail) == 2, "the end of the report, twice: read and reread"
+    assert LabelSet.load(path).pairs[0].human == "B"

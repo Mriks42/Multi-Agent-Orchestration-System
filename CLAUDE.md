@@ -382,7 +382,14 @@ a lot in cost and in how much of the user's own time they need.
    evidence, swapped with it; without evidence for both, grounding leaves the
    rubric and the score output says so. **The 28 existing pairs come from
    September runs that kept no evidence**, so their agreement will cover every
-   criterion but grounding; pairs built from 2026-12-07 results onward carry it.) 28 pairs are built and
+   criterion but grounding; pairs built from 2026-12-07 results onward carry it.
+   And the labeller showed each report's **first 2,200 characters** -- title
+   and executive summary, a seventh of a report -- while the judge read all of
+   it, so agreement would have compared different readings; that is also where
+   "~20 minutes" for 28 pairs came from. Reports now open in full in a pager.
+   Twelve pairs with evidence, from the Claude runs, are in
+   `evals/labels-claude.json` (`mas-label build --evidence-only`); at 3-5
+   minutes a pair read properly, that is 40-60 minutes of labelling.) 28 pairs are built and
    committed, so no further eval runs are needed. It waits only on the user
    spending ~20 minutes in `mas-label`. Lower priority than it looks: the
    ablation already validated the judge where it counts.

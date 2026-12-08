@@ -717,7 +717,7 @@ pip install -e ".[dev]"     # pytest and httpx; not needed just to run a report
 pytest
 ```
 
-511 tests covering the routing table, the revision loop and which sections it reaches, budget exhaustion,
+512 tests covering the routing table, the revision loop and which sections it reaches, budget exhaustion,
 citation validation, figure grounding, provenance labelling, cost accounting,
 both model providers -- including the real Claude SDK over a mock transport --
 MCP access modes and audit masking,
@@ -739,6 +739,15 @@ mas-eval --smoke --judge          # run twice, so there are two versions to comp
 mas-label build                   # pair them up
 mas-label                         # you pick the better one, blind
 mas-label score                   # replay the judge, report agreement
+```
+
+Pairs from runs that kept their evidence (2026-12-07 on) let the judge be
+checked on grounding as well; older pairs leave grounding out and the score
+says so. Twelve such pairs are built in `evals/labels-claude.json`:
+
+```bash
+mas-label --labels evals/labels-claude.json         # each report opens in full
+mas-label score --labels evals/labels-claude.json   # about 2 judge calls per pair
 ```
 
 You are never shown which report came from which run, and A/B order is shuffled
