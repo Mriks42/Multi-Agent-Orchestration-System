@@ -317,8 +317,10 @@ figures and was *approved*, because research set `publicly_reports` false for
 a company under acquisition, which skips the follow-up search and the
 never-approve-without-revenue gate. The gate rests on one model judgement; a
 deterministic answer (a case attribute, or a ticker in the sources) would
-close it. Two of four probes failed on "credit balance too low" and are
-unmeasured, not missed. The judge, replayed over the 11 human-labelled pairs
+close it. Two of four probes failed on "credit balance too low"; rerun with
+`--probes-only` afterwards, 4/4 caught and 0/1 false positives -- including
+`unsourced_stated_as_fact`, the probe the Reviewer's acceptance of cited
+source text could have weakened. The judge, replayed over the 11 human-labelled pairs
 ($2.19), agreed 7/11; on the 6 blind pairs, 4 agreements, 2 order-flip ties,
 0 opposite picks; both opposite picks were on not-blind pairs, one of them
 preferring the GAAP-mislabelled Datadog report.

@@ -929,8 +929,10 @@ flagged figure per report against three, and the citation check firing on two
 findings. Revenue matched the filings in 3 of 4: Confluent's report fell back
 to Q4 2024 figures and was approved anyway, because research judged a company
 under acquisition not to publish results and so skipped the completeness
-check. Two of the four probes could not run when the API credit ran out; the
-two that ran were caught. Approval is not the same as quality — see the human
+check. Two of the four probes could not run when the API credit ran out; rerun
+alone afterwards, all four were caught with no false alarm, including the
+unsourced-figure probe that the Reviewer's new acceptance of cited source text
+might have weakened. Approval is not the same as quality — see the human
 labels below — and five cases now ask for "Q4 FY2025", so this run is not a
 like-for-like comparison with the day before.
 
