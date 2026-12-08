@@ -922,6 +922,28 @@ baseline scored first drafts — and it is one run per company. Its 36
 ungrounded figures, read by hand, were all correct arithmetic, which is what
 led to the derivation fix above.
 
+**The final full suite** (2026-12-08, `evals/eval-20261208T095601Z.json`,
+$2.92): 12 of 12 reports, **6 approved** (Shopify, Datadog, Zscaler,
+Confluent, Stripe, Databricks) against 1 the day before, an average of one
+flagged figure per report against three, and the citation check firing on two
+findings. Revenue matched the filings in 3 of 4: Confluent's report fell back
+to Q4 2024 figures and was approved anyway, because research judged a company
+under acquisition not to publish results and so skipped the completeness
+check. Two of the four probes could not run when the API credit ran out; the
+two that ran were caught. Approval is not the same as quality — see the human
+labels below — and five cases now ask for "Q4 FY2025", so this run is not a
+like-for-like comparison with the day before.
+
+**Checked against a person.** Eleven pairs of Claude reports were labelled by
+hand, blind to run and approval, then the judge replayed them
+(`mas-label score`, $2.19): it agreed on 7 of 11, and on the six fully blind
+pairs it never picked the opposite report — two were ties because it changed
+its verdict when the order was swapped, which the position-bias control
+records as a tie. Both outright disagreements were on pairs the labeller had
+seen discussed beforehand; one was the judge preferring the report that called
+a non-GAAP margin GAAP, the error it cannot see because it trusts the
+findings. n=11, one labeller: a first measurement, not a validation.
+
 **Four live runs of the three cases it flagged most** (NVIDIA, Datadog, Braze;
 $0.71–0.85 each) then tracked the fix: figures flagged 23 → 6 → 5 → 3, and the
 last three were correct arithmetic the check then learned to read ("$8.0
