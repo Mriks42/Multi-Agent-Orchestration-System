@@ -704,7 +704,7 @@ pip install -e ".[dev]"     # pytest and httpx; not needed just to run a report
 pytest
 ```
 
-480 tests covering the routing table, the revision loop and which sections it reaches, budget exhaustion,
+484 tests covering the routing table, the revision loop and which sections it reaches, budget exhaustion,
 citation validation, figure grounding, provenance labelling, cost accounting,
 both model providers -- including the real Claude SDK over a mock transport --
 MCP access modes and audit masking,
@@ -907,6 +907,8 @@ Datadog draft asserted something about market definitions that no source
 states. Braze was then blocked only by shares stated without working, so the
 Writer's rules now say what the check accepts — a calculated figure carries its
 working — and the next Braze report was approved with no open issues: the first
-approval of a public company in the eval. That is n=1, and the rule's example
-then quoted Braze's own figures (it no longer does), so it shows the rule can
-work, not that it generalises.
+approval of a public company in the eval. That run was contaminated — the
+rule's example quoted Braze's own figures — so the example now uses made-up
+numbers, and the next Datadog report was approved too: no open issues, revenue
+right, 14 calculations shown. Two approvals, one run each: evidence the rule
+works, not yet a rate.

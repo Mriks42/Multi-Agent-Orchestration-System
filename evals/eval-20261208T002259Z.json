@@ -1,0 +1,355 @@
+{
+  "label": "20261208T002259Z",
+  "model": "claude-haiku-5-5",
+  "reviewer_model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "max_revisions": 2,
+  "figure_check": 2,
+  "cases": [
+    {
+      "company": "Datadog",
+      "quarter": "Q4 2025",
+      "sourced_finding_rate": 1.0,
+      "orphan_citation_count": 0,
+      "unattributed_figure_count": 12,
+      "ungrounded_figure_count": 0,
+      "derived_figure_count": 14,
+      "provenance_footer": true,
+      "revenue_correct": true,
+      "searches_empty": 0,
+      "pages_read": 2,
+      "follow_up_searched": false,
+      "coverage_gap_count": 0,
+      "citation_count": 56,
+      "cited_section_rate": 1.0,
+      "distinct_sources_cited": 7,
+      "approved": true,
+      "revisions_used": 2,
+      "open_issue_count": 0,
+      "blocker_count": 0,
+      "section_count": 6,
+      "word_count": 1520,
+      "duration_s": 121.0,
+      "error": "",
+      "extra": {
+        "coverage": "high",
+        "cost_usd": 0.2418
+      }
+    }
+  ],
+  "summary": {
+    "runs": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "failures": [],
+    "sourced_finding_rate": 1.0,
+    "cited_section_rate": 1.0,
+    "citation_count": 56.0,
+    "unattributed_figure_count": 12.0,
+    "ungrounded_figure_count": 0.0,
+    "derived_figure_count": 14.0,
+    "coverage_gap_count": 0.0,
+    "revenue_correct_rate": 1.0,
+    "revenue_checked": 1,
+    "searches_empty": 0.0,
+    "pages_read": 2.0,
+    "orphan_citation_count": 0,
+    "approval_rate": 1.0,
+    "revisions_used": 2.0,
+    "word_count": 1520.0,
+    "duration_s": 121.0
+  },
+  "by_coverage": {
+    "high": {
+      "cases": 1,
+      "sourced_finding_rate": 1.0,
+      "unattributed_figure_count": 12.0,
+      "ungrounded_figure_count": 0.0,
+      "citation_count": 56.0
+    }
+  },
+  "total_duration_s": 121.0,
+  "cost": {
+    "usd": 0.2418,
+    "calls": 16,
+    "input_tokens": 99298,
+    "output_tokens": 32962,
+    "priced": true,
+    "by_agent": {
+      "Research Agent": 0.0022,
+      "Planning Agent": 0.0011,
+      "Writer Agent": 0.0176,
+      "Reviewer Agent": 0.2209
+    }
+  },
+  "drafts": {
+    "Datadog Q4 2025": "# Datadog Q4 2025 Market Research Report\n\n## Executive Summary\n\nDatadog closed Q4 2025 with strong results but guided to a sharp slowdown in 2026. Q4 revenue was $953 million, up 29% year-over-year and above the high end of its guidance range [2][1]. The GAAP operating margin was 24%, level with Q4 2024 [2], and free cash flow was $291 million, a 31% margin [2].\n\nThe customer base grew and deepened. Datadog had about 32,700 customers, up from about 30,000 a year earlier, and about 4,310 customers paid $100,000 or more in annual recurring revenue (ARR), up from about 3,610 [2]. These larger accounts generated about 90% of ARR [2]. Commitment is also visible in product use: 84% of customers used two or more products at the end of Q4 2025 [2].\n\nThe outlook is the main concern. Full-year 2026 revenue guidance is $4.06 billion to $4.10 billion, or 18% to 20% growth [2][1]. Full-year 2025 revenue grew 28% to $3.43 billion [4]. Comparing full-year to full-year, growth is guided down 8 to 10 percentage points (28% \u2212 20% = 8; 28% \u2212 18% = 10). Q1 2026 guidance of $951 million to $961 million implies 25% to 26% growth [2], so the deceleration is expected to continue through the year. The sources provide no quarterly guidance beyond Q1.\n\nAdjusted earnings per share were $0.59 against a consensus estimate of $0.55 [0][4]. Executives should treat Q4 as a strong quarter, but the 2026 range is the number that matters for planning.\n\n## Q4 2025 Financial Performance\n\nDatadog's Q4 2025 results (quarter ended December 31, 2025) beat expectations on both revenue and adjusted earnings. Revenue was $953 million, up 29% year-over-year and above the high end of the company's guidance range [2][1]. One summary also reports revenue exceeding analyst expectations [4].\n\nGross profit was $776 million, a gross margin of 81.4% [2]. Margins held essentially flat: the gross margin was up 0.2 points from 81.2% in Q3 2025 (81.4% \u2212 81.2%) and down 0.3 points from 81.7% in Q4 2024 (81.4% \u2212 81.7%) [2]. The year-over-year dip is small.\n\nGAAP operating income was $230 million, a 24% operating margin ($230 million \u00f7 $953 million), compared with 23% in Q3 2025 and 24% in Q4 2024 [2]. Operating expenses grew 29% year-over-year [2], the same pace as revenue, which is consistent with the stable margin. Free cash flow was $291 million, a 31% free cash flow margin [2].\n\nAdjusted (non-GAAP) earnings per share were $0.59, against a consensus estimate of $0.55 [0][4]. That is $0.04 above consensus, or about 7% ($0.04 \u00f7 $0.55). Consensus figures come from third-party sources and are not company guidance.\n\nFull-year 2025 figures are separate from Q4. Full-year revenue was $3.43 billion, up 28% year-over-year [4]. That figure covers the twelve months ended December 31, 2025, not the fourth quarter alone.\n\nGap: the sources reviewed do not provide Q4 2025 non-GAAP operating income or a gross margin comparison against internal expectations, so this section cannot say whether margins beat plan.\n\n## Profitability and Cash Generation\n\nQ4 2025 operating margin is covered in Q4 2025 Financial Performance. This section examines cash generation.\n\nIn Q4 2025, Datadog generated $291 million of free cash flow, a 31% free cash flow margin ($291M \u00f7 $953M \u2248 31%) [2]. That exceeded the quarter's GAAP operating income of $230 million [2]. Q4 operating cash flow was $327 million [4], so free cash flow was about $36 million below operating cash flow ($327M \u2212 $291M). The sources do not itemize that difference.\n\nFull-year 2025 figures cover the fiscal year ended December 31, 2025, not Q4 alone. Datadog reported full-year operating cash flow of $1,050 million and free cash flow of $915 million [4]. On full-year revenue of $3.43 billion [4], free cash flow equalled about 27% of revenue ($915M \u00f7 $3,430M), and operating cash flow equalled about 31% ($1,050M \u00f7 $3,430M). Free cash flow was about 87% of operating cash flow ($915M \u00f7 $1,050M).\n\nQ4 free cash flow of $291 million was about 32% of the full-year total ($291M \u00f7 $915M). The sources do not provide free cash flow for Q1\u2013Q3 2025, so this share cannot be compared with other quarters or used to judge how evenly cash was generated through the year.\n\n## Customer Base and Product Adoption\n\nDatadog ended Q4 2025 with about 32,700 customers, up from about 30,000 a year earlier, an increase of about 9% (2,700 \u00f7 30,000) [2]. Growth was faster among larger accounts. Customers paying $100,000 or more in annual recurring revenue (ARR) rose to about 4,310 from about 3,610, an increase of about 19% (700 \u00f7 3,610) [2]. These customers make up about 13% of the customer base (4,310 \u00f7 32,700) but generate about 90% of ARR [2].\n\nAccounts above $1 million in ARR reached 603, up 31% from 462 (141 \u00f7 462) [4]. The source does not state the measurement date, so this count cannot be confirmed as a Q4 2025 figure and should be read as indicative only.\n\nCustomers are also using more of the platform. As of the end of Q4 2025, 84% of all customers used two or more products [2]. The source does not break this figure out by account size. Reach into large enterprises is substantial: 48% of the Fortune 500 were Datadog customers as of December 2025 [2].\n\nTaken together, the figures show a customer base that is expanding and concentrating in larger accounts. Customer count grew about 9% over the year, while the $100,000-plus cohort grew about 19%. The business therefore depends heavily on a relatively small group of large customers (about 13% of customers generating about 90% of ARR) [2]. Retaining and expanding those accounts likely matters more to revenue than adding new small customers.\n\n## Market Context and Competitive Position\n\nDatadog operates in a crowded observability market and is named a Leader alongside its main rivals. The July 2025 Gartner Magic Quadrant for Observability Platforms named Datadog, Dynatrace, Splunk (Cisco), New Relic, Elastic and Grafana Labs as Leaders [12]. We have not reviewed the Gartner report directly. The secondary summary we used describes the leaders as showing \"maturing platform parity\" [12], so the Magic Quadrant does not clearly separate vendors on its own.\n\nOne market research report names Dynatrace, Datadog, Cisco Systems (Splunk Observability), New Relic and Elastic as the major companies in the global observability tools market [10].\n\nMarket size is much less certain. Two estimates for 2025 differ roughly threefold: $3.16 billion [18] and $10.47 billion [10] ($10.47 billion \u00f7 $3.16 billion \u2248 3.3). The gap reflects different research firms' definitions and scope rather than a measured value. The lower estimate is also too small to serve as a denominator for market share. Datadog's full-year 2025 revenue of $3.43 billion, up 28% [4], exceeds it ($3.43 billion \u00f7 $3.16 billion \u2248 1.09), which means the two figures do not measure the same thing. Datadog's full-year figure is not a Q4 figure, and the market estimates are for calendar 2025, so the comparison is directional only.\n\nNo single market size should be relied on. This report does not calculate a Datadog market share, because the sources reviewed do not provide a consistent basis for one.\n\n## Outlook and Recommendations\n\nDatadog's guidance points to a sharp slowdown. Q4 2025 revenue of $953 million grew 29% year-over-year and came in above the high end of guidance [2]. For Q1 2026, the company guided revenue to $951 million to $961 million, or 25% to 26% growth, and non-GAAP operating income to $195 million to $205 million [2]. For full-year 2026, it guided revenue to $4.06 billion to $4.10 billion, or 18% to 20% growth [2][1]. Those ranges check against full-year 2025 revenue of $3.43 billion [4]: $4.06B \u00f7 $3.43B \u2248 1.18, about 18% growth; $4.10B \u00f7 $3.43B \u2248 1.20, about 20% growth. Full-year 2025 revenue grew 28% [4]. The 29% figure applies to Q4 2025 alone [2]. The findings reviewed do not explain the expected deceleration.\n\nStakeholders should track the following:\n\n- **Quarterly revenue growth against guidance.** Compare each reported quarter with the Q1 2026 range (25% to 26%, $951M to $961M) and the full-year range (18% to 20%, $4.06B to $4.10B) [2][1]. Because Q1 is guided above the full-year range, the remaining quarters would need to grow more slowly than Q1 on average.\n- **Expansion among large accounts.** Datadog had about 4,310 customers with ARR of $100,000 or more at Q4 2025, up from about 3,610 a year earlier, and these customers generated about 90% of ARR [2]. Watch whether this group keeps growing at its recent pace (about 19%, or 700 \u00f7 3,610) [2].\n- **The date behind the $1 million customer count.** Datadog reported 603 customers with ARR over $1 million, up 31% from 462 [4]. The source does not state the measurement date, so do not compare this figure with Q4 2025 values until the date is confirmed.\n\nOn third-party data, treat market size estimates with caution. Published 2025 estimates differ, from $3.16 billion [18] to $10,470 million [10], largely because research firms define the market differently. Rely on Datadog's company-reported results when assessing its performance.\n\n---\n\n## Provenance\n\n16 of 16 findings are backed by a retrieved source; 0 rest on model recollection and need verification.\n\n---\n\n## Review status\n\n**Approved.** The Reviewer raised no blocking or major issues.\n\nThe Reviewer checks this draft against the findings above, not against reality. A figure that research collected wrongly can still pass review.\n"
+  },
+  "evidence": {
+    "Datadog Q4 2025": {
+      "findings": [
+        {
+          "claim": "Datadog reported total revenue of $953 million for Q4 2025 (quarter ended December 31, 2025), up 29% year-over-year and above the high end of its guidance range.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2,
+            1,
+            8,
+            4
+          ]
+        },
+        {
+          "claim": "Datadog's Q4 2025 gross profit was $776 million, a gross margin of 81.4%, compared with 81.2% in Q3 2025 and 81.7% in Q4 2024.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Datadog's Q4 2025 GAAP operating income was $230 million, a 24% operating margin, compared with 23% in Q3 2025 and 24% in Q4 2024.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Datadog's Q4 2025 operating expenses grew 29% year-over-year.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Datadog generated $291 million of free cash flow in Q4 2025, a 31% free cash flow margin.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Datadog reported Q4 2025 adjusted (non-GAAP) earnings per share of $0.59, versus a consensus estimate of $0.55.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            0,
+            4
+          ]
+        },
+        {
+          "claim": "For full-year 2025 (fiscal year ended December 31, 2025), Datadog reported revenue of $3.43 billion, up 28% year-over-year; this is a full-year figure, not Q4 alone.",
+          "topic": "financials",
+          "confidence": "medium",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "For full-year 2025, Datadog reported operating cash flow of $1,050 million and free cash flow of $915 million; these are full-year figures, not Q4 figures (Q4 operating cash flow was $327 million per the same summary).",
+          "topic": "financials",
+          "confidence": "medium",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "As of Q4 2025, Datadog had about 32,700 customers, up from about 30,000 a year earlier, and about 4,310 customers with ARR of $100,000 or more, up from about 3,610; these customers generated about 90% of ARR.",
+          "topic": "customers",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "As of December 2025, 48% of the Fortune 500 were Datadog customers, and 84% of Datadog customers used two or more products at the end of Q4 2025.",
+          "topic": "customers",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Datadog reported 603 customers with ARR over $1 million, up 31% from 462 a year earlier; the source summary does not state the exact measurement date, so the period is unconfirmed.",
+          "topic": "customers",
+          "confidence": "medium",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "Datadog guided Q1 2026 revenue to $951 million to $961 million (25% to 26% year-over-year growth) and non-GAAP operating income to $195 million to $205 million; these are forward guidance figures, not Q4 2025 results.",
+          "topic": "guidance",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Datadog guided full-year 2026 revenue to $4.06 billion to $4.10 billion, representing 18% to 20% year-over-year growth.",
+          "topic": "guidance",
+          "confidence": "high",
+          "source_ids": [
+            2,
+            1
+          ]
+        },
+        {
+          "claim": "Datadog is listed on NASDAQ under the ticker DDOG and publishes quarterly and annual financial results, so it is a publicly reporting company.",
+          "topic": "company profile",
+          "confidence": "high",
+          "source_ids": [
+            8
+          ]
+        },
+        {
+          "claim": "Market size estimates for observability tools and platforms differ by source and scope: one report puts the 2025 market at $3.16 billion, growing to $3.53 billion in 2026 at an 11.7% CAGR, while another puts the 2025 market at $10,470 million; these are different research firms' definitions, not a single measured value.",
+          "topic": "market",
+          "confidence": "medium",
+          "source_ids": [
+            18,
+            10
+          ]
+        },
+        {
+          "claim": "Dynatrace, Datadog, Cisco Systems (Splunk Observability), New Relic and Elastic are named as major companies in the global observability tools market; all of Datadog, Dynatrace, Splunk, New Relic, Elastic and Grafana Labs were named Leaders in the July 2025 Gartner Magic Quadrant for Observability Platforms.",
+          "topic": "competition",
+          "confidence": "medium",
+          "source_ids": [
+            10,
+            12
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Datadog (DDOG) Q4 2025 Earnings Results & Call Transcript",
+          "url": "https://www.marketbeat.com/earnings/reports/2026-2-10-datadog-inc-stock/",
+          "snippet": "Feb 10, 2026 \u00b7 Datadog reported Q4 2025 earnings of $0.59 per share on February 10, 2026, beating the $0.55 consensus estimate, on revenue of $953.19 million. See the results and press release for DDOG at MarketBeat."
+        },
+        {
+          "title": "Datadog, Inc. (DDOG) Q4 FY2025 earnings call transcript",
+          "url": "https://finance.yahoo.com/quote/DDOG/earnings/DDOG-Q4-2025-earnings_call-411357.html?fr=sycsrp_catchall",
+          "snippet": "Feb 10, 2026 \u00b7 Datadog delivered Q4 2025 revenue of $953M, up 29% YoY and above guidance, with robust free cash flow and strong customer growth. Management issued FY26 guidance for 18%-20% revenue..."
+        },
+        {
+          "title": "Datadog (DDOG) Q4 2025 Earnings Transcript - The Motley Fool",
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/02/10/datadog-ddog-q4-2025-earnings-transcript/",
+          "snippet": "Feb 10, 2026 \u00b7 Regarding our Q4 financial performance and key metrics, revenue was $953 million, an increase of 29% year-over-year and above the high end of our guidance range."
+        },
+        {
+          "title": "DDOG Q4 2025 Earnings Call Transcript & Results",
+          "url": "https://earningslabs.com/stock/DDOG/2025/Q4",
+          "snippet": "Feb 10, 2026 \u00b7 Regarding our Q4 financial performance and key metrics, revenue was $953 million, an increase of 29% year-over-year and above the high end of our guidance range."
+        },
+        {
+          "title": "Datadog Reports Q4 and Full-Year 2025 Earnings with Strong ...",
+          "url": "https://mlq.ai/news/datadog-reports-robust-q4-and-full-year-2025-earnings-with-strong-revenue-growth/",
+          "snippet": "Feb 10, 2026 \u00b7 Datadog Inc. reported fourth-quarter 2025 revenue of $953 million, a 29% increase from the prior year, exceeding analyst expectations. The company also posted full-year revenue of $3.43 billion, up 28%, and adjusted earnings per share of $0.59, surpassing the consensus estimate of $0.55. [1][2][8]"
+        },
+        {
+          "title": "Newsroom - Datadog",
+          "url": "https://www.datadoghq.com/about/latest-news/press-releases/",
+          "snippet": "See metrics from all of your apps, tools & services in one place with Datadog's cloud monitoring as a service solution. Try it for free."
+        },
+        {
+          "title": "DASH 2025: Guide to Datadog\u2019s newest announcements",
+          "url": "https://www.datadoghq.com/blog/dash-2025-new-feature-roundup-keynote/",
+          "snippet": "Jun 10, 2025 \u00b7 Review all the major keynote announcements below, including major updates to Datadog\u2019s infrastructure monitoring, software delivery, and governance capabilities."
+        },
+        {
+          "title": "DASH 2025 Product Announcements - YouTube",
+          "url": "https://www.youtube.com/playlist?list=PLdh-RwQzDsaOoF5jUjjsqInWBHMXk_oBs",
+          "snippet": "DASH 2025 Product Announcements by Datadog \u2022 Playlist \u2022 13 videos \u2022 1,695 views Play all"
+        },
+        {
+          "title": "Datadog Announces Fourth Quarter and Fiscal Year 2025 ...",
+          "url": "https://www.marketscreener.com/news/datadog-announces-fourth-quarter-and-fiscal-year-2025-financial-results-ce7e5adcd98ef023",
+          "snippet": "Feb 10, 2026 \u00b7 NEW YORK, Feb. 10, 2026 (GLOBE NEWSWIRE) -- Datadog, Inc. (NASDAQ:DDOG), the AI-powered observability and security platform for cloud applications, today announced financial results for its fourth quarter and fiscal year ended December 31, 2025."
+        },
+        {
+          "title": "Observability Tools and Platforms Market Companies, Size ...",
+          "url": "https://www.precedenceresearch.com/observability-tools-and-platforms-market",
+          "snippet": "Sep 9, 2026 \u00b7 North America dominated the observability tools and platforms market with the largest share of 42% in 2025. This is mainly due to the rapid cloud migration and concentration of key players like Dynatrace and Datadog in the region."
+        },
+        {
+          "title": "Global Observability Tools Market Size, Share & Forecast, By ...",
+          "url": "https://www.kenresearch.com/industry-reports/global-observability-tools-market",
+          "snippet": "The Global Observability Tools Market worth USD 10,470 million in 2025 is growing at a CAGR of 14.01% to reach USD 22,990 million by 2031. Datadog, Dynatrace, Cisco Systems (Splunk Observability), New Relic and Elastic are the major companies operating in this market."
+        },
+        {
+          "title": "New Relic vs Datadog vs Splunk: Who's Winning the Application ...",
+          "url": "https://www.getmonetizely.com/articles/new-relic-vs-datadog-vs-splunk-whos-winning-the-application-monitoring-pricing-wars",
+          "snippet": "Aug 12, 2025 \u00b7 Three major players dominate this space: New Relic, Datadog, and Splunk. But with their constantly evolving pricing models and feature sets, determining which offers the best value has become increasingly challenging."
+        },
+        {
+          "title": "Datadog vs Competitors: Observability Comparison",
+          "url": "https://www.useluminix.com/reports/company-overviews/datadog-company-overview-observability-platform-financials-and-competitive-position-2026/source/2",
+          "snippet": "Mar 3, 2026 \u00b7 All major players\u2014Datadog, Dynatrace, Splunk (Cisco), New Relic, Elastic, and Grafana Labs\u2014were named Leaders in the July 2025 Gartner Magic Quadrant for Observability Platforms, signaling maturing platform parity but with nuanced shifts: Dynatrace claimed the highest Ability to Execute for the 15th year, Grafana furthest in Completeness of ..."
+        },
+        {
+          "title": "Datadog Competitive Landscape: 5 Rivals, 2025-2026",
+          "url": "https://pestel-analysis.com/blogs/competitors/datadoghq",
+          "snippet": "Jun 21, 2026 \u00b7 Datadog vs New Relic often centers on product breadth and pricing, while Datadog vs Splunk is more about whether buyers want a modern observability stack or a broader data and security footprint."
+        },
+        {
+          "title": "Observability Tools and Platforms Market Report 2026- 2031 ...",
+          "url": "https://www.marketsandmarkets.com/Market-Reports/observability-tools-and-platforms-market-69804486.html",
+          "snippet": "Data relating to cloud spending, application modernization, Kubernetes adoption, DevOps maturity, telemetry generation, artificial intelligence adoption, and observability software expenditure across major countries was also extracted from relevant secondary sources."
+        },
+        {
+          "title": "Cloud Observability Industry Statistics | Verified 2026 Data ...",
+          "url": "https://worldmetrics.org/cloud-observability-industry-statistics/",
+          "snippet": "Feb 12, 2026 \u00b7 The global observability tools and platforms market is estimated at $3.5 billion in 2026, with cloud deployment leading as organizations manage increasingly complex cloud-native systems, according to the industry report data."
+        },
+        {
+          "title": "Observability Tools and Platforms Market Report 2026Observability Market Outlook 2026-2034: By Component ...Observability Tools and Platforms Market Report 20262026 Observability & AI: Outlook and Trends for IT LeadersObservability Market Size, Report, Share & Competitive ...",
+          "url": "https://www.researchandmarkets.com/reports/5951851/observability-tools-platforms-market-report",
+          "snippet": "This observability tools and platforms market research report delivers a complete perspective of everything you need, with an in-depth analysis of the current and future scenario of the industry. The Observability Market is estimated at USD 3.2 billion in 2026 and is projected to reach USD 10.4 billion by 2034, growing at a CAGR of 15.9% during 2026-2034. What Is The Observability Tools and Platforms Market Size and Share 2026? The observability tools and platforms market size has grown rapidly in recent years. It will grow from $3.16 billion in 2025 to $3.53 billion in 2026 at a compound annu"
+        },
+        {
+          "title": "Observability Market Outlook 2026-2034: By Component ...",
+          "url": "https://www.researchandmarkets.com/reports/6243238/observability-market-outlook-component",
+          "snippet": "The Observability Market is estimated at USD 3.2 billion in 2026 and is projected to reach USD 10.4 billion by 2034, growing at a CAGR of 15.9% during 2026-2034."
+        },
+        {
+          "title": "Observability Tools and Platforms Market Report 2026",
+          "url": "https://www.thebusinessresearchcompany.com/report/observability-tools-and-platforms-global-market-report",
+          "snippet": "What Is The Observability Tools and Platforms Market Size and Share 2026? The observability tools and platforms market size has grown rapidly in recent years. It will grow from $3.16 billion in 2025 to $3.53 billion in 2026 at a compound annual growth rate (CAGR) of 11.7%."
+        },
+        {
+          "title": "Datadog Annual Report 2025 - SEC.gov",
+          "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026028194/dd_annualxreportx2025.pdf",
+          "snippet": "RISK FACTORS SUMMARY hich are summarized below. You should consider carefully the summary below and the risks and uncertainties described in the \u201cRisk Factors\u201d section of this Annual Report on Form 10-K, as well as the other information contained in this Annual Report on Form 10-K, including our consolidated financial st"
+        },
+        {
+          "title": "Jefferies cuts Datadog stock price target on customer ...",
+          "url": "https://www.investing.com/news/analyst-ratings/jefferies-cuts-datadog-stock-price-target-on-customer-concentration-concerns-93CH-5001176",
+          "snippet": "Nov 4, 2026 \u00b7 The firm believes the stock can grind higher over time as Datadog diversifies away customer concentration risk. The new price target of $230 implies a valuation of 15 times."
+        },
+        {
+          "title": "Jefferies Cuts Datadog Price Target on Customer Risk ...",
+          "url": "https://conextafintech.com/article/jefferies-trims-datadog-price-target-amid-client-concentration-risk",
+          "snippet": "Nov 5, 2026 \u00b7 Jefferies reduced its Datadog price target due to concerns about customer concentration risk, meaning the company relies heavily on a limited number of large clients for a significant portion of its revenue."
+        },
+        {
+          "title": "Will Datadog disclose or confirm that a single customer ...",
+          "url": "https://www.runcheyresearch.com/forecasting/markets/ddog-q4-2025-openai-concentration",
+          "snippet": "The strongest evidence against YES is that the Q4 2025 earnings call \u2014 the most natural venue for disclosure \u2014 already occurred without any quantitative customer concentration disclosure."
+        }
+      ],
+      "revenue_finding": 0,
+      "coverage_gaps": [],
+      "research_stats": {
+        "searches": 5,
+        "searches_empty": 0,
+        "pages_read": 2,
+        "follow_up": false,
+        "follow_up_found": false
+      }
+    }
+  }
+}

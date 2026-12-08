@@ -225,6 +225,19 @@ and the report copied the sentence nearly verbatim. The example now uses
 made-up numbers; whether the rule works for companies it was not written from
 is unmeasured until the next run.
 
+**Then Datadog, uncontaminated ($0.24): approved too** -- zero open issues,
+revenue right, 14 calculations shown, under the neutral example. Two of two
+public companies approved since the Writer was told the rule (n=1 each). Its
+density exposed three more holes in `--plant-figures` (9 of 177 misquoted
+sourced figures let through), all fixed: an input to written working may not
+be "derived" by the broad search ($4.06B less 25% vouched for a wrong $3.04B
+operand) -- only sourced, a known copy, or a plain difference of figures
+beside it; a change in points is never applied to an amount as a rate; and a
+midpoint is offered only when the text names one. After them: 0 of 177 on
+that report, no new flags on any stored run. Two known quirks remain: in a
+sentence with two written calculations a wrong result may equal the *other*
+one's, and a figure as coarse as "$0.05" is easy to hit by coincidence.
+
 `ungrounded_figure_count` uses the new rule; results record `figure_check`, and
 `compare` recounts an older-rule baseline from its stored evidence rather than
 reporting the change of rule as better reports.

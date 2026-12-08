@@ -197,6 +197,9 @@ _DERIVATION = re.compile(
 _BACK_REFERENCE = re.compile(
     r"^\W*(?:this|that|these|those|our|we|calculated|computed|based on)\b", re.IGNORECASE)
 
+# Text that names a midpoint; without it, the middle of two figures is not offered.
+_MIDPOINT = re.compile(r"\bmid-?points?\b|\baverage\b|\bmiddle\b", re.IGNORECASE)
+
 # A percentage written as a change in points. Adding two percentages means
 # something only when one of them is a change: 70.6% plus 50 basis points.
 _POINTS = re.compile(r"points?\b|bps", re.IGNORECASE)
@@ -259,18 +262,25 @@ def _changes(a: Figure, b: Figure) -> list[tuple[str, float]]:
     return results
 
 
-def _arithmetic(a: Figure, b: Figure) -> list[tuple[str, float]]:
-    """Every simple operation on an ordered pair of figures."""
+def _arithmetic(a: Figure, b: Figure, midpoint: bool = False) -> list[tuple[str, float]]:
+    """Every simple operation on an ordered pair of figures.
+
+    A midpoint only when the text names one: the middle of 18% and 26% is 22%,
+    and so, by coincidence, was a wrong figure planted in a sentence about a
+    different range.
+    """
     results = _changes(a, b)
     if a.kind == b.kind and a.currency == b.currency:
-        results.append((a.kind, (a.value + b.value) / 2))
+        if midpoint:
+            results.append((a.kind, (a.value + b.value) / 2))
         if a.kind == "quantity" or _POINTS.search(a.text + " " + b.text):
             results.append((a.kind, a.value + b.value))
         if a.kind == "quantity" and a.value > 0 and b.value > 0:
             results.append(("percent", a.value / b.value * 100))
-    if a.kind == "quantity" and b.kind == "percent" and b.value > 0:
+    if a.kind == "quantity" and b.kind == "percent" and b.value > 0 and not _POINTS.search(b.text):
         # A percentage applied to an amount: a share of it, a band around it,
         # or the base it grew from ("$84 billion, up 38%" -> $60.9 billion).
+        # Never a change in points: "$951 million / (1 + 10 points)" is no rate.
         p = b.value / 100
         results += [("quantity", a.value * p), ("quantity", a.value * (1 + p)),
                     ("quantity", a.value * (1 - p)), ("quantity", a.value / (1 + p))]
@@ -421,6 +431,10 @@ def _derived_in(text: str, evidence: list[Figure]) -> list[Figure]:
         figures = [f for _, f in near]
         if _restates(figure, figures):
             return True
+        # A copy, to the same precision, of a figure already known in this
+        # section: "That is $0.04 above consensus ($0.04 ÷ $0.55)".
+        if any(j != k and known[j] and _same(figure, f) for j, (_, f) in enumerate(found)):
+            return True
         # When the sentence writes the working out, the figure must be its
         # result -- not whatever other pair nearby happens to fit. Searching
         # for any fit is what let "about 16% of the customer count (4,310 ÷
@@ -434,6 +448,13 @@ def _derived_in(text: str, evidence: list[Figure]) -> list[Figure]:
                         for kind, value in results)
                 for ids, results in shown
             )
+        # An input to written working is a premise, not a result: it must be
+        # sourced, a copy of something known, or at most a plain difference of
+        # figures beside it -- "about 9% (2,700 ÷ 30,000)" after "32,700, up
+        # from 30,000". The full search is what let a wrong "$3.04B ÷ $3.43B"
+        # through, because $4.06B less 25% happens to be $3.04B.
+        if any(k in ids for ids, _ in written[i]):
+            return _produces(figure, [f for _, f in operands(k, 1, 0)], _changes)
         says = _DERIVATION.search(sentences[i]) or (
             i + 1 < len(sentences) and _BACK_REFERENCE.search(sentences[i + 1])
             and _DERIVATION.search(sentences[i + 1]))
@@ -442,7 +463,8 @@ def _derived_in(text: str, evidence: list[Figure]) -> list[Figure]:
         # every pair in five sentences becomes a candidate, and coincidences
         # follow: requiring it cut wrong results let through from 24% to 7%.
         own = {n for n, (at, _) in enumerate(near) if i - _OWN <= at <= i + 1}
-        if says and _produces(figure, figures, _arithmetic, own):
+        named = bool(_MIDPOINT.search(sentences[i]))
+        if says and _produces(figure, figures, lambda a, b: _arithmetic(a, b, named), own):
             return True
         # Without words saying "calculation", accept only a change between two
         # figures right beside it: few candidates, so few coincidences.

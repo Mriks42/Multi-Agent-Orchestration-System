@@ -338,3 +338,31 @@ def test_subtracting_a_loss_is_an_addition():
     claims = ("Non-GAAP operating income of $8.0 million.", "GAAP operating loss of $21.56 million.")
     assert _flagged(draft, *claims) == []
     assert _flagged(draft.replace("$29.56 million", "$13.56 million"), *claims) == ["$13.56 million"]
+
+
+def test_an_input_to_written_working_must_be_sourced_not_searched_for():
+    """$4.06B less 25% is $3.04B; that coincidence must not vouch for a wrong input."""
+    claims = ("2026 guidance of $4.06 billion to $4.10 billion.", "2025 revenue was $3.43 billion.",
+              "Q1 growth guided at 25%.")
+    draft = ("Q1 growth is guided at 25% [2]. Against 2025 revenue of $3.43 billion [4]: "
+             "$3.04B ÷ $3.43B ≈ 1.18, about 18% growth.")
+    assert "$3.04B" in _flagged(draft, *claims)
+
+
+def test_an_input_may_be_the_difference_of_figures_beside_it():
+    draft = "Datadog ended with about 32,700 customers, up from about 30,000, an increase of about 9% (2,700 ÷ 30,000)."
+    assert _flagged(draft, "About 32,700 customers, up from about 30,000.") == []
+
+
+def test_a_change_in_points_is_never_applied_to_an_amount():
+    """"$951 million ÷ (1 + 10 points)" is not arithmetic anyone means."""
+    claims = ("Q1 guidance of $951 million to $961 million.", "Growth guided down 10 percentage points.")
+    draft = ("Growth is guided down 10 percentage points [2]. "
+             "Q1 guidance of $951 million to $865 million implies slower growth.")
+    assert _flagged(draft, *claims) == ["$865 million"]
+
+
+def test_a_midpoint_is_offered_only_when_the_text_names_one():
+    claims = ("Full-year growth guided at 18% to 20%.",)
+    assert _flagged("Guidance of 18% to 20% growth [1] implies about 19% growth.", *claims) == ["19%"]
+    assert _flagged("Guidance of 18% to 20% growth [1] has a midpoint of 19%.", *claims) == []
