@@ -389,7 +389,17 @@ a lot in cost and in how much of the user's own time they need.
    "~20 minutes" for 28 pairs came from. Reports now open in full in a pager.
    Twelve pairs with evidence, from the Claude runs, are in
    `evals/labels-claude.json` (`mas-label build --evidence-only`); at 3-5
-   minutes a pair read properly, that is 40-60 minutes of labelling.) 28 pairs are built and
+   minutes a pair read properly, that is 40-60 minutes of labelling.
+   **Labelled 2026-12-08 by the user** (11 of 12; the most-discussed pair
+   skipped; 5 marked not blind because Claude had shown and judged one side
+   earlier in the session). Against the run each report came from: the user
+   preferred the newer run in 5 of 11 -- no visible gain from the day's
+   changes to a human reader -- and the report with fewer open Reviewer issues
+   in 5 of 11. In both pairs with an approved report, the unapproved one won
+   (0 of 2, both not blind). n=11, one labeller who built the project, pairs
+   sharing reports; but nothing here says approval or open-issue counts track
+   what a reader prefers. The judge has not yet been scored against these:
+   `mas-label score --labels evals/labels-claude.json`, about 22 calls.) 28 pairs are built and
    committed, so no further eval runs are needed. It waits only on the user
    spending ~20 minutes in `mas-label`. Lower priority than it looks: the
    ablation already validated the judge where it counts.
