@@ -308,6 +308,21 @@ against reality rather than against the findings. Open items:
   Q4 2025 case still has an answer; any later quarter would not, so it should
   move to the private tier if the eval period ever moves.
 
+**Final full suite and the judge against human labels (2026-12-08).**
+`evals/eval-20261208T095601Z.json`, $2.92: 12/12, **6 approved** (Shopify,
+Datadog, Zscaler, Confluent, Stripe, Databricks; 1/12 the day before), mean
+flagged figures 1.0 (3.0), citation check fired on 2 findings in 12 reports,
+revenue right 3/4. **Confluent is a real miss**: its report used Q4 2024
+figures and was *approved*, because research set `publicly_reports` false for
+a company under acquisition, which skips the follow-up search and the
+never-approve-without-revenue gate. The gate rests on one model judgement; a
+deterministic answer (a case attribute, or a ticker in the sources) would
+close it. Two of four probes failed on "credit balance too low" and are
+unmeasured, not missed. The judge, replayed over the 11 human-labelled pairs
+($2.19), agreed 7/11; on the 6 blind pairs, 4 agreements, 2 order-flip ties,
+0 opposite picks; both opposite picks were on not-blind pairs, one of them
+preferring the GAAP-mislabelled Datadog report.
+
 ## Next steps, in priority order
 
 Ask which of these to take up rather than starting one unprompted -- they differ
