@@ -209,7 +209,21 @@ states -- the new rule visibly applied); Braze, three `check_figures` majors,
 all "$8.0 million − (−$21.56 million)" arithmetic, fixed afterwards and
 verified offline only. So approval is now blocked by real defects in two of
 three, and by nothing known in the third; whether Braze then passes needs a
-live run. Budget ran out before one.
+live run.
+
+**Then Braze alone, twice ($0.25, $0.28).** The first rerun's blockers were
+three *unshown* shares ("about 96% of the quarter's total", the operands two
+sentences back) -- the check working as designed, not misreading. Loosening it
+to accept shares without working cleared two of three and let more planted
+errors through, so instead the Writer's provenance rules now say what the
+check accepts: a calculated figure carries its working in the sentence. The
+Writer had only ever learned that from a flagged issue's fix text, too late
+with one revision round. **The next Braze report was approved -- zero open
+issues, zero flagged figures, the first approval of a public company in the
+eval.** n=1, and contaminated: the rule's example quoted Braze's own figures
+and the report copied the sentence nearly verbatim. The example now uses
+made-up numbers; whether the rule works for companies it was not written from
+is unmeasured until the next run.
 
 `ungrounded_figure_count` uses the new rule; results record `figure_check`, and
 `compare` recounts an older-rule baseline from its stored evidence rather than

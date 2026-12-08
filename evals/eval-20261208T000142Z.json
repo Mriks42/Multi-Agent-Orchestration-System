@@ -1,0 +1,353 @@
+{
+  "label": "20261208T000142Z",
+  "model": "claude-haiku-5-5",
+  "reviewer_model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "max_revisions": 2,
+  "figure_check": 2,
+  "cases": [
+    {
+      "company": "Braze",
+      "quarter": "Q4 FY2025",
+      "sourced_finding_rate": 1.0,
+      "orphan_citation_count": 0,
+      "unattributed_figure_count": 13,
+      "ungrounded_figure_count": 3,
+      "derived_figure_count": 5,
+      "provenance_footer": true,
+      "revenue_correct": null,
+      "searches_empty": 0,
+      "pages_read": 2,
+      "follow_up_searched": false,
+      "coverage_gap_count": 0,
+      "citation_count": 50,
+      "cited_section_rate": 1.0,
+      "distinct_sources_cited": 5,
+      "approved": false,
+      "revisions_used": 2,
+      "open_issue_count": 8,
+      "blocker_count": 0,
+      "section_count": 7,
+      "word_count": 1611,
+      "duration_s": 122.5,
+      "error": "",
+      "extra": {
+        "coverage": "medium",
+        "cost_usd": 0.2454
+      }
+    }
+  ],
+  "summary": {
+    "runs": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "failures": [],
+    "sourced_finding_rate": 1.0,
+    "cited_section_rate": 1.0,
+    "citation_count": 50.0,
+    "unattributed_figure_count": 13.0,
+    "ungrounded_figure_count": 3.0,
+    "derived_figure_count": 5.0,
+    "coverage_gap_count": 0.0,
+    "revenue_correct_rate": null,
+    "revenue_checked": 0,
+    "searches_empty": 0.0,
+    "pages_read": 2.0,
+    "orphan_citation_count": 0,
+    "approval_rate": 0.0,
+    "revisions_used": 2.0,
+    "word_count": 1611.0,
+    "duration_s": 122.5
+  },
+  "by_coverage": {
+    "medium": {
+      "cases": 1,
+      "sourced_finding_rate": 1.0,
+      "unattributed_figure_count": 13.0,
+      "ungrounded_figure_count": 3.0,
+      "citation_count": 50.0
+    }
+  },
+  "total_duration_s": 122.6,
+  "cost": {
+    "usd": 0.2454,
+    "calls": 19,
+    "input_tokens": 123658,
+    "output_tokens": 38000,
+    "priced": true,
+    "by_agent": {
+      "Research Agent": 0.0024,
+      "Planning Agent": 0.0012,
+      "Writer Agent": 0.0223,
+      "Reviewer Agent": 0.2195
+    }
+  },
+  "drafts": {
+    "Braze Q4 FY2025": "# Braze Q4 FY2025 Results: Growth, Profitability, Backlog, and the OfferFit Acquisition\n\n## Executive Summary\n\nBraze reported total revenue of $160.4 million for the fourth quarter of fiscal 2025 (quarter ended January 31, 2025), up 22% year over year [2][3]. Subscription revenue was $153.9 million, and professional services and other revenue was $6.5 million [2].\n\nBraze remains loss-making on a GAAP basis. The GAAP operating loss for the quarter was $21.6 million, and the GAAP net loss was $17.2 million, or $0.17 per share [3]. On a non-GAAP basis, operating income was $8.0 million, about 5% of revenue, and net income was $12.0 million, or $0.12 per share [3]. This was the third straight quarter of non-GAAP profitability, according to [3]. Free cash flow for the quarter was $15.0 million [3].\n\nThe main strategic event was the agreement to acquire OfferFit, an AI decisioning company, for $325 million paid in cash and stock [0][3]. Braze expects the deal to add about 2 percentage points to year-over-year revenue growth in the near term [3]. Its first-quarter and full-year fiscal 2026 guidance excludes OfferFit until the deal closes [3]. The OfferFit Acquisition section covers the terms in more detail. The sources do not give the cash-to-stock split, OfferFit's revenue, or an expected closing date.\n\n## Revenue Performance\n\nBraze reported total revenue of $160.4 million for the fourth quarter of fiscal 2025, the quarter ended January 31, 2025, up 22% year over year [2][3]. Subscription revenue was $153.9 million, and professional services and other revenue was $6.5 million [2]. Subscription revenue was about 96% of the quarter's total, so recurring platform fees account for most of the top line. Professional services is a small contributor, at about 4%.\n\nThe 22% figure covers Q4 alone. Braze's 26% revenue growth covers the full fiscal year 2025, which ended January 31, 2025, and includes all four quarters [0]. The two figures measure different periods and should not be compared as if they were the same measure.\n\nAll figures in this section use Braze's fiscal calendar, which ends January 31, not the calendar year. Braze's later quarterly results repeat the $153.9 million and $6.5 million amounts as prior-year comparatives [2], which supports the split.\n\nThe sources do not give prior-year quarterly revenue in dollars, so growth cannot be broken down by revenue line. We cannot say whether subscription or professional services grew faster in the quarter.\n\n## Profitability and Margins\n\nBraze's Q4 FY2025 results (quarter ended January 31, 2025) show a business that loses money on a GAAP basis but reports a profit on a non-GAAP basis. The gap between the two is large, so the non-GAAP figures need to be read with that in mind.\n\nOn a GAAP basis, Braze reported an operating loss of $21.559 million on revenue of $160.4 million [3]. Non-GAAP operating income was $8.0 million, about 5% of revenue [3]. The roughly $29.6 million difference reflects items the company excludes from its non-GAAP measures. In its earnings presentation, Braze names stock-based compensation as a reconciling item for its non-GAAP guidance [1]. The sources we hold do not break down the Q4 reconciliation item by item, so the $29.6 million cannot be attributed to specific items.\n\nThe same pattern holds below the operating line. GAAP net loss was $17.192 million, or $0.17 per share [3]. Non-GAAP net income was $12.0 million, or $0.12 per share. The source describes this as the third straight quarter of non-GAAP profitability [3].\n\nGross margin is much less affected by the adjustments. GAAP gross profit was $111.087 million, a gross margin of 69.26%. Non-GAAP gross profit was $112.0 million, reported as a 69.9% margin [3]. Dividing $112.0 million by $160.4 million gives about 69.8%, so the reported 69.9% probably reflects unrounded inputs. The difference is immaterial, but it matters if the figure is quoted to one decimal place.\n\nAll figures in this section cover Q4 FY2025 only.\n\n## Cash Flow and Balance Sheet\n\nBraze generated positive free cash flow of $15.0 million in Q4 FY2025, the quarter ended January 31, 2025 [3]. That is about 9% of the quarter's $160.4 million in revenue ($15.0 million \u00f7 $160.4 million \u2248 9%) [3]. The sources do not define how free cash flow is calculated. The same quarter included a GAAP operating loss of $21.559 million [3], so the positive figure reflects cash generation, not profit.\n\nAt the same date, cash and cash equivalents were $83.6 million, and total cash, cash equivalents, restricted cash and marketable securities were about $513.5 million [3]. The same source reports net cash of about $4.4 million [3]. The findings do not include Braze's debt balance, so the gap between these figures is unexplained. Net cash should not be presented as a headline figure until the debt line is checked against the filing.\n\nThe sources do not disclose how much of the OfferFit acquisition's $325 million price is paid in cash, so the cash on hand needed to fund the deal cannot be determined from these findings. Deal terms are covered in the OfferFit Acquisition section.\n\n## Backlog and Contracted Revenue\n\nRemaining performance obligations (RPO), the total contracted revenue not yet recognized, stood at $793.0 million at the end of Q4 FY2025 (quarter ended January 31, 2025), up 24% year over year [3]. Current RPO, the portion expected to be recognized within the next twelve months, was $505.0 million, up 23% year over year [3]. By subtraction, the remaining $288.0 million falls beyond twelve months. Current RPO covers about 64% of total contracted revenue, so most of the backlog is scheduled to convert within a year, while the remainder extends visibility further out.\n\nContracted revenue is growing at roughly the pace of recognized revenue. Total revenue for Q4 FY2025 was $160.4 million, up 22% year over year [2][3]. Total RPO growth of 24% and current RPO growth of 23% are both close to that rate, which is consistent with contracted revenue keeping pace with recognized revenue and with continuity in the revenue trend.\n\nThe sources do not provide prior-quarter RPO, so this section cannot show whether backlog growth is accelerating or slowing. One period of backlog data also cannot confirm that the trend will persist.\n\n## OfferFit Acquisition and Guidance Treatment\n\nBraze agreed to acquire OfferFit, an AI decisioning company, alongside its Q4 FY2025 results [0][3]. The purchase price is $325 million, paid in cash and stock [0][3]. The sources do not disclose the cash-to-stock split, OfferFit's revenue, or the expected closing date, so this section cannot assess those terms.\n\nManagement expects the deal to add about 2 percentage points to year-over-year revenue growth in the near term [3]. This is a growth-rate estimate, not a dollar figure, and the sources do not convert it into OfferFit revenue. The estimate rests on a single source. The primary press release [0] confirms the acquisition and the guidance introduction but does not state the 2-point figure in the findings available. Treat it as management's forward-looking view, not a verified result.\n\nFor scale, Braze's total revenue for Q4 FY2025 (the quarter ended January 31, 2025) was $160.4 million [2][3]. That quarter is the baseline for judging any acquired contribution. Revenue Performance explains how the quarterly and full-year growth rates differ.\n\nBraze's first-quarter and full-year FY2026 guidance excludes OfferFit until the deal closes [3]. Current guidance therefore reflects Braze on a standalone basis. Any OfferFit contribution would appear only after closing, and readers should not assume that current guidance already includes it.\n\nTo separate organic from acquired growth:\n\n- **Organic growth** is what standalone guidance and reported results measure.\n- **Acquired growth** is management's estimate of roughly 2 points. It is not in current guidance and is not yet reported.\n\n## Outlook and Recommendations\n\n**GAAP versus non-GAAP.** In Q4 FY2025 (quarter ended January 31, 2025), Braze reported non-GAAP operating income of $8.0 million against a GAAP operating loss of $21.559 million [3], a gap of roughly $29.6 million in one quarter. Non-GAAP net income of $12.0 million compares with a GAAP net loss of $17.192 million [3]. The non-GAAP profit was the third straight quarterly profit [3], but the gap is the central quality-of-earnings question. Stakeholders should track whether the GAAP operating loss narrows while non-GAAP profit persists. Braze does not reconcile its non-GAAP guidance to GAAP measures [1], so the comparison must be built from reported results.\n\n**Cash and the OfferFit deal.** Braze agreed to acquire OfferFit, an AI decisioning company, for $325 million paid in cash and stock [0][3]. The sources do not disclose the split. At quarter end, Braze held $83.6 million in cash and cash equivalents and about $513.5 million in total cash, restricted cash and marketable securities [3]. The relevant balance-sheet test at closing is the cash portion of the price measured against that $513.5 million. Q4 FY2025 free cash flow was $15.0 million [3]. One source also reports a net cash figure of about $4.4 million, but it cannot be reconciled with the other cash figures, so this section does not rely on it.\n\n**Guidance and organic growth.** Management expects OfferFit to add about 2 percentage points to year-over-year revenue growth in the near term, and its FY2026 guidance excludes the deal until it closes [3]. Reported growth will therefore overstate underlying growth once the deal is included. Stakeholders should look for organic growth figures that separate the two. The period-specific growth rates are covered in Revenue Performance.\n\n**Competition.** Braze's Form 10-K for the fiscal year ended January 31, 2025 states that it operates in a very competitive and rapidly changing environment [22]. That is a standing risk to sustaining the growth rate. The sources do not quantify its effect on pricing or win rates.\n\n---\n\n## Provenance\n\n15 of 15 findings are backed by a retrieved source; 0 rest on model recollection and need verification.\n\n---\n\n## Review status\n\n**Published with 8 unresolved issue(s)** (0 blocker, 3 major, 5 minor). The Reviewer did not sign off on this draft.\n\n- **major** \u2014 Revenue Performance: The figure \"96%\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n- **major** \u2014 Revenue Performance: The figure \"4%\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n- **major** \u2014 Backlog and Contracted Revenue: The figure \"64%\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n\nThe Reviewer checks this draft against the findings above, not against reality. A figure that research collected wrongly can still pass review.\n"
+  },
+  "evidence": {
+    "Braze Q4 FY2025": {
+      "findings": [
+        {
+          "claim": "Braze's total revenue for Q4 FY2025 (quarter ended January 31, 2025) was $160.4 million, up 22% year over year.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2,
+            3
+          ]
+        },
+        {
+          "claim": "Q4 FY2025 revenue split: subscription revenue $153.9 million and professional services and other revenue $6.5 million (prior-year comparatives cited in the Q4 FY2026 quarterly results, which sum to $160.4 million).",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Braze reported 26% revenue growth for its full fiscal year 2025 (year ended January 31, 2025), not for the single quarter Q4 FY2025.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            0
+          ]
+        },
+        {
+          "claim": "Q4 FY2025 GAAP operating loss was $21.559 million.",
+          "topic": "profitability",
+          "confidence": "medium",
+          "source_ids": [
+            3
+          ]
+        },
+        {
+          "claim": "Q4 FY2025 non-GAAP operating income was $8.0 million, about 5% of revenue.",
+          "topic": "profitability",
+          "confidence": "medium",
+          "source_ids": [
+            3
+          ]
+        },
+        {
+          "claim": "Q4 FY2025 GAAP net loss was $17.192 million, or $0.17 per share.",
+          "topic": "profitability",
+          "confidence": "medium",
+          "source_ids": [
+            3
+          ]
+        },
+        {
+          "claim": "Q4 FY2025 non-GAAP net income was $12.0 million, or $0.12 per share, marking the third straight quarter of non-GAAP profitability.",
+          "topic": "profitability",
+          "confidence": "medium",
+          "source_ids": [
+            3
+          ]
+        },
+        {
+          "claim": "Q4 FY2025 gross margin was 69.26% on GAAP gross profit of $111.087 million, and 69.9% on non-GAAP gross profit of $112.0 million.",
+          "topic": "profitability",
+          "confidence": "medium",
+          "source_ids": [
+            3
+          ]
+        },
+        {
+          "claim": "Q4 FY2025 free cash flow was $15.0 million.",
+          "topic": "cash flow",
+          "confidence": "medium",
+          "source_ids": [
+            3
+          ]
+        },
+        {
+          "claim": "At the end of Q4 FY2025, Braze reported remaining performance obligations (RPO) of $793.0 million, up 24% year over year, and current RPO of $505.0 million, up 23% year over year.",
+          "topic": "backlog",
+          "confidence": "medium",
+          "source_ids": [
+            3
+          ]
+        },
+        {
+          "claim": "At the end of Q4 FY2025, Braze reported cash and cash equivalents of $83.6 million and total cash, cash equivalents, restricted cash and marketable securities of about $513.5 million, with net cash of about $4.4 million.",
+          "topic": "balance sheet",
+          "confidence": "medium",
+          "source_ids": [
+            3
+          ]
+        },
+        {
+          "claim": "Alongside its Q4 FY2025 results, Braze announced a definitive agreement to acquire OfferFit, an AI decisioning company, for $325 million paid in cash and stock.",
+          "topic": "M&A",
+          "confidence": "medium",
+          "source_ids": [
+            0,
+            3
+          ]
+        },
+        {
+          "claim": "Braze expects the OfferFit acquisition to add about 2 percentage points to year-over-year revenue growth in the near term, and its Q1 and full-year FY2026 guidance excludes OfferFit pending close.",
+          "topic": "guidance",
+          "confidence": "medium",
+          "source_ids": [
+            3
+          ]
+        },
+        {
+          "claim": "Braze is a Nasdaq-listed company (ticker BRZE) that publishes periodic financial results, including quarterly and fiscal-year results.",
+          "topic": "disclosure",
+          "confidence": "high",
+          "source_ids": [
+            0,
+            2
+          ]
+        },
+        {
+          "claim": "Braze's annual report (Form 10-K) states that the company operates in a very competitive and rapidly changing environment.",
+          "topic": "competition",
+          "confidence": "medium",
+          "source_ids": [
+            22
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Braze Reports Fiscal Year and Fourth Quarter 2025 Results",
+          "url": "https://investors.braze.com/news/news-details/2025/Braze-Reports-Fiscal-Year-and-Fourth-Quarter-2025-Results/default.aspx",
+          "snippet": "Mar 27, 2025 \u00b7 Delivers 26% revenue growth and strong operating leverage in fiscal 2025 Introduces first quarter and full year fiscal 2026 guidance Furthers agentic AI innovation with agreement to acquire OfferFit, a modern AI decisioning company Braze (Nasdaq: BRZE) the leading customer engagement platform that empowers brands to Be Absolutely Engaging\u2122, today announced results for its fiscal year ended ..."
+        },
+        {
+          "title": "2025.01.31 - Braze, Inc. - Q4'25 Earnings Presentation",
+          "url": "https://s25.q4cdn.com/307167611/files/doc_financials/2025/q4/2025-01-31-Braze-Inc-Q4-FY-25-Earnings-Presentation-FINAL.pdf",
+          "snippet": "Jan 31, 2025 \u00b7 Braze has not reconciled its guidance as to non-GAAP gross margin, non-GAAP operating income (loss), non-GAAP net income (loss) or non-GAAP net income (loss) per share to their most directly comparable GAAP measure as a result of uncertainty regarding, and the potential variability of, reconciling items such as stock-based compensation expense ..."
+        },
+        {
+          "title": "Braze | Financials - Quarterly results",
+          "url": "https://investors.braze.com/financials/quarterly-results/default.aspx",
+          "snippet": "Subscription revenue in the quarter was $193.5 million compared to $153.9 million in the fourth quarter of the fiscal year ended January 31, 2025, and professional services and other revenue was $11.7 million compared to $6.5 million in the fourth quarter of the fiscal year ended January 31, 2025."
+        },
+        {
+          "title": "Braze Inc (BRZE) Q4 2025 Earnings Report | Quarter Results",
+          "url": "https://quarter-results.com/financial-reports/NASDAQ/BRZE/Q4/2025/brze-q4-2025-earnings-report/",
+          "snippet": "Mar 31, 2025 \u00b7 Detailed analysis of Braze Inc's Q4 2025 financial results. Review revenue, earnings, growth metrics, and outlook."
+        },
+        {
+          "title": "Braze, Inc. 2025 Q4 - Results - Earnings Call Presentation",
+          "url": "https://seekingalpha.com/article/4771044-braze-inc-2025-q4-results-earnings-call-presentation",
+          "snippet": "Mar 27, 2025 \u00b7 The following slide deck was published by Braze, Inc. in conjunction with their 2025 Q4 earnings call."
+        },
+        {
+          "title": "Braze Rewrites the Rules of Customer Engagement with Newest ...",
+          "url": "https://www.braze.com/press-releases/braze-forge-2025-ai-product-launch",
+          "snippet": "Sep 30, 2025 \u00b7 LAS VEGAS, September 30, 2025 \u2014 Braze (Nasdaq: BRZE), the leading customer engagement platform that empowers brands to Be Absolutely Engaging\u2122, is redefining customer engagement with the release of breakthrough BrazeAI\u2122 products announced today at its annual conference, Forge 2025."
+        },
+        {
+          "title": "2025 Braze year in review",
+          "url": "https://www.braze.com/resources/articles/braze-2025-year-in-review",
+          "snippet": "Dec 17, 2025 \u00b7 In 2025, Braze launched new features and capabilities, won industry awards, and fueled impressive growth for our customers. Here are our major launches, milestones, and achievements."
+        },
+        {
+          "title": "AI Decisioning Enters Customer Engagement: Braze Forge 2025 ...",
+          "url": "https://martechedition.com/articles/ai-decisioning-enters-customer-engagement-braze-forge-2025-redefines-how-marketers-orchestrate-experiences/",
+          "snippet": "Aug 10, 2026 \u00b7 Customer engagement platforms crossed a critical threshold on September 30, 2025, when Braze unveiled its BrazeAI product suite at the Forge 2025 conference in Las Vegas."
+        },
+        {
+          "title": "10 Takeaways from Braze Forge 2025 - Bold Orange",
+          "url": "https://boldorange.com/insights/braze-forge-2025-customer-engagement-ai-insights/",
+          "snippet": "Oct 6, 2025 \u00b7 From product launches to brand strategies built for scale, here\u2019s what you need to know from this year\u2019s conference. The Bold Orange team was on the ground at Braze Forge 2025 in Las Vegas last week, and one thing was clear: the future of customer engagement is faster, smarter, and deeply personal."
+        },
+        {
+          "title": "Braze | Braze Unveils Powerful New Features to Supercharge ...",
+          "url": "https://investors.braze.com/news/news-details/2025/Braze-Unveils-Powerful-New-Features-to-Supercharge-Creativity-and-Help-Marketers-Build-Personalized-Real-time-Experiences-Across-Channels/default.aspx",
+          "snippet": "Sep 30, 2025 \u00b7 From Zero-copy Canvas Triggers to WhatsApp Commerce, Flows and Carousels to enhancements to RCS for Business, these new features empower marketers to launch dynamic, cross-channel campaigns with less friction, greater scale, and higher impact. The industry is at a crossroads."
+        },
+        {
+          "title": "Best Iterable Alternatives and Competitors 2027 | Braze",
+          "url": "https://www.braze.com/resources/articles/iterable-alternatives",
+          "snippet": "Oct 16, 2026 \u00b7 We've ranked eight Iterable alternatives and Braze scored the highest, followed by Bloomreach and Salesforce Marketing Cloud Engagement in joint second, then CleverTap, Adobe Journey Optimizer, MoEngage, Klaviyo, and Customer.io."
+        },
+        {
+          "title": "Braze vs Iterable 2026 | Gartner Peer Insights",
+          "url": "https://www.gartner.com/reviews/market/multichannel-marketing-hubs/compare/braze-vs-iterable",
+          "snippet": "Compare Braze vs Iterable based on verified reviews from real users in the Multichannel Marketing Hubs market, and find the best fit for your organization."
+        },
+        {
+          "title": "12 Best Braze Competitors & Alternatives Compared",
+          "url": "https://clevertap.com/blog/braze-competitors/",
+          "snippet": "Nov 2, 2026 \u00b7 This guide explores 12 leading Braze competitors and alternatives, comparing their features, limitations, customer reviews, and capabilities to help businesses identify the right platform for their customer engagement needs."
+        },
+        {
+          "title": "Best Braze Competitors and Alternatives in 2026 - Bloomreach",
+          "url": "https://www.bloomreach.com/en/blog/best-braze-competitors-and-alternatives",
+          "snippet": "Mar 6, 2026 \u00b7 If you\u2019re comparing Braze alternatives \u2014 or evaluating Braze vs. Bloomreach vs. Iterable vs. Klaviyo \u2014 this guide will help you understand where each platform is strongest."
+        },
+        {
+          "title": "Top Braze Customer Engagement Platform Alternatives ... - Gartner",
+          "url": "https://www.gartner.com/reviews/product/braze-customer-engagement-platform/alternatives",
+          "snippet": "Learn more about the top Braze Customer Engagement Platform alternatives. Easily compare competitors and read verified real user reviews on Gartner Peer Insights."
+        },
+        {
+          "title": "Customer Engagement Software Market Size, Share & Forecast",
+          "url": "https://www.verifiedmarketreports.com/product/customer-engagement-software-market/",
+          "snippet": "Apr 23, 2026 \u00b7 Over the next five years, the Customer Engagement Software Market is poised for sustained growth, driven by technological innovation, expanding regional adoption, and evolving customer expectations."
+        },
+        {
+          "title": "Customer Engagement Software Market Share & Growth Outlook [2035]",
+          "url": "https://www.industryresearch.biz/market-reports/customer-engagement-software-market-113276",
+          "snippet": "Nov 26, 2026 \u00b7 The Customer Engagement Software Market is undergoing significant transformation as enterprises prioritize personalized communication, intelligent automation, and integrated customer experience management."
+        },
+        {
+          "title": "Customer Engagement Solutions Market (2025-2035)Customer Engagement Solutions Market Size, Growth Report ...Customer Engagement Platform Market Report: Size, Growth ...Customer Engagement Solution Market Outlook 2025-2034: Market ...Customer Engagement Software Industry Statistics | Verified ...",
+          "url": "https://www.emergenresearch.com/industry-report/customer-engagement-solutions-market",
+          "snippet": "The Customer Engagement Solutions market is expected to grow from an estimated USD 22.51 billion in 2024 to USD 55.75 billion in 2033, at a CAGR of 10.60%. Interaction with customers over several channels, both online and offline, is made possible by multi-channel customer engagement, which produces smooth and reliable experiences. Customers can in... See full list on emergenresearch.com Growing Use of Cloud-Based Solutions in a Range of Industries to Support Market Expansion Cloud-based solutions, with their smooth scalability and quick technical advancement, are revolutionising how marketing"
+        },
+        {
+          "title": "Customer Engagement Solutions Market Size, Growth Report ...",
+          "url": "https://www.grandviewresearch.com/industry-analysis/customer-engagement-solutions-market-report",
+          "snippet": "The global customer engagement solutions market size was valued at USD 28.6 billion in 2025 and is projected to grow from USD 32.0 billion in 2026 to USD 69.9 billion by 2033, at a CAGR of 11.8% from 2026 to 2033."
+        },
+        {
+          "title": "Customer Engagement Platform Market Report: Size, Growth ...",
+          "url": "https://www.verifiedmarketresearch.com/product/customer-engagement-platform-market/",
+          "snippet": "Rising Demand for Personalized Customer Experiences, Growth of Digital Transformation, Increased Use of Data Analytics, Omnichannel Engagement are the factors driving the growth of the Customer Engagement Platform Market."
+        },
+        {
+          "title": "Braze | Financials - Annual reports",
+          "url": "https://investors.braze.com/financials/annual-reports/default.aspx",
+          "snippet": "+1 609-964-0585. ir@braze.com. Error: Email address is required."
+        },
+        {
+          "title": "Braze Annual Report 2025",
+          "url": "https://stocklight.com/stocks/us/nasdaq-brze/braze/annual-reports/nasdaq-brze-2025-10K-25788892.pdf",
+          "snippet": "The outcome of the events described in these forward-looking statements is subject to risks, uncertainties and other factors described in the section titled \u201cRisk Factors\u201d and elsewhere in this Annual Report on Form 10-K. Moreover, we operate in a very competitive and rapidly changing environment."
+        },
+        {
+          "title": "brze-20250131 - SEC.govBraze, Inc. (BRZE) 10-K Annual Report March 20252025.01.31 - Braze, Inc. - FY'25 10KBraze, Inc. 2025 filings \u2014 annual reports & disclosures",
+          "url": "https://www.sec.gov/Archives/edgar/data/1676238/000167623825000054/brze-20250131.htm",
+          "snippet": "Jan 31, 2025 \u00b7 The outcome of the events described in these forward-looking statements is subject to risks, uncertainties and other factors described in the section titled \u201cRisk Factors\u201d and elsewhere in this Annual Report on Form 10-K. Moreover, we operate in a very competitive and rapidly changing environment. Mar 31, 2025 \u00b7 \"Fiscal 2025 was a milestone year for Braze that reinforced our position as the leading Customer Engagement platform through robust customer growth and continued advancements in our product, including meaningful new investments in AI and machine learning. The outcome of "
+        },
+        {
+          "title": "Braze, Inc. (BRZE) 10-K Annual Report March 2025",
+          "url": "https://last10k.com/sec-filings/brze/0001676238-25-000054.htm",
+          "snippet": "Mar 31, 2025 \u00b7 \"Fiscal 2025 was a milestone year for Braze that reinforced our position as the leading Customer Engagement platform through robust customer growth and continued advancements in our product, including meaningful new investments in AI and machine learning."
+        },
+        {
+          "title": "2025.01.31 - Braze, Inc. - FY'25 10K",
+          "url": "https://docs.publicnow.com/viewDoc?filename=187573\\EXT\\C4A181DD4A82F0851EC9B9B5714144589285DD91_DE43A8A45C2491138C6C0EA1BF82E8CED2C5758E.PDF",
+          "snippet": "The outcome of the events described in these forward-looking statements is subject to risks, uncertainties and other factors described in the section titled \u201cRisk Factors\u201d and elsewhere in this Annual Report on Form 10-K. Moreover, we operate in a very competitive and rapidly changing environment."
+        }
+      ],
+      "revenue_finding": 0,
+      "coverage_gaps": [],
+      "research_stats": {
+        "searches": 5,
+        "searches_empty": 0,
+        "pages_read": 2,
+        "follow_up": false,
+        "follow_up_found": false
+      }
+    }
+  }
+}

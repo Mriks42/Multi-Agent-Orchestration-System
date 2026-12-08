@@ -1,0 +1,329 @@
+{
+  "label": "20261208T001239Z",
+  "model": "claude-haiku-5-5",
+  "reviewer_model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "max_revisions": 2,
+  "figure_check": 2,
+  "cases": [
+    {
+      "company": "Braze",
+      "quarter": "Q4 FY2025",
+      "sourced_finding_rate": 1.0,
+      "orphan_citation_count": 0,
+      "unattributed_figure_count": 3,
+      "ungrounded_figure_count": 0,
+      "derived_figure_count": 4,
+      "provenance_footer": true,
+      "revenue_correct": null,
+      "searches_empty": 1,
+      "pages_read": 1,
+      "follow_up_searched": false,
+      "coverage_gap_count": 0,
+      "citation_count": 63,
+      "cited_section_rate": 1.0,
+      "distinct_sources_cited": 15,
+      "approved": true,
+      "revisions_used": 2,
+      "open_issue_count": 0,
+      "blocker_count": 0,
+      "section_count": 7,
+      "word_count": 1444,
+      "duration_s": 149.5,
+      "error": "",
+      "extra": {
+        "coverage": "medium",
+        "cost_usd": 0.2791
+      }
+    }
+  ],
+  "summary": {
+    "runs": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "failures": [],
+    "sourced_finding_rate": 1.0,
+    "cited_section_rate": 1.0,
+    "citation_count": 63.0,
+    "unattributed_figure_count": 3.0,
+    "ungrounded_figure_count": 0.0,
+    "derived_figure_count": 4.0,
+    "coverage_gap_count": 0.0,
+    "revenue_correct_rate": null,
+    "revenue_checked": 0,
+    "searches_empty": 1.0,
+    "pages_read": 1.0,
+    "orphan_citation_count": 0,
+    "approval_rate": 1.0,
+    "revisions_used": 2.0,
+    "word_count": 1444.0,
+    "duration_s": 149.5
+  },
+  "by_coverage": {
+    "medium": {
+      "cases": 1,
+      "sourced_finding_rate": 1.0,
+      "unattributed_figure_count": 3.0,
+      "ungrounded_figure_count": 0.0,
+      "citation_count": 63.0
+    }
+  },
+  "total_duration_s": 149.5,
+  "cost": {
+    "usd": 0.2791,
+    "calls": 19,
+    "input_tokens": 126427,
+    "output_tokens": 40128,
+    "priced": true,
+    "by_agent": {
+      "Research Agent": 0.0029,
+      "Planning Agent": 0.0013,
+      "Writer Agent": 0.0222,
+      "Reviewer Agent": 0.2527
+    }
+  },
+  "drafts": {
+    "Braze Q4 FY2025": "# Braze Q4 FY2025 Market Research Report\n\n## Executive Summary\n\nBraze closed fiscal 2025, the year ended January 31, 2025, with 26% revenue growth and strong operating leverage, according to its March 27, 2025 results release [1][4]. The same release introduced first-quarter and full-year fiscal 2026 guidance [1][4]. The guidance figures are not in the available evidence, so this summary does not report them.\n\nFor the fourth quarter, ended January 31, 2025, total revenue was $160.4 million [3][0]. Subscription revenue was $153.9 million, compared with $125.9 million in the fourth quarter of the prior fiscal year, the quarter ended January 31, 2024 [2]. That is growth of about 22% ($153.9M \u2212 $125.9M = $28.0M; $28.0M \u00f7 $125.9M \u2248 22.2%). Subscription revenue was about 96% of total quarterly revenue ($153.9M \u00f7 $160.4M) [2][3].\n\nThe sources do not provide full-year revenue dollars or any cost or margin figures, so the scale of the operating leverage cannot be quantified.\n\nAll figures in this summary use Braze's fiscal calendar, which ends January 31. Revenue for later quarters, including the quarter ended January 31, 2026, covers a different period and is not a Q4 FY2025 result.\n\n## Q4 FY2025 Financial Performance\n\nBraze reported total revenue of $160.4 million for the fourth quarter of fiscal 2025, the quarter ended January 31, 2025. Results were published on March 27, 2025 [1][4]. The earnings presentation states that total revenue grew 22% year over year in the quarter and reports a $642M quarterly revenue run rate, defined as quarterly GAAP revenue \u00d7 4 ($160.4M \u00d7 4 \u2248 $641.6M) [0].\n\nSubscription revenue was $153.9 million, compared with $125.9 million in Q4 of the fiscal year ended January 31, 2024 [2]. Year-over-year subscription growth is about 22% (\u224822.2%, our calculation: ($153.9M \u2212 $125.9M) \u00f7 $125.9M). Subscription revenue made up about 96% of total revenue ($153.9M \u00f7 $160.4M). The remaining $6.5M ($160.4M \u2212 $153.9M) is described in the sources as professional services and other revenue [2], but no separate figure for it is given.\n\nFiscal 2025, the twelve months ended January 31, 2025, grew 26% year over year, with strong operating leverage [1][4]. This is a full-year figure and should not be read as a Q4 rate.\n\nOur sources do not provide Q4 FY2025 operating margin data.\n\n**Period caution:** A revenue figure of $205.2 million, up 27.9% from $160.4 million, appears in Braze's investor materials [3]. It covers the fourth quarter of the fiscal year ended January 31, 2026, not Q4 FY2025, and is excluded from this section.\n\n## Fiscal 2025 Full-Year Results\n\nBraze closed fiscal 2025, the year ended January 31, 2025, with revenue up 26% year over year and what the company described as strong operating leverage [1][4]. The company reported the full-year and fourth-quarter results on March 27, 2025 [1][4]. The 26% figure is for total revenue across all four quarters of fiscal 2025. Braze's fiscal year is offset from the calendar year, so fiscal 2025 is not interchangeable with calendar 2025.\n\nThe sources do not give the full-year revenue dollar total, cost figures, margin figures, or the prior-year growth rate. Without them, the size of the margin gain and any change in growth rate cannot be measured. The evidence supports only the company's own characterization of operating leverage as strong, not a quantified improvement in margin discipline.\n\nQuarterly detail for the fourth quarter, which closed the fiscal year, appears in the Q4 FY2025 Financial Performance section. That section's subscription growth rate covers one quarter of subscription revenue. It is a different measure and period from the 26% full-year total revenue growth, so the two should not be compared directly.\n\n## Reporting Cadence and Market Visibility\n\nBraze trades on Nasdaq under the ticker BRZE [5]. As a listed company, it publishes quarterly results on its investor relations site, where the Financials page lists quarterly figures [3][17]. Analysts should treat the original earnings release for each period as the primary source. The fiscal 2025 results, covering the fourth quarter and full year, were reported on March 27, 2025 [1][4]. That release also introduced first quarter and full year fiscal 2026 guidance [1][4], so later guidance updates should be read against it.\n\nBraze's fiscal year ends January 31, so fiscal 2025 is the year ended January 31, 2025, not calendar 2025. The investor relations page can show several periods at once. For example, [17] reports dollar-based net retention on a trailing twelve-month basis for periods ending April 30, 2026 and April 30, 2025. Check each figure's period label against the source release before using it. Quarterly financial figures for Q4 FY2025 appear in the Q4 FY2025 Financial Performance section and are not repeated here.\n\nThe customer count of 2,296 across more than 75 countries [0] has no confirmed date and may not refer to Q4 FY2025. Confirm its period in the primary release before citing it.\n\n## Strategic Partnerships and Product Direction\n\nBraze announced a strategic partnership and integration with Shopify alongside its results for the fourth quarter of fiscal 2025, the quarter ended January 31, 2025 [18][19]. The March 27, 2025 release describes the integration as combining Shopify's eCommerce capabilities with Braze so that enterprise brands can build seamless, personalized customer journeys, with the stated aims of higher conversions, retention and lifetime value [18]. The release describes the integration as aimed at enterprise brands [18]. The sources do not say how Braze itself framed that target market.\n\nThe sources do not disclose the commercial terms of the Shopify partnership, its expected revenue contribution, or any Q4 FY2025 revenue tied to it, so its financial weight cannot be assessed.\n\nProduct direction moved forward after the period. On September 30, 2025, at its Forge 2025 conference in Las Vegas, Braze launched BrazeAI products [5][7]. This falls outside Q4 FY2025 and is included only for context.\n\nTaken together, the two announcements show Braze pairing a commerce partnership with product investment in AI, but the sources do not establish a stated go-to-market strategy behind them.\n\n## Competitive Landscape\n\nIndependent comparison articles name Salesforce Marketing Cloud and Klaviyo as Braze's main marketing automation competitors [10][12][13]. Two articles dated May 2025 compare the three platforms directly. [10] assesses them on customer experience and ROI, and [12] on performance, features and ROI [10][12]. Slashdot's comparison covers the same three platforms alongside cost, reviews and integrations [13].\n\nBraze's own website ranks eight Iterable alternatives and places Braze first. Bloomreach and Salesforce Marketing Cloud Engagement are joint second, followed by CleverTap, Adobe Journey Optimizer, MoEngage, Klaviyo and Customer.io [11][14]. The ranking was published in October 2026, well after Q4 FY2025. It shows how Braze positions itself against Iterable's alternatives, but it is not independent evidence. Braze published it, it compares Braze's own product, and the sources do not disclose the criteria used. It says nothing about market share.\n\nRelative scale cannot be measured from the available findings. Braze reported total revenue of $160.4 million for the fourth quarter of fiscal 2025, the quarter ended January 31, 2025 [3][0]. The findings contain no competitor revenue, customer count or market share data, so Braze's size relative to Salesforce Marketing Cloud or Klaviyo is not quantified here. Executives should treat the competitor set as established by independent sources and the ranking as Braze's own claim.\n\n## Outlook and Recommendations\n\nBraze's fiscal 2025 results showed 26% revenue growth and strong operating leverage [1][4]. For the quarter ended January 31, 2025, total revenue was $160.4M and subscription revenue was $153.9M, up about 22% from $125.9M (($153.9M \u2212 $125.9M) \u00f7 $125.9M) and about 96% of total revenue ($153.9M \u00f7 $160.4M) [0][2][3]. These Q4 figures should not be compared with figures for later fiscal quarters.\n\nExecutives should track three items:\n\n**1. FY2026 guidance against reported results.** Braze introduced first-quarter and full-year fiscal 2026 guidance in its March 27, 2025 release [1][4]. The available sources do not state the guidance figures, so take them from the original release before comparing. Test each quarterly result published on the investor relations site [3][17] against that guidance, keeping fiscal and calendar periods separate. Braze's fiscal 2026 ends January 31, 2026. The $205.2M revenue figure in [3] is for the quarter ended January 31, 2026, not Q4 FY2025, and should not be used as Q4 FY2025 revenue.\n\n**2. The Shopify partnership.** Braze announced a strategic partnership and integration with Shopify alongside its Q4 FY2025 results, aimed at enterprise brands [18][19]. The sources do not quantify its contribution to revenue. Watch future disclosures for evidence of commercial impact.\n\n**3. Competition from Salesforce Marketing Cloud and Klaviyo.** Independent comparisons name both as Braze's main marketing automation competitors [10][12][13]. Vendor-published rankings, including Braze's own, do not establish market share and should not be used to judge competitive position.\n\n---\n\n## Provenance\n\n14 of 14 findings are backed by a retrieved source; 0 rest on model recollection and need verification.\n\n---\n\n## Review status\n\n**Approved.** The Reviewer raised no blocking or major issues.\n\nThe Reviewer checks this draft against the findings above, not against reality. A figure that research collected wrongly can still pass review.\n"
+  },
+  "evidence": {
+    "Braze Q4 FY2025": {
+      "findings": [
+        {
+          "claim": "Braze's total revenue for Q4 FY2025 (quarter ended January 31, 2025) was $160.4 million.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            3,
+            0
+          ]
+        },
+        {
+          "claim": "Subscription revenue for Q4 FY2025 (quarter ended January 31, 2025) was $153.9 million, compared with $125.9 million in Q4 of the fiscal year ended January 31, 2024.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Derived from the reported figures: Q4 FY2025 subscription revenue grew about 22.3% year over year ($153.9M vs $125.9M). This is a calculation from the two reported values, not a figure stated in the sources.",
+          "topic": "financials",
+          "confidence": "medium",
+          "source_ids": [
+            2
+          ]
+        },
+        {
+          "claim": "Braze reported its Q4 and fiscal year 2025 results on March 27, 2025.",
+          "topic": "reporting",
+          "confidence": "high",
+          "source_ids": [
+            1,
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "claim": "Braze's fiscal 2025 (year ended January 31, 2025) revenue grew 26% year over year, with strong operating leverage.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            1,
+            4
+          ]
+        },
+        {
+          "claim": "In the March 27, 2025 release, Braze introduced first quarter and full year fiscal 2026 guidance.",
+          "topic": "guidance",
+          "confidence": "high",
+          "source_ids": [
+            1,
+            4
+          ]
+        },
+        {
+          "claim": "Braze is listed on Nasdaq under the ticker BRZE.",
+          "topic": "company",
+          "confidence": "high",
+          "source_ids": [
+            5
+          ]
+        },
+        {
+          "claim": "Braze publishes periodic quarterly financial results on its investor relations site, consistent with a listed company.",
+          "topic": "reporting",
+          "confidence": "high",
+          "source_ids": [
+            3,
+            17
+          ]
+        },
+        {
+          "claim": "The Q4 FY2025 earnings release announced a strategic partnership and integration with Shopify to combine Shopify's eCommerce capabilities with Braze for enterprise brands.",
+          "topic": "partnerships",
+          "confidence": "medium",
+          "source_ids": [
+            18,
+            19
+          ]
+        },
+        {
+          "claim": "Braze reported 2,296 customers in over 75 countries. The source does not state the date of this figure, so it may not refer to Q4 FY2025.",
+          "topic": "customers",
+          "confidence": "low",
+          "source_ids": [
+            0
+          ]
+        },
+        {
+          "claim": "Period mismatch warning: Braze's $205.2 million revenue figure, up 27.9% from $160.4 million, is for the fourth quarter of the fiscal year ended January 31, 2026, not Q4 FY2025. It must not be used as Q4 FY2025 revenue.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            3
+          ]
+        },
+        {
+          "claim": "On September 30, 2025, at its Forge 2025 conference in Las Vegas, Braze launched BrazeAI products. This is after the Q4 FY2025 period.",
+          "topic": "product",
+          "confidence": "high",
+          "source_ids": [
+            5,
+            7
+          ]
+        },
+        {
+          "claim": "In one comparison of eight Iterable alternatives, Braze ranked highest, ahead of Bloomreach and Salesforce Marketing Cloud Engagement. This is a vendor-published ranking and is not independent evidence of market share.",
+          "topic": "competition",
+          "confidence": "low",
+          "source_ids": [
+            11,
+            14
+          ]
+        },
+        {
+          "claim": "Independent comparison articles name Salesforce Marketing Cloud and Klaviyo as Braze's main marketing automation competitors.",
+          "topic": "competition",
+          "confidence": "medium",
+          "source_ids": [
+            10,
+            12,
+            13
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "March 27, 2025 Q4 Fiscal 2025 Earnings Results",
+          "url": "/go/v1/ATn3zc6Z5LO4axdK2AHJXau4TZwttdA_7gMFhfP5gFeG_eSaKs5cbBGzcJ4Y97vEUKslxKvgzZ0Mj9eL6daH1-E_3lX4h6NH7pDWkqUBrAloogeSV2gp5IjKsIQkojxMl7a-9SOYu8ZHsaOPHEn20VD2I2aLHc6Q1XU6bq-WIYlsYYTa9UEVq78GT0Cz_DJzIp60zgaR_4av6Q9XgGBq7qIh2GaAupWIHEmkwHblEUCxmxA5N_vzvZUpxO-z--2fOL3lwPksTNZkOoG0QQmabMa3RfWqaqQziR5weU_3S8e2KkyuJkY4Z-bsc3dUAQ",
+          "snippet": "Represents quarterly GAAP revenue multiplied by 4 \u00b7 2 \u00b7 $642M \u00b7 QUARTERLY REVENUE RUN RATE 1 \u00b7 22% YoY REVENUE \u00b7 GROWTH \u00b7 2,296 \u00b7 CUSTOMERS IN OVER 75 \u00b7 COUNTRIES \u00b7 111% DOLLAR-BASED NET RETENTION \u00b7 RATE\u2026"
+        },
+        {
+          "title": "BRAZE REPORTS FISCAL YEAR AND FOURTH QUARTER 2025 RESULTS",
+          "url": "/go/v1/ATn3zc6Z5LO4axdK2AHJXau4TZwttdA_7gMFhfP5gfX9S7uPkJNwbx1JJvS57jgRmAD3ZKt9EcRHrkDA29L5qAq2vmWkrMueub03O5SmWcLDyW78QHj8YsShbB8sZfuyz6MGqntbWRQvD3liGhpMP-sL8ILGzm64IwFr_gW6F5VzYf36QqZcOk6q-MswnVrafyASjWKP6BDi2s9wXaknHuruE8iNyMZQv0vgSN6fMI1U2PDoN9pMQhAUg6G2R0HBZbIZ7Eic5m0abMXarvRjvaPouejZbLJby37wnb6XVSjnNNCF75dMmQQ",
+          "snippet": "BRAZE REPORTS FISCAL YEAR AND FOURTH QUARTER 2025 RESULTS \u00b7 Delivers 26% revenue growth and strong operating leverage in fiscal 2025 \u00b7 Introduces first quarter and full year fiscal 2026 guidance"
+        },
+        {
+          "title": "Braze | Braze Reports Fiscal Year and Fourth Quarter 2025 Results",
+          "url": "/go/v1/ATn3zc6Z5LO4axdK2AHJXau4TZwttdA_7gMFhfP5ghQPdUJ8mqB3QWV6qfqXCbvsgcdBpGeXVgaKNzkPmf0rY0jGtnDXlKMIZNylDJkdWB4n1P8fXd_ygQwjRcjUnVZBQGUHuQsPWVeSRE5-bH1uVV9bVV46QAqPcisEql3q_iYoplekTk4kZzkEJHk2bFCOENOJnxzp-VBuNtRF2bLqTOssZOa7uGrZkPhYqhd4G_ofW_-pOArv5BUa1HOLXWmI2XSXY025YsSodQWb2RJ44nq6YcRV6PXRFFAnbRNPYZYILbJF9KfUPhDKbA8",
+          "snippet": "March 27, 2025 - Subscription revenue in the quarter was $153.9 million compared to $125.9 million in the fourth quarter of the fiscal year ended January 31, 2024, and professional services and other revenue\u2026"
+        },
+        {
+          "title": "Braze | Financials - Quarterly results",
+          "url": "/go/v1/ATn3zc6Z5LO4axdK2AHJXau4TZwttdA_7gMFhfP5g4JXop_D9w0holPG0uUPMz9nBfntLJRoHK5cNjAv5eQ4Ldr7cJCWpQs-T8pmkcUppxWJktO2d1OfJKy0RAzJFHSumMsQWVzjou2kAC_nMMJoWnhz6Yo2ii7nAEMCDjrLuWg7Ryi_MZlruYpsNXj8w4tbpjmbxw5voU7NZyDSjBrvzJz6rbKi8McM5nWa4LW9soA77r1jvkWjCw",
+          "snippet": "Revenue was $205.2 million compared to $160.4 million in the fourth quarter of the fiscal year ended January 31, 2025, up 27.9% year-over year, driven primarily by new customers, upsells, and renewals."
+        },
+        {
+          "title": "Press Release of Braze, Inc., dated March 27, 202",
+          "url": "/go/v1/ATn3zc6Z5LO4axdK2AHJXau4TZwttdA_7gMFhfP5hN7MX-u5jwcBsq-j_ExaYDxqbM30dizXQMSQT9rdfIz1YjVS4vepBktTAroAUvyGvXj-Qhbmm2bMLcURXgh1WfQ6MTWEVTsp4g7nUHDzLE5Ly4w3BUkIq1ZxAhPU9NmgAAf60dqiqeQjiP90U3qCFwIzAteVE2TBesnyyPP05XVyYD0RSfD2xckWJHJ5KSgQBFLq_NMxhvyUw2SHl2OWVCEjlSO_fxch4uPt2MK1rwt_SO1hCgY",
+          "snippet": "BRAZE REPORTS FISCAL YEAR AND FOURTH QUARTER 2025 RESULTS Delivers 26% revenue growth and strong operating leverage in fiscal 2025 Introduces first quarter and full year fiscal 2026 guidance"
+        },
+        {
+          "title": "Braze Rewrites the Rules of Customer Engagement with Newest ...",
+          "url": "https://www.braze.com/press-releases/braze-forge-2025-ai-product-launch",
+          "snippet": "Sep 30, 2025 \u00b7 LAS VEGAS, September 30, 2025 \u2014 Braze (Nasdaq: BRZE), the leading customer engagement platform that empowers brands to Be Absolutely Engaging\u2122, is redefining customer engagement with the release of breakthrough BrazeAI\u2122 products announced today at its annual conference, Forge 2025."
+        },
+        {
+          "title": "2025 Braze year in review",
+          "url": "https://www.braze.com/resources/articles/braze-2025-year-in-review",
+          "snippet": "Dec 17, 2025 \u00b7 In 2025, Braze launched new features and capabilities, won industry awards, and fueled impressive growth for our customers. Here are our major launches, milestones, and achievements."
+        },
+        {
+          "title": "AI Decisioning Enters Customer Engagement: Braze Forge 2025 ...",
+          "url": "https://martechedition.com/articles/ai-decisioning-enters-customer-engagement-braze-forge-2025-redefines-how-marketers-orchestrate-experiences/",
+          "snippet": "Aug 10, 2026 \u00b7 Customer engagement platforms crossed a critical threshold on September 30, 2025, when Braze unveiled its BrazeAI product suite at the Forge 2025 conference in Las Vegas."
+        },
+        {
+          "title": "10 Takeaways from Braze Forge 2025 - Bold Orange",
+          "url": "https://boldorange.com/insights/braze-forge-2025-customer-engagement-ai-insights/",
+          "snippet": "Oct 6, 2025 \u00b7 From product launches to brand strategies built for scale, here\u2019s what you need to know from this year\u2019s conference. The Bold Orange team was on the ground at Braze Forge 2025 in Las Vegas last week, and one thing was clear: the future of customer engagement is faster, smarter, and deeply personal."
+        },
+        {
+          "title": "Braze | Braze Unveils Powerful New Features to Supercharge ...",
+          "url": "https://investors.braze.com/news/news-details/2025/Braze-Unveils-Powerful-New-Features-to-Supercharge-Creativity-and-Help-Marketers-Build-Personalized-Real-time-Experiences-Across-Channels/default.aspx",
+          "snippet": "Sep 30, 2025 \u00b7 From Zero-copy Canvas Triggers to WhatsApp Commerce, Flows and Carousels to enhancements to RCS for Business, these new features empower marketers to launch dynamic, cross-channel campaigns with less friction, greater scale, and higher impact. The industry is at a crossroads."
+        },
+        {
+          "title": "Salesforce vs. Braze vs. Klaviyo: Comparing Marketing ...",
+          "url": "https://www.salesforceben.com/salesforce-vs-braze-vs-klaviyo-comparing-marketing-automation-tools/",
+          "snippet": "May 16, 2025 \u00b7 In this article, we analyzed three of the most forward-looking platforms \u2013 Marketing Cloud Growth, Braze, and Klaviyo \u2013 based on their ability to improve customer experience and deliver ROI."
+        },
+        {
+          "title": "Best Iterable Alternatives and Competitors 2027 | Braze",
+          "url": "https://www.braze.com/resources/articles/iterable-alternatives",
+          "snippet": "Oct 16, 2026 \u00b7 We've ranked eight Iterable alternatives and Braze scored the highest, followed by Bloomreach and Salesforce Marketing Cloud Engagement in joint second, then CleverTap, Adobe Journey Optimizer, MoEngage, Klaviyo, and Customer.io."
+        },
+        {
+          "title": "Salesforce, Braze, and Klaviyo Compared",
+          "url": "https://www.itechcloudsolution.com/blogs/salesforce-braze-and-klaviyo-compared-which-marketing-automation-tool-wins/",
+          "snippet": "May 23, 2025 \u00b7 Compare Salesforce, Braze, and Klaviyo to find out which marketing automation tool delivers the best performance, features, and ROI."
+        },
+        {
+          "title": "Compare Braze vs. Klaviyo vs. Salesforce in 2026 - Slashdot",
+          "url": "https://slashdot.org/software/comparison/Braze-vs-Klaviyo-vs-Salesforce/",
+          "snippet": "Compare Braze vs. Klaviyo vs. Salesforce in 2026 by cost, reviews, features, integrations, deployment, target market, support options, trial offers, training options, years in business, region, and more using the chart below."
+        },
+        {
+          "title": "www.braze.com",
+          "url": "https://www.braze.com/resources/articles/iterable-alternatives.md",
+          "snippet": "We've ranked eight Iterable alternatives and Braze scored the highest, followed by Bloomreach and Salesforce Marketing Cloud Engagement in joint second, then CleverTap, Adobe Journey Optimizer, MoEngage, Klaviyo, and Customer.io."
+        },
+        {
+          "title": "Building a retention machine: 6 data-driven insights - braze.com",
+          "url": "https://www.braze.com/resources/articles/building-a-retention-machine-6-data-driven-insights",
+          "snippet": "Oct 27, 2025 \u00b7 We\u2019ve pulled together a list of data-driven tactics from this 2025 study as well as earlier Braze research that you can put into action to watch retention take off for your brand."
+        },
+        {
+          "title": "Churn Prediction For Smarter Retention | Braze",
+          "url": "https://www.braze.com/resources/articles/churn-prediction",
+          "snippet": "Apr 23, 2025 \u00b7 Learn how churn prediction works, what data to use, which models to choose, and how tools like Braze can help reduce customer churn at scale."
+        },
+        {
+          "title": "Braze | Financials - Quarterly results",
+          "url": "https://investors.braze.com/financials/quarterly-results/default.aspx",
+          "snippet": "Dollar-based net retention for all customers for the trailing 12 months ended April 30, 2026 and April 30, 2025 was 110% and 109%, respectively; dollar-based net retention for customers with annual recurring revenue (ARR) of $500,000 or more was 111% compared to 112% in the first quarter of the fiscal year ended January 31, 2026."
+        },
+        {
+          "title": "Braze Reports Fiscal Year and Fourth Quarter 2025 Results",
+          "url": "https://investors.braze.com/news/news-details/2025/Braze-Reports-Fiscal-Year-and-Fourth-Quarter-2025-Results/default.aspx",
+          "snippet": "Mar 27, 2025 \u00b7 Announced a new strategic partnership and integration with Shopify, enabling enterprise brands to create seamless, personalized customer journeys by combining Shopify\u2019s eCommerce capabilities with Braze while driving higher conversions, retention, and lifetime value."
+        },
+        {
+          "title": "2025.01.31 - Braze, Inc. - Q4'25 Earnings Presentation",
+          "url": "https://s25.q4cdn.com/307167611/files/doc_financials/2025/q4/2025-01-31-Braze-Inc-Q4-FY-25-Earnings-Presentation-FINAL.pdf",
+          "snippet": "Jan 31, 2025 \u00b7 Announced a new strategic partnership and integration with Shopify, enabling enterprise brands to create seamless, personalized customer journeys by combining Shopify's eCommerce capabilities with Braze while driving higher conversions, retention, and lifetime value"
+        }
+      ],
+      "revenue_finding": 0,
+      "coverage_gaps": [],
+      "research_stats": {
+        "searches": 5,
+        "searches_empty": 1,
+        "pages_read": 1,
+        "follow_up": false,
+        "follow_up_found": false
+      }
+    }
+  }
+}

@@ -38,6 +38,11 @@ SYSTEM = (
 # neither this block nor the period discipline, so the one pass whose job is to
 # fix unsupported claims was the one pass not told the rules for supporting
 # them -- and on a live Shopify run, revising took the issue count from 3 to 10.
+# The working rule matches what `check_figures` accepts. The writer learned it
+# only from a flagged issue's fix text, and with one revision round a live
+# Braze report shipped three correct but unshown shares as major issues.
+# The example uses made-up numbers on purpose: the first version quoted Braze's
+# own figures, and the next Braze report copied the sentence nearly verbatim.
 # No braces inside: both prompts are filled with str.format.
 PROVENANCE_RULES = """Provenance rules - these are not style preferences:
 - A finding marked UNSOURCED is the model's recollection, not verified fact.
@@ -45,6 +50,10 @@ PROVENANCE_RULES = """Provenance rules - these are not style preferences:
   "estimated at around") or leave them out. A precise unsourced number stated
   flatly is the worst failure this report can contain.
 - A finding with sources may be stated directly; cite it as [n].
+- A figure you calculate yourself - a share, margin, difference, growth rate or
+  midpoint - carries its working in the same sentence, using the sourced
+  figures it comes from: "about 25% of revenue ($50M ÷ $200M)". A
+  calculated figure without its working is treated as unsupported.
 - If a key point has no supporting finding, note the gap in one short clause and
   move on. Do not invent detail to fill it, and do not pad the section with
   paragraphs about what you could not determine."""

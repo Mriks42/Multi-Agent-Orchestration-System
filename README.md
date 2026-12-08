@@ -904,4 +904,9 @@ last three were correct arithmetic the check then learned to read ("$8.0
 million − (−$21.56 million)"). What still blocks approval there is real: one
 NVIDIA draft said Data Center revenue sits outside the company total, one
 Datadog draft asserted something about market definitions that no source
-states. None of the three was approved in any run; each run is n=1 per company.
+states. Braze was then blocked only by shares stated without working, so the
+Writer's rules now say what the check accepts — a calculated figure carries its
+working — and the next Braze report was approved with no open issues: the first
+approval of a public company in the eval. That is n=1, and the rule's example
+then quoted Braze's own figures (it no longer does), so it shows the rule can
+work, not that it generalises.
