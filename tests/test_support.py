@@ -122,3 +122,16 @@ def test_research_saying_basis_not_stated_needs_no_note():
     page = Source(title="t", snippet="Our Q4 operating income was $230 million.")
     finding, _ = _one("Operating income was $230 million (basis not stated).", [page])
     assert not finding.claim.endswith(BASIS_NOTE)
+
+
+def test_saying_the_basis_is_unknown_is_not_claiming_gaap():
+    """An Airbnb finding carried research's own "(GAAP/non-GAAP label not stated)"."""
+    src = Source(title="release", snippet="Adjusted EBITDA was $786 million, a 28% margin.")
+    finding, _ = _one("Adjusted EBITDA was $786 million (GAAP/non-GAAP label not stated).", [src])
+    assert not finding.claim.endswith(BASIS_NOTE)
+
+
+def test_bare_net_income_is_gaap_by_convention_and_needs_no_note():
+    src = Source(title="letter", snippet="Net income was $341 million, reduced by $90 million of tax matters.")
+    finding, _ = _one("Net income was $341 million, reduced by $90 million of tax matters.", [src])
+    assert not finding.claim.endswith(BASIS_NOTE)

@@ -1,0 +1,347 @@
+{
+  "label": "20261208T075959Z",
+  "model": "claude-haiku-5-5",
+  "reviewer_model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "max_revisions": 2,
+  "figure_check": 2,
+  "citation_check": 1,
+  "cases": [
+    {
+      "company": "Airbnb",
+      "quarter": "Q4 2025",
+      "sourced_finding_rate": 1.0,
+      "orphan_citation_count": 0,
+      "unattributed_figure_count": 6,
+      "ungrounded_figure_count": 2,
+      "citations_unsupported": 0,
+      "derived_figure_count": 5,
+      "provenance_footer": true,
+      "revenue_correct": true,
+      "searches_empty": 0,
+      "pages_read": 4,
+      "follow_up_searched": false,
+      "coverage_gap_count": 0,
+      "citation_count": 75,
+      "cited_section_rate": 1.0,
+      "distinct_sources_cited": 6,
+      "approved": false,
+      "revisions_used": 2,
+      "open_issue_count": 7,
+      "blocker_count": 1,
+      "section_count": 6,
+      "word_count": 1595,
+      "duration_s": 139.8,
+      "error": "",
+      "extra": {
+        "coverage": "high",
+        "cost_usd": 0.2665
+      }
+    }
+  ],
+  "summary": {
+    "runs": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "failures": [],
+    "sourced_finding_rate": 1.0,
+    "cited_section_rate": 1.0,
+    "citation_count": 75.0,
+    "unattributed_figure_count": 6.0,
+    "ungrounded_figure_count": 2.0,
+    "derived_figure_count": 5.0,
+    "coverage_gap_count": 0.0,
+    "revenue_correct_rate": 1.0,
+    "revenue_checked": 1,
+    "searches_empty": 0.0,
+    "pages_read": 4.0,
+    "citations_unsupported": 0.0,
+    "orphan_citation_count": 0,
+    "approval_rate": 0.0,
+    "revisions_used": 2.0,
+    "word_count": 1595.0,
+    "duration_s": 139.8
+  },
+  "by_coverage": {
+    "high": {
+      "cases": 1,
+      "sourced_finding_rate": 1.0,
+      "unattributed_figure_count": 6.0,
+      "ungrounded_figure_count": 2.0,
+      "citation_count": 75.0
+    }
+  },
+  "total_duration_s": 139.8,
+  "cost": {
+    "usd": 0.2665,
+    "calls": 17,
+    "input_tokens": 104657,
+    "output_tokens": 38994,
+    "priced": true,
+    "by_agent": {
+      "Research Agent": 0.0026,
+      "Planning Agent": 0.0011,
+      "Writer Agent": 0.0201,
+      "Reviewer Agent": 0.2426
+    }
+  },
+  "drafts": {
+    "Airbnb Q4 2025": "# Airbnb Q4 2025 Performance Review\n\n## Executive Summary\n\nAirbnb's Q4 2025 showed accelerating demand, but reported earnings fell and need careful reading. Revenue reached $2.78 billion, up 12% year-over-year and above the high end of guidance [0][3][6]. Gross Booking Value grew 16% to $20.4 billion, its fastest growth in more than two years [0][4][6]. Nights and Seats Booked grew 10%, the strongest quarter of 2025 [0][6]. GBV growth ran four points ahead of revenue growth (16% vs. 12%).\n\nNet income fell to $341 million from $461 million, a decline of about 26% (($461M \u2212 $341M) \u00f7 $461M) [2][4]. The company attributes the drop to planned investments in new growth and policy initiatives, plus roughly $90 million of one-time non-income tax matters [2]. Reported EPS of $0.56 missed the $0.66 analyst consensus, which is an external estimate rather than a company figure [3]. The sources do not state whether net income, EPS, or the $90 million are GAAP or non-GAAP; see the basis caveat in Profitability and Earnings Quality.\n\nCash generation was stronger. Q4 free cash flow was $529 million [6], about 19% of Q4 revenue ($529M \u00f7 $2.78B). Full-year 2025 free cash flow was $4.6 billion, a 38% margin on $12.2 billion of full-year revenue ($4.6B \u00f7 $12.2B) [4][6]. These full-year figures cover 2025 as a whole, not Q4 alone.\n\nThe verdict: demand accelerated in Q4 and cash generation remains solid. Reported profit declined, partly because of planned investment and one-time tax items, so headline earnings should be read alongside the basis caveat.\n\n## Top-Line Growth and Bookings Momentum\n\nDemand accelerated in the fourth quarter of 2025 compared with Q3 [1], and bookings grew faster than revenue. Gross Booking Value (GBV) reached $20.4 billion, up 16% year-over-year and the fastest growth in more than two years [0][4][6]. Revenue rose 12% to $2.78 billion, exceeding the high end of guidance [0][3][4][6]. GBV growth ran four percentage points ahead of revenue growth (16% vs. 12%) [0][6].\n\nVolume grew alongside bookings. Nights and Seats Booked rose 10% year-over-year, the strongest growth quarter of 2025 [0][6]. Reserve Now, Pay Later, a U.S. feature that lets guests reserve with $0 upfront, contributed approximately 200 basis points of Q4 GBV growth [0][4]. Mobile app bookings rose 20% in the quarter [4].\n\nPeriods matter when comparing growth rates. The 12% revenue growth covers Q4 alone. Full-year 2025 revenue grew 10% to $12.2 billion [4]. Q4 growth running above the full-year rate is consistent with the company's statement that its business accelerated in Q4 compared with Q3 [1]. The sources do not give Q3 growth rates, so the size of that acceleration is not quantified here.\n\nManagement's Q1 2026 revenue guidance of $2.59 billion to $2.63 billion implies 14% to 16% year-over-year growth [0][4]. This is forward guidance, not a Q4 2025 result.\n\n## Profitability and Earnings Quality\n\n**Profitability and Earnings Quality**\n\nQ4 2025 net income was $341 million, down from $461 million a year earlier [2][4], a fall of about 26% (($461M \u2212 $341M) \u00f7 $461M). The decline came despite revenue of $2.78 billion [3], up 12% and above the high end of guidance [0][1]. The company attributes the drop to planned investments in new growth and policy initiatives, plus approximately $90 million of non-income tax matters, which it says offset the benefit of higher revenue [2]. The sources describe the $90 million as one-time [2][4][6]. One secondary source attributes the decline to higher operating investments and lower interest income, and does not mention the tax matters [4]. The shareholder letter [2] is the primary source and should be preferred where the two differ.\n\nReported EPS was $0.56 against a $0.66 analyst consensus [3], a miss of $0.10, or about 15% below consensus ($0.10 \u00f7 $0.66). The consensus is an external analyst estimate, not a company figure.\n\nAdjusted EBITDA was $786 million, ahead of company guidance [6]. It carried a 28% margin ($786M \u00f7 $2.78B), consistent with the reported revenue. The company's reconciliation of adjusted EBITDA to net income is not in the material reviewed.\n\nCash generation was stronger than net income implies. Q4 free cash flow was $529 million [6], about 55% above reported net income (($529M \u2212 $341M) \u00f7 $341M). Free cash flow and net income measure different things, so this gap indicates direction rather than earnings quality. Full-year figures are discussed under Cash Generation.\n\n**Gaps:** None of the sources states whether net income, EPS, adjusted EBITDA or free cash flow is GAAP or non-GAAP, and no GAAP reconciliation is provided for any of them. The $90 million tax item is described as one-time by the company and in secondary coverage, but its accounting treatment is not disclosed in the material reviewed. Until the basis of each figure is confirmed, executives should treat the quarter's profit comparisons as provisional.\n\n## Cash Generation\n\nAirbnb generated $529 million of free cash flow in Q4 2025 [6]. That is about 19% of the quarter's $2.78 billion revenue ($529M \u00f7 $2.78B) [0]. For full-year 2025, free cash flow reached $4.6 billion, a 38% free cash flow margin [6]. This is consistent with full-year revenue of $12.2 billion, up 10% [4] ($4.6B \u00f7 $12.2B \u2248 38%).\n\nQ4 revenue rose 12% year-over-year, and Gross Booking Value rose 16% [0]. The sources do not show whether cash flow grew alongside them. No prior-year free cash flow is reported, so no cash growth rate can be stated.\n\nQ4 is also not a run-rate for cash. The quarter contributed about 23% of full-year revenue ($2.78B \u00f7 $12.2B) but only about 11% of full-year free cash flow ($529M \u00f7 $4.6B). Against an average quarter of about $1.15 billion ($4.6B \u00f7 4), Q4 cash flow was less than half. The sources do not explain this gap and do not report free cash flow for Q1 through Q3 2025, so the quarterly pattern and its seasonality cannot be measured. The sources also do not define the free cash flow measure (see the Gaps note in Profitability and Earnings Quality).\n\n## Growth Drivers and Product Initiatives\n\nGross Booking Value (GBV) rose 16% year-over-year to $20.4 billion in Q4 2025, its fastest growth in more than two years [0][4][6]. Nights and Seats Booked grew 10% in the same quarter, the strongest growth quarter of 2025 [0][6]. Revenue results are covered in the Top-Line section.\n\nThe findings do not provide a full bridge from these volume gains to specific product changes. Only one product effect is quantified.\n\n**Reserve Now, Pay Later.** This feature lets U.S. guests reserve with $0 upfront. It contributed approximately 200 basis points to Q4 2025 GBV growth [0][4]. Against 16% GBV growth, that is about one-eighth of the total (200 bps \u00f7 1,600 bps = 12.5%). Treat this as a directional estimate. The sources do not disclose the method behind it.\n\n**Mobile app.** Mobile app bookings rose 20% year-over-year in Q4 2025 [4]. This shows strong growth in the app channel, but the findings do not report the app's share of total bookings. Its contribution to GBV growth therefore cannot be estimated. The figure also rests on a single secondary source.\n\n**Unattributed growth.** Roughly 1,400 basis points of GBV growth (1,600 bps \u2212 200 bps) is not attributed to any specific initiative in the findings. The findings also do not link the Nights and Seats Booked acceleration to specific product changes.\n\n## Outlook and Recommendations\n\nManagement guided first-quarter 2026 revenue to $2.59 billion to $2.63 billion, or 14% to 16% year-over-year growth [0][4]. That is faster than the 12% revenue growth Airbnb reported for Q4 2025 [0][1]. The sources do not give Q1 2025 revenue, so the dollar range cannot be checked against a prior-year base. Treat the range as the benchmark for early 2026. A result inside it would suggest Q4's momentum carried into the new year. A result below it would suggest the Q4 acceleration was not durable.\n\nFour measures should guide monitoring.\n\n**Bookings versus revenue.** In Q4 2025, Gross Booking Value grew 16% against 12% revenue growth, a four-point gap [0][6]. A sustained gap would mean bookings continue to lead revenue. If the gap closes, either revenue is catching up with demand or demand is slowing. Both would change the outlook.\n\n**GAAP earnings.** Q4 2025 net income was $341 million, down from $461 million in Q4 2024 [2][4]. Management attributed part of the decline to about $90 million of non-income tax matters [2]. Reported Q4 2025 EPS of $0.56 missed a $0.66 consensus estimate [3]. The consensus is a third-party estimate, not a company figure. The sources do not confirm whether the EPS or the $786 million adjusted EBITDA figure (a 28% margin [6]) is GAAP or non-GAAP. Track GAAP net income and GAAP EPS quarter to quarter. Treat adjusted measures as supplementary until their basis is confirmed (see the Gaps note in Profitability).\n\n**Mobile growth.** Mobile app bookings rose 20% in Q4 2025 [4]. The sources contain no 2026 mobile data, so whether this growth persists is untested.\n\n**Reserve Now, Pay Later.** The U.S. feature contributed roughly 200 basis points to Q4 2025 GBV growth [0][4]. The sources offer no evidence on its trajectory after launch. Watch whether that contribution holds in Q1 2026 results.\n\n**Recommendations**\n\n1. Benchmark Q1 2026 results against the $2.59 billion to $2.63 billion guidance range.\n2. Track the GBV-to-revenue growth gap each quarter, not just the headline growth rates.\n3. Anchor earnings reviews on GAAP net income and EPS, and reconcile any adjusted metric before using it.\n4. Request the mobile and Reserve Now, Pay Later contribution figures in each quarterly update, so their effect can be separated from underlying demand.\n\n---\n\n## Provenance\n\n13 of 13 findings are backed by a retrieved source; 0 rest on model recollection and need verification.\n\n---\n\n## Review status\n\n**Published with 7 unresolved issue(s)** (1 blocker, 2 major, 4 minor). The Reviewer did not sign off on this draft.\n\n- **blocker** \u2014 Profitability and Earnings Quality: The sentence 'One secondary source attributes the decline to higher operating investments and lower interest income, and does not mention the tax matters [4]' misreads the period. Source [4]'s explanation refers to the full-year 2025 net income decline (net income of $2.5 billion on $12.2 billion revenue), not the Q4 2025 decline from $461M to $341M. Presenting a full-year explanation as a competing account of the Q4 drop is a period mismatch. It also contradicts the same paragraph, which cites [4] as describing the $90 million as one-time ('[2][4][6]') and then says [4] does not mention the tax matters.\n- **major** \u2014 Cash Generation: The figure \"11%\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n- **major** \u2014 Cash Generation: The figure \"$1.15 billion\" does not appear in any finding or source, and is not shown as a calculation from figures that do.\n\nThe Reviewer checks this draft against the findings above, not against reality. A figure that research collected wrongly can still pass review.\n"
+  },
+  "evidence": {
+    "Airbnb Q4 2025": {
+      "findings": [
+        {
+          "claim": "Airbnb reported total revenue of $2.78 billion for Q4 2025, up 12% year-over-year, exceeding the high end of its guidance range.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            0,
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "claim": "Gross Booking Value (GBV) for Q4 2025 was $20.4 billion, up 16% year-over-year, its fastest growth in more than two years.",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            0,
+            4,
+            6
+          ]
+        },
+        {
+          "claim": "Nights and Seats Booked grew 10% year-over-year in Q4 2025, the strongest growth quarter of 2025.",
+          "topic": "operations",
+          "confidence": "high",
+          "source_ids": [
+            0,
+            6
+          ]
+        },
+        {
+          "claim": "Net income was $341 million in Q4 2025, down from $461 million in Q4 2024 (basis not stated).",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2,
+            4
+          ]
+        },
+        {
+          "claim": "Q4 2025 net income was reduced by roughly $90 million of one-time non-income tax matters. (The cited source does not say whether this figure is GAAP or non-GAAP.)",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "claim": "Q4 2025 reported EPS of $0.56 versus a $0.66 analyst consensus estimate, a miss (EPS basis not stated; consensus figure is not a company figure).",
+          "topic": "financials",
+          "confidence": "medium",
+          "source_ids": [
+            3,
+            4
+          ]
+        },
+        {
+          "claim": "Q4 2025 adjusted EBITDA was $786 million, a 28% adjusted EBITDA margin, exceeding company guidance (GAAP/non-GAAP label not stated beyond 'adjusted'). (The cited source does not say whether this figure is GAAP or non-GAAP.)",
+          "topic": "financials",
+          "confidence": "high",
+          "source_ids": [
+            6
+          ]
+        },
+        {
+          "claim": "Free cash flow was $529 million in Q4 2025; full-year 2025 free cash flow was $4.6 billion, a 38% free cash flow margin.",
+          "topic": "financials",
+          "confidence": "medium",
+          "source_ids": [
+            6
+          ]
+        },
+        {
+          "claim": "Full-year 2025 revenue was $12.2 billion, up 10% year-over-year (FY2025, not Q4 2025).",
+          "topic": "financials",
+          "confidence": "medium",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "The Reserve Now, Pay Later feature, launched in the U.S. to let guests reserve with $0 upfront, contributed approximately 200 basis points to Q4 2025 GBV growth.",
+          "topic": "growth_drivers",
+          "confidence": "medium",
+          "source_ids": [
+            0,
+            4
+          ]
+        },
+        {
+          "claim": "Mobile app bookings rose 20% in Q4 2025.",
+          "topic": "growth_drivers",
+          "confidence": "medium",
+          "source_ids": [
+            4
+          ]
+        },
+        {
+          "claim": "Management guided Q1 2026 revenue to $2.59 billion to $2.63 billion, representing 14% to 16% year-over-year growth (guidance for Q1 2026, not Q4 2025).",
+          "topic": "guidance",
+          "confidence": "high",
+          "source_ids": [
+            0,
+            4
+          ]
+        },
+        {
+          "claim": "Airbnb is a publicly listed company (ticker ABNB) that publishes quarterly financial results, including its Q4 2025 shareholder letter and earnings call.",
+          "topic": "company",
+          "confidence": "high",
+          "source_ids": [
+            3,
+            6
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Airbnb Q4 2025 financial results",
+          "url": "https://news.airbnb.com/airbnb-q4-2025-financial-results",
+          "snippet": "Feb 12, 2026 \u00b7 We issued our fourth quarter and full-year 2025 financial results. You can read the details here. Airbnb Co-Founder and CEO Brian Chesky said: \u201cIn Q4, we delivered our strongest GBV growth in more than two years, alongside acceleration in nights and revenue.",
+          "content": "Airbnb closed out 2025 with strong momentum, delivering double-digit growth across our key top-line metrics during the fourth quarter. Despite a tough year-over-year comparison, our business accelerated in Q4 compared to Q3. Revenue grew 12 percent, exceeding the high end of our guidance range, while Gross Booking Value grew 16 percent year-over-year\u2014our highest-growth quarter in more than two years. Nights and Seats Booked rose 10 percent, marking our strongest growth quarter of the year. Our overall business performance was driven by the strength in demand across all regions and ADR.\nReserve Now, Pay Later - We know flexibility matters to guests, which is why we introduced a feature in the U.S. that allows guests to reserve an eligible stay and pay $0 upfront. The positive response from guests was immediate, and this feature contributed to the acceleration of bookings we saw in Q4. In February 2026, we completed testing Reserve Now, Pay Later across additional markets, and currently plan to make it available to even more guests globally in 2026.\nAirbnb is still in the early stages of global growth. While we operate in more than 220 countries and regions, the majority of our business is concentrated in five countries, highlighting the significant opportunity ahead. In 2025, we made meaningful progress outside of our core markets by making Airbnb more locally relevant. Origin nights booked in our expansion markets grew at roughly twice the rate of our core markets, a clear signal that our strategy is working. In Q4 2025, we saw particularly strong performance in Brazil and Japan, and India became one of our fastest-growing countries on an origin basis, with nights booked up 50 percent year-over-year. In addition, first-time bookers grew at double-digit rates across all three countries, with India up more than 60 percent, showing how we\u2019re bringing new travelers to Airbnb.\nSince launching Airbnb Services and Airbnb Experiences in May, we\u2019ve been focused on scaling high-quality supply. We\u2019ve onboarded significantly more hosts across both offerings in the second half of 2025 and we\u2019re piloting new services with partners, including grocery delivery. In Q4, services and experiences brought new people to Airbnb. In fact, almost half of experiences bookings were not attached to an accommodation booking.\nWe expect to generate revenue of $2.59 billion to $2.63 billion, representing year-over-year growth of 14% to 16%, inclusive of an approximate three point foreign"
+        },
+        {
+          "title": "Net Income - s26.q4cdn.com",
+          "url": "https://s26.q4cdn.com/656283129/files/doc_financials/2025/q4/Airbnb_Q4-2025-Shareholder-Letter.pdf",
+          "snippet": "Q4 2025 Shareholder Letter Airbnb closed out 2025 with strong momentum, delivering double-digit growth across our key top-line metrics during the fourth quarter. Despite a tough year-over-year comparison, our business accelerated in Q4 compared to Q3. Revenue grew 12%, exceeding the high end of our guidance range, while Gross Booking Value grew 16% year-over-year\u2014our highest-growth quarter ..."
+        },
+        {
+          "title": "Q4 2025",
+          "url": "https://s26.q4cdn.com/656283129/files/doc_financials/2025/q4/Airbnb_Q4-2025-Shareholder-Letter-Final.pdf",
+          "snippet": "Net income of $341 million in Q4 2025 was lower compared to Q4 2024, as higher revenue on a year-over-year basis was offset by planned investments in new growth and policy initiatives, as well as approximately $90 million of non-income tax matters."
+        },
+        {
+          "title": "Airbnb (ABNB) Q4 2025 Earnings Results & Call Transcript",
+          "url": "https://www.marketbeat.com/earnings/reports/2026-2-12-airbnb-inc-stock/",
+          "snippet": "Feb 12, 2026 \u00b7 Airbnb missed analyst earnings expectations but beat on revenue in its Q4 2025 results, released February 12, 2026. The company reported EPS of $0.56 versus the $0.66 consensus estimate, while revenue of $2.78 billion topped the $2.71 billion estimate by $70.03 million."
+        },
+        {
+          "title": "Airbnb Q4 FY2025 Earnings: $12.2B Revenue and Growth",
+          "url": "https://beancount.io/blog/2026/02/13/airbnb-q4-fy2025-earnings-analysis",
+          "snippet": "Feb 13, 2026 \u00b7 Revenue grew 10% to $12.2 billion \u2014 a new record \u2014 while net income came in at $2.5 billion. The modest net income decline is entirely explained by higher operating investments and lower interest income as rates declined, not by any deterioration in the core business.",
+          "content": "Airbnb has spent a decade redefining how the world travels. On February 12, 2026, the company reported fourth-quarter revenue of $2.78 billion \u2014 up 12% year-over-year and above the high end of guidance \u2014 while gross booking value surged 16% to $20.4 billion, the fastest growth in over two years. Nights and Experiences Booked hit 121.9 million, up 10% and marking the strongest growth quarter in over a year. The stock jumped roughly 7% the following morning. But dig beneath the headline beat and you find a company at an inflection point: hiring an ex-Meta AI leader as CTO, piloting hotels in three cities, and betting that conversational AI search will reinvent how 8 million listings meet 100+ million guests per quarter. The question for investors is whether the next chapter of Airbnb's story justifies the premium.\nQ4 2025 delivered $2,778 million in revenue, up 12% year-over-year and ahead of the $2,710 million consensus estimate. However, earnings per share of $0.56 missed the $0.66 consensus \u2014 largely due to a one-time $90 million international tax charge and elevated R&D spending as the company invests in its AI-first transformation. Net income was $341 million, down from $461 million in Q4 2024.\nGrowth is reaccelerating. Q4 2025's 12% growth rate was the strongest fourth quarter since 2023, and management guided Q1 2026 revenue to $2.59\u2013$2.63 billion, above consensus of $2.54 billion. The key driver: gross booking value growth of 16% in Q4, the fastest pace in over two years, fueled by the \"Reserve Now, Pay Later\" feature (contributing approximately 200 basis points) and a 20% jump in mobile app bookings.\nSales & Marketing accelerated 20.5% to $2.59 billion \u2014 the fastest growing expense line \u2014 as Airbnb invested aggressively in brand marketing and international expansion. As a percentage of revenue, S&M rose from 19.3% to 21.1%, a deliberate trade-off for long-term growth.\nOn a normalized basis, Airbnb has delivered remarkably consistent profitability of $2.6\u2013$2.7 billion over three years, while growing revenue from $9.9 billion to $12.2 billion. The margin compression is intentional \u2014 the company is reinvesting incremental revenue into product development and marketing to capture a larger share of the travel market.\nOur Take: Airbnb delivered where it matters most in Q4 \u2014 gross bookings accelerated to 16% growth, the fastest in two years, and revenue beat expectations. The EPS miss is noise driven by a one-time tax charge and deliberate R&D investment,"
+        },
+        {
+          "title": "Product releases - Airbnb Newsroom",
+          "url": "https://news.airbnb.com/product-releases",
+          "snippet": "May 24, 2021 \u00b7 Explore Airbnb's latest product releases, including new features and updates for hosts and travelers around the world."
+        },
+        {
+          "title": "Airbnb (ABNB) Q4 2025 Earnings Call Transcript & Audio",
+          "url": "https://stockanalysis.com/stocks/abnb/transcripts/396495-q4-2025/",
+          "snippet": "Feb 12, 2026 \u00b7 Full Q4 2025 earnings call transcript and audio for Airbnb (ABNB), with commentary from Brian Chesky (Co-founder and CEO), Ellie Mertz (CFO), and others.",
+          "content": "All right. Thank you, Andrew, and good afternoon, everyone. Thanks for joining. I'm going to start with a quick recap of our Q4 results, and then I want to spend a little more time on what's driving them, because that's really where the story is. Now, in Q4, we delivered strong results across the board. Revenue grew 12% year-over-year to $2.8 billion, exceeding the high end of our guidance. Gross booking value grew 16% year-over-year to $20.4 billion. This was our highest growth quarter in more than two years. Nights and seats booked grew 10%, our strongest quarter year. But what matters most is the momentum that we're gaining. In a marketplace, reaccelerating growth isn't as simple as stepping on the gas pedal. It's more like turning a cruise ship.\nNow, we believe that pricing initiatives will drive as much revenue this year as Hawaii and will remain a strong tailwind for years to come. Next up, supply. Most of our supply growth is organic, with hosts coming directly to us. But we've also built a supply engine that lets us be surgical about where we grow, and the best example is how we lean into large events. For example, in Paris, we added over 40,000 listings for the 2024 Summer Olympics. Now, we're repeating that same playbook for the biggest event on Earth, the 2026 FIFA World Cup across 16 cities in North America. At the same time, we're also improving quality. We've removed over 500,000 low-quality listings, while Guest Favorites, the very best listings on Airbnb, grew 30% in 2025 compared to 2024.\nRevenue was $2.8 billion, up 12% year-over-year, and exceeded our guidance, driven by the impact of our product updates. In terms of profitability, we generated $786 million of adjusted EBITDA, representing a 28% adjusted EBITDA margin, also exceeding guidance. Finally, net income was $341 million and was negatively impacted by roughly $90 million of one-time non-income tax. For 2025, our full-year effective tax rate was 20%, including one-time discrete items that increased our provision for income taxes in Q3. Now, starting in 2026, we expect the One Big Beautiful Bill Act to materially reduce our effective tax rate to the mid to high teens, primarily due to how foreign earnings are taxed, which will benefit our consolidated earnings. Next, to our balance sheet and cash flow.\nWe continued to generate significant cash in Q4, delivering $529 million of free cash flow. In 2025, we generated $4.6 billion, representing a free cash flow margin of 38%. At the e"
+        },
+        {
+          "title": "Airbnb Q4 2025: Growth Reaccelerates, Control Tightens",
+          "url": "https://www.rentalscaleup.com/airbnb-q4-2025-results/",
+          "snippet": "Feb 13, 2026 \u00b7 TL;DR- Airbnb Q4 2025 results reveal a strategic pivot toward engineered growth. While revenue hit $2.8 billion, the real story is Project Y, a move toward continuous, small-scale product tweaks that boosted conversion and nights booked by 10%."
+        },
+        {
+          "title": "Booking Holdings Strategy vs Airbnb, Expedia and AI",
+          "url": "https://corpdigest.com/company/booking-holdings/competitive-strategy",
+          "snippet": "Globally, Booking Holdings had the highest revenue among online travel companies in 2025 at $26.9 billion, and on 30 September 2026 its market value of about $122 billion was larger than Airbnb's (about $92 billion) and Expedia Group's (about $32 billion)."
+        },
+        {
+          "title": "Booking Industry Statistics | Verified 2026 Data \u2013 Worldmetrics",
+          "url": "https://worldmetrics.org/booking-industry-statistics/",
+          "snippet": "Nov 18, 2026 \u00b7 Booking Holdings generated $186.1 billion in 2025 gross bookings, up 12%, while Expedia Group generated $119.6 billion, up 8%. Trip.com reported that bookings on its international OTA platform increased by about 60% year over year in 2025, showing strong expansion by regional challengers."
+        },
+        {
+          "title": "Booking Holdings, Airbnb, Expedia, and TripAdvisor: Online ...",
+          "url": "https://www.travelandtourworld.com/news/article/booking-holdings-airbnb-expedia-and-tripadvisor-online-travel-industry-outlook-for-2025-amid-barclays-forecasts-on-fx-headwinds-and-market-challenges/",
+          "snippet": "Mar 11, 2025 \u00b7 Online travel stocks in 2025 face mixed outlooks. Barclays highlights FX risks but remains bullish on Booking Holdings, cautious on Airbnb, and uncertain on Expedia and TripAdvisor."
+        },
+        {
+          "title": "Global Online Travel Booking Market Size, Share 2025 - 2034Booking, Expedia, Airbnb : quel bilan 2025 pour les Big Three ...Booking Holdings, Expedia, and Airbnb Join Race to New ...Expedia Group Inc Market share relative to its competitors ...",
+          "url": "https://www.custommarketinsights.com/report/online-travel-booking-market/",
+          "snippet": "Jan 13, 2026 \u00b7 Market size, share and growth analysis by service type, booking method and device, across all major regions and key countries, with forecasts for 2025\u20132034. The competitive landscape profiles 10+ companies, including Airbnb, Expedia and Booking Holding. Feb 25, 2026 \u00b7 La croissance du tourisme mondial, notamment dans des pays \u00e9mergents, profite aux groupes am\u00e9ricains Booking, Expedia et Airbnb. Les trois entreprises demeurent rentables malgr\u00e9 des d\u00e9penses marketing colossales. Booking Holdings, Expedia, and Airbnb join the race to unstoppable growth in 2025, reshaping the US tra",
+          "content": "The global online travel booking market was valued at USD 707 Bn in 2025 and is projected to reach USD 1.74 Tn by 2034, growing at a CAGR of 10.5%. North America is the largest regional market and Asia-Pacific is growing fastest.\nAs per the Online Travel Booking Market analysis conducted by the CMI Team, the global online travel booking market is expected to record a CAGR of 10.5% from 2025 to 2034. In 2025, the market size is projected to reach a valuation of USD 707 Billion. By 2034, the valuation is anticipated to reach USD 1,737 Billion.\nRising Popularity of International Education: The main factor that influences the online travel booking market is the increasing popularity of international education across the globe. There are a number of students who want to roam around the world and learn a new language who are interested in international education because they want a better education, better job prospects, and an opportunity to learn about different cultures. For instance, according to Homeland Security, there were approximately 1.1 million international students in the United States in 2023\u20132024 a 7% increase from 2022\u20132023. Online travel brokers take advantage of this trend by offering customized packages and flexible booking choices to meet the student tarveler demand. Also, foreign colleges have students from all over the world, which increases the need for cross-border travel services and cultural experiences in the online travel booking market.\nRising Internet and Mobile Penetration: The widespread usage of mobile devices and the internet has been one of the most important things that have influenced the market. More and more people are able to plan and book their trips online since more people have smartphones and access to the internet. To reach more people, many travel companies are spending a lot of money to create an online presence on social networking sites. This is good news for the online travel sector. As of April 2024, 5.44 billion people around the world, or 67.1% of the world's population, used the internet. 62.6% of the world's population, or 5.07 billion people, used social media. Also, in the third quarter of 2023, people all around the world spent approximately 60% of their time online on mobile devices. Because the internet is becoming easier to use, travelers can now simply look up destinations, compare prices, and book reservations online. This makes things easier and faster.\nWe anticipate the market to reach US$ 1737 bil"
+        },
+        {
+          "title": "Booking, Expedia, Airbnb : quel bilan 2025 pour les Big Three ...",
+          "url": "https://www.lechotouristique.com/article/booking-expedia-airbnb-quel-bilan-2025-pour-les-big-three-du-voyage",
+          "snippet": "Feb 25, 2026 \u00b7 La croissance du tourisme mondial, notamment dans des pays \u00e9mergents, profite aux groupes am\u00e9ricains Booking, Expedia et Airbnb. Les trois entreprises demeurent rentables malgr\u00e9 des d\u00e9penses marketing colossales."
+        },
+        {
+          "title": "Global Short-Term Rentals 2025: Phocuswright",
+          "url": "https://www.phocuswright.com/Travel-Research/Market-Overview-Sizing/Global-Short-Term-Rentals-2025",
+          "snippet": "Phocuswright\u2019s Global Short-Term Rentals 2025 presents market sizing and projections for the global short-term rental (STR) market by region and distribution channel."
+        },
+        {
+          "title": "U.S. Short-Term Rentals 2025: Phocuswright",
+          "url": "https://www.phocuswright.com/Travel-Research/Consumer-Trends/US-Short-Term-Rentals-2025",
+          "snippet": "A surge of new operators entered the market post-pandemic, leading to inventory saturation and concerns of an industry downturn. Meanwhile, guests have more choices than ever, with reopened borders and increased competition from hotels and cruises."
+        },
+        {
+          "title": "Short-term rental market report 2025: Key trends & data",
+          "url": "https://www.mylighthouse.com/resources/blog/short-term-rental-market",
+          "snippet": "Mar 4, 2025 \u00b7 Latest short-term rental market data for 2025 \u2014 occupancy rates, pricing trends, demand shifts, and what it means for hosts and operators."
+        },
+        {
+          "title": "Quarterly Report Q4/2025 - etc-corporate.org",
+          "url": "https://etc-corporate.org/uploads/2026/02/ETC-Quarterly-Report-Q4-2025-public.pdf",
+          "snippet": "Global average occupancy was slightly up in 2025, in line with some rising demand, while ADR saw a modest increase, meaning RevPAR gains were driven largely by occupancy."
+        },
+        {
+          "title": "2025 Short-Term Rental Market Trends: Growth, Competition ...",
+          "url": "https://www.accio.com/business/short_term_rental_market_trends",
+          "snippet": "Nov 28, 2026 \u00b7 Discover key 2025 trends shaping the short-term rental market: revenue projections, AI adoption, and regulatory impacts. Click to explore data-driven strategies for hosts."
+        },
+        {
+          "title": "Airbnb, Free Markets and the Case for Smart Regulation",
+          "url": "https://business.purdue.edu/daniels-insights/posts/2025/airbnb-free-markets-smart-regulation.php",
+          "snippet": "Nov 12, 2025 \u00b7 If you\u2019ve ever booked an Airbnb for a family trip or watched local headlines debate rental bans, you\u2019ve seen this tug-of-war play out firsthand. But what happens when cities decide enough is enough and slam the regulatory brakes?"
+        },
+        {
+          "title": "Short-Term Rental Regulations and Residential Housing ...",
+          "url": "https://community.lawschool.cornell.edu/wp-content/uploads/2025/04/White-Thor-final.pdf",
+          "snippet": "Cross disciplinary studies conclude that an increase in short-term rental (STR) units offered on platforms like Airbnb correlates with a decrease in affordable housing, both in terms of rents and home sale prices."
+        },
+        {
+          "title": "Short-Term Rental Laws in 2025: What Property Managers Need ...",
+          "url": "https://awning.com/post/short-term-rental-laws-in-2025-what-property-managers-need-to-know",
+          "snippet": "Short-term rental rules aren\u2019t standing still in 2025. From tighter licensing requirements to fresh platform-level obligations, property managers are facing a landscape that\u2019s evolving faster than ever."
+        },
+        {
+          "title": "Global Crackdown on Airbnb: How New Laws Are Changing Short ...",
+          "url": "https://internationalinvestment.biz/en/news/6359-season-of-strict-rules-how-cities-around-the-world-are-tightening-short-term-rental-laws-and-what-it-means-for-guests-hosts-and-investors.html",
+          "snippet": "Oct 29, 2025 \u00b7 By late 2024, lawmakers went further \u2014 limiting short-term rentals on platforms to no more than six months per year. Implementation in 2025 remains delayed due to court challenges, as acknowledged by both local media and city authorities."
+        },
+        {
+          "title": "2025 Airbnb Regulations by Country - airbtics.com",
+          "url": "https://airbtics.com/airbnb-rules/",
+          "snippet": "Airbnb regulations are enforced by local governments. This map and list illustrate how strictly these regulations are applied. Very strict: Every city in the country enforces Airbnb regulations rigorously. Short-term rentals are allowed, but obtaining a short-term rental license is mandatory."
+        }
+      ],
+      "revenue_finding": 0,
+      "coverage_gaps": [],
+      "research_stats": {
+        "searches": 5,
+        "searches_empty": 0,
+        "pages_read": 4,
+        "follow_up": false,
+        "follow_up_found": false,
+        "findings_unsourced": 0,
+        "findings_recited": 0,
+        "basis_unstated": 2
+      }
+    }
+  }
+}

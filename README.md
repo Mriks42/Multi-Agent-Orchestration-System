@@ -717,7 +717,7 @@ pip install -e ".[dev]"     # pytest and httpx; not needed just to run a report
 pytest
 ```
 
-503 tests covering the routing table, the revision loop and which sections it reaches, budget exhaustion,
+507 tests covering the routing table, the revision loop and which sections it reaches, budget exhaustion,
 citation validation, figure grounding, provenance labelling, cost accounting,
 both model providers -- including the real Claude SDK over a mock transport --
 MCP access modes and audit masking,

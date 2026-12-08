@@ -248,6 +248,9 @@ _OPERATION = {"÷": "div", "/": "div", "divided by": "div", "×": "mul", "times"
 # parser reads figures unsigned, so this is the addition it amounts to.
 _MINUS_NEGATIVE = re.compile(r"[−-]\s*\(\s*[−-]\s*$")
 
+# A figure divided by a bare whole number -- a count of quarters, of months.
+_BY_COUNT = re.compile(r"\s*(?:÷|/|divided by)\s*(\d{1,2})\b(?![.,]\d|\s*%)", re.IGNORECASE)
+
 # A sum divided by its count, written after the last term: "...) ÷ 2".
 _HALVED = re.compile(r"\s*\)?\s*(?:÷|/|divided by)\s*2\b", re.IGNORECASE)
 
@@ -322,7 +325,7 @@ def _produces(figure: Figure, operands: list[Figure], operation, anchors=None) -
     return False
 
 
-def _close(value: float, figure: Figure) -> bool:
+def _close(value: float, figure: Figure, inclusive: bool = False) -> bool:
     """Whether a computed value is what the figure, as written, states.
 
     To the figure's own precision -- and, for a whole number ending in zeros,
@@ -336,7 +339,8 @@ def _close(value: float, figure: Figure) -> bool:
         zeros = len(number) - len(number.rstrip("0"))
         scale = figure.value / float(number)  # the magnitude the number was written in
         allowed = max(allowed, min(0.5 * 10 ** zeros * scale, figure.value * 0.005))
-    return abs(value - figure.value) < allowed
+    gap = abs(value - figure.value)
+    return gap <= allowed + 1e-9 if inclusive else gap < allowed
 
 
 def _written(sentence: str, spans: list[tuple[int, int, int, Figure]]):
@@ -391,6 +395,12 @@ def _written(sentence: str, spans: list[tuple[int, int, int, Figure]]):
             results = [("quantity", amount.value * share.value / 100)]
         if results:
             calculations.append(((a, b), results))
+
+    # A figure divided by a plain count: "($4.6B ÷ 4)" for an average quarter.
+    for start, end, a, fa in spans:
+        count = _BY_COUNT.match(sentence, end)
+        if count and fa.kind == "quantity":
+            calculations.append(((a,), [("quantity", fa.value / int(count.group(1)))]))
     return calculations
 
 
@@ -455,9 +465,12 @@ def _derived_in(text: str, evidence: list[Figure]) -> list[Figure]:
         shown = [(ids, results) for ids, results in written[i]
                  if k not in ids and any(kind == figure.kind for kind, _ in results)]
         if shown:
+            # Inclusive at the rounding boundary: with the working pinned beside
+            # it there is no coincidence to guard against, and "about 11%
+            # ($529M ÷ $4.6B)" is exactly 11.5%, rounded down.
             return any(
                 all(known[j] for j in ids)
-                and any(kind == figure.kind and _close(value, figure)
+                and any(kind == figure.kind and _close(value, figure, inclusive=True)
                         for kind, value in results)
                 for ids, results in shown
             )

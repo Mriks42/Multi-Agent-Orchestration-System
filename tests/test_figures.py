@@ -377,3 +377,16 @@ def test_a_sum_halved_is_the_midpoint_it_names():
 def test_only_a_two_term_sum_halves_to_a_midpoint():
     draft = "Together about $1.6B ($0.5B + $0.6B + $2.1B) ÷ 2 by our calculation."
     assert "$1.6B" in _flagged(draft, "Segments of $0.5B, $0.6B and $2.1B.")
+
+
+def test_written_working_may_round_on_the_boundary():
+    """$529M ÷ $4.6B is exactly 11.5%, which a writer may give as "about 11%"."""
+    draft = "Q4 was about 11% of full-year free cash flow ($529M ÷ $4.6B) [6]."
+    assert _flagged(draft, "Q4 free cash flow $529 million; full-year $4.6 billion.") == []
+
+
+def test_a_figure_divided_by_a_plain_count():
+    draft = "Against an average quarter of about $1.15 billion ($4.6B ÷ 4), Q4 was less than half."
+    assert _flagged(draft, "Full-year free cash flow was $4.6 billion.") == []
+    assert _flagged(draft.replace("$1.15 billion", "$1.35 billion"),
+                    "Full-year free cash flow was $4.6 billion.") == ["$1.35 billion"]

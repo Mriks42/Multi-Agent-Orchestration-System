@@ -37,12 +37,16 @@ from dataclasses import dataclass
 from ..state import Finding, Source
 from .figures import extract_figures, ungrounded_figures
 
-# "GAAP" asserted as the basis, not the "GAAP" inside "non-GAAP".
-_GAAP = re.compile(r"(?<![-\w])(?<!non )GAAP\b", re.IGNORECASE)
+# "GAAP" asserted as the basis -- not the "GAAP" inside "non-GAAP", nor the
+# one in "GAAP or non-GAAP", which says the basis is unknown, not that it is GAAP.
+_GAAP = re.compile(r"(?<![-\w])(?<!non )GAAP\b(?!\s*(?:/|or)\s*non)", re.IGNORECASE)
 
-# Figures reported on both bases, and any word that says which one.
+# Figures quoted bare on either basis, and any word that says which one. Not
+# net income: unlabelled, it is GAAP by convention, the non-GAAP one being
+# "adjusted" -- an Airbnb run had "net income was reduced by $90 million of
+# tax matters" marked for nothing.
 _PROFIT = re.compile(r"\b(?:gross (?:profit|margin)|operating (?:income|loss|margin)|"
-                     r"net (?:income|loss)|EPS|earnings per share)\b", re.IGNORECASE)
+                     r"EPS|earnings per share)\b", re.IGNORECASE)
 _BASIS = re.compile(r"\bGAAP\b|\badjusted\b|basis not stated", re.IGNORECASE)
 _SENTENCES = re.compile(r"(?<=[.!?])\s+|\n+")
 

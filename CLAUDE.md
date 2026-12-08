@@ -263,8 +263,21 @@ stated only once, earlier in the call. So the GAAP label was the model
 mislabelling bare figures, not memory. That run stated the figure unlabelled,
 which the bare-profit-figure note (added after) now marks, verified offline on
 its saved evidence. Its only two majors were `check_figures` misreading "(($951M
-+ $961M) ÷ 2)"; fixed, so that report now has no flags. **How often the
-citation check fires on a typical report is still unmeasured: n=1, and zero.**
++ $961M) ÷ 2)"; fixed, so that report now has no flags.
+
+**Then Airbnb ($0.27), the last run the budget allowed:** revenue right, the
+citation check again unsourced and re-cited nothing, and the basis note fired
+twice -- both false positives, both fixed: bare "net income" (GAAP by
+convention) and research's own "(GAAP/non-GAAP label not stated)" read as a
+GAAP claim. Its two figure majors were correct arithmetic the check could not
+read -- "about 11% ($529M ÷ $4.6B)", exactly 11.5%, and "$1.15 billion ($4.6B ÷
+4)" -- fixed by allowing the rounding boundary when the working is written
+beside the figure and by reading division by a plain count. What blocked it
+was real: a full-year explanation presented as the cause of Q4's drop. **The
+citation check has now fired zero times in two runs with page text** -- it may
+be rare that a citation misses every figure, or two reports may be too few to
+see it. The basis note is the part that has done work: it marked Datadog's
+bare non-GAAP operating income, the actual error found by reading.
 
 `ungrounded_figure_count` uses the new rule; results record `figure_check`, and
 `compare` recounts an older-rule baseline from its stored evidence rather than
