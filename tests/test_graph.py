@@ -134,7 +134,7 @@ def test_trace_accumulates_across_the_whole_run():
 
 
 def test_sources_from_search_reach_the_final_state():
-    source = Source(title="Q4 earnings", url="https://example.com/q4", snippet="revenue up")
+    source = Source(title="Q4 earnings", url="https://example.com/q4", snippet="revenue up 12% year over year")
     state, _, _, _ = run([Review(approved=True)], search=lambda q, n=5: [source])
 
     assert state["sources"] == [source]

@@ -238,6 +238,34 @@ that report, no new flags on any stored run. Two known quirks remain: in a
 sentence with two written calculations a wrong result may equal the *other*
 one's, and a figure as coarse as "$0.05" is easy to hit by coincidence.
 
+**Reading the reports found what no check could (2026-12-08).** Two approved
+and two unapproved reports, read side by side by Claude (a second opinion,
+not the human labels the judge needs): the unapproved Braze report was the
+better one -- profitability, cash flow, backlog, the OfferFit deal -- while the
+approved one was thin and approved largely for saying less; and **the approved
+Datadog report called non-GAAP operating income GAAP** ($230M and 24%; GAAP
+was $9M and 1%). Every check passed it, because every check trusts the
+finding, and the finding cited a transcript that never said GAAP. Approval
+measures consistency with the findings -- not correctness, not usefulness.
+
+So research now checks each finding against the text it was shown for the
+sources it cites (`agents/support.py`): re-cite to the source that states a
+figure, unsource a finding whose figures no source states, and note a GAAP
+label -- or a bare profit figure -- that the cited sentence does not support.
+The extraction rules now say to state the basis as the source does or write
+"(basis not stated)". Eval results keep page text (`evidence_of`), and
+`compare` will not diff `sourced_finding_rate` across the change.
+
+**One live run since ($0.27, Datadog):** the citation check fired zero times,
+and the page text settled the earlier question -- the transcript says "Our Q4
+operating income was $230 million for a 24% operating margin", "non-GAAP"
+stated only once, earlier in the call. So the GAAP label was the model
+mislabelling bare figures, not memory. That run stated the figure unlabelled,
+which the bare-profit-figure note (added after) now marks, verified offline on
+its saved evidence. Its only two majors were `check_figures` misreading "(($951M
++ $961M) ÷ 2)"; fixed, so that report now has no flags. **How often the
+citation check fires on a typical report is still unmeasured: n=1, and zero.**
+
 `ungrounded_figure_count` uses the new rule; results record `figure_check`, and
 `compare` recounts an older-rule baseline from its stored evidence rather than
 reporting the change of rule as better reports.

@@ -600,3 +600,11 @@ def test_a_change_of_period_is_not_compared_as_an_improvement():
     was = {"cases": [{"company": "NVIDIA", "quarter": "Q4 2025"}], "model": "m"}
     now = {"cases": [{"company": "NVIDIA", "quarter": "Q4 FY2025"}], "model": "m"}
     assert "different question" in comparable(now, was)
+
+
+def test_sourced_rate_from_before_the_citation_check_is_not_compared():
+    """Every cited finding counted as sourced before; a drop would be the rule, not the reports."""
+    old = {"summary": {"sourced_finding_rate": 1.0, "citation_count": 5}}
+    new = {"citation_check": 1, "summary": {"sourced_finding_rate": 0.8, "citation_count": 6}}
+    metrics = [r["metric"] for r in compare(new, old)]
+    assert "sourced_finding_rate" not in metrics and "citation_count" in metrics

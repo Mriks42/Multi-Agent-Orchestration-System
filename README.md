@@ -583,6 +583,19 @@ section is never redrafted — it survives because the `sections` reducer merges
 branches rather than replacing the map, so a section nobody dispatched simply
 stays. A revision pass costs a fraction of a full redraft.
 
+**A citation must say what it is cited for.** "Sourced" used to mean only
+that a finding pointed at a source. Reading two approved and two unapproved
+reports side by side found an approved Datadog report stating "GAAP operating
+income was $230 million, a 24% operating margin" — the real GAAP figures were
+$9 million and 1%; $230 million is non-GAAP. The finding cited an earnings-call
+transcript whose retrieved text said neither, and every check downstream
+trusted the citation: the figure check found the number in the finding, the
+Reviewer and the judge checked the draft against the findings. Research now
+checks each finding against the text it was shown for the sources it cites
+([support.py](src/mas/agents/support.py)): a figure stated by another source
+is re-cited to it, a figure no source states makes the finding unsourced, and
+a GAAP label the sources never use is marked as such.
+
 **Recollection is never laundered into fact.** This is the failure mode the
 architecture invites: the Reviewer fact-checks the draft against the *findings*,
 so if research invents a figure, the fact-checker will faithfully approve it. A
@@ -704,7 +717,7 @@ pip install -e ".[dev]"     # pytest and httpx; not needed just to run a report
 pytest
 ```
 
-484 tests covering the routing table, the revision loop and which sections it reaches, budget exhaustion,
+503 tests covering the routing table, the revision loop and which sections it reaches, budget exhaustion,
 citation validation, figure grounding, provenance labelling, cost accounting,
 both model providers -- including the real Claude SDK over a mock transport --
 MCP access modes and audit masking,
@@ -752,6 +765,7 @@ src/mas/
     writer.py           plan_sections / write_section / assemble
     reviewer.py         fact-checks the draft against the findings
     figures.py          mechanical check: every figure must trace to the evidence
+    support.py          a finding's cited source must state it, or it is unsourced
     base.py             structured + free-text LLM calls, prompt rendering
   tools/
     search.py           DuckDuckGo backend + null backend
@@ -794,6 +808,7 @@ tests/
   test_provenance.py    unsourced findings never read as verified fact
   test_access.py        access modes, the code check, misconfiguration
   test_figures.py       figure parsing, rounding tolerance, what must not flag, shown arithmetic
+  test_support.py       citations that do not state the finding, GAAP labels
   test_cost.py          pricing, per-agent tallies, what an unpriced model must not claim
   test_claude.py        provider choice, the Claude adapter, the real SDK's requests
   test_review_footer.py published verdict, idempotent stamping, metric isolation

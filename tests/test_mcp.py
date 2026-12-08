@@ -27,7 +27,7 @@ from mas.web.access import Access, Misconfigured  # noqa: E402
 from mas.web.jobs import JobStore, run_job  # noqa: E402
 
 CODE = "let-me-in"
-SOURCE = Source(title="Q1 earnings", url="https://example.com/q1", snippet="revenue")
+SOURCE = Source(title="Q1 earnings", url="https://example.com/q1", snippet="Revenue was $2.1B")
 
 
 # ------------------------------------------------------------------- helpers

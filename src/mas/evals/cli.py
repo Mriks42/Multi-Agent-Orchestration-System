@@ -91,7 +91,7 @@ def _summary_table(summary: dict) -> Table:
         "citation_count", "unattributed_figure_count", "ungrounded_figure_count",
         "derived_figure_count",
         "revenue_correct_rate", "revenue_checked", "coverage_gap_count",
-        "searches_empty", "pages_read", "orphan_citation_count",
+        "searches_empty", "pages_read", "citations_unsupported", "orphan_citation_count",
         "approval_rate", "word_count", "duration_s",
     ):
         table.add_row(key, str(summary.get(key, "-")))

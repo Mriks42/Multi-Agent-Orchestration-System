@@ -71,6 +71,10 @@ _CITATION = re.compile(r"\[\d+\]")
 # grounded figures is accepted as derived.
 FIGURE_CHECK = 2
 
+# Whether research checked that cited sources state each finding (agents/support.py).
+# 0 before 2026-12-08: every cited finding counted as sourced.
+CITATION_CHECK = 1
+
 # How many distinct ungrounded figures to report. A draft full of invented
 # numbers needs a rewrite, not forty issues; the message says how many remain.
 _MAX_ISSUES = 6
@@ -244,6 +248,9 @@ _OPERATION = {"÷": "div", "/": "div", "divided by": "div", "×": "mul", "times"
 # parser reads figures unsigned, so this is the addition it amounts to.
 _MINUS_NEGATIVE = re.compile(r"[−-]\s*\(\s*[−-]\s*$")
 
+# A sum divided by its count, written after the last term: "...) ÷ 2".
+_HALVED = re.compile(r"\s*\)?\s*(?:÷|/|divided by)\s*2\b", re.IGNORECASE)
+
 # Words allowed between two figures for the operator to join them -- room for
 # "operating loss [4] divided by Q4 revenue of", not for a separate clause.
 _JOIN_WORDS = 8
@@ -362,7 +369,13 @@ def _written(sentence: str, spans: list[tuple[int, int, int, Figure]]):
         if len(chain) > 1:  # close the run of additions
             ids, figures = zip(*chain)
             if len({(f.kind, f.currency) for f in figures}) == 1:
-                calculations.append((ids, [(figures[0].kind, sum(f.value for f in figures))]))
+                total = sum(f.value for f in figures)
+                results = [(figures[0].kind, total)]
+                # "(($951M + $961M) ÷ 2)": the sum halved is the midpoint asked for.
+                last = next(end for _, end, j, _ in spans if j == ids[-1])
+                if len(figures) == 2 and _HALVED.match(sentence, last):
+                    results.append((figures[0].kind, total / 2))
+                calculations.append((ids, results))
         chain = [(a, fa), (b, fb)] if op == "add" else []
         if op is None or op == "add":
             continue

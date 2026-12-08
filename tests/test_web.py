@@ -16,7 +16,7 @@ from mas.state import Finding, Issue, Outline, Review, Section, Source
 from mas.web import JobStore, create_app
 
 
-SOURCE = Source(title="Q1 earnings", url="https://example.com/q1", snippet="revenue")
+SOURCE = Source(title="Q1 earnings", url="https://example.com/q1", snippet="Revenue was $2.1B")
 
 
 def build_models(reviews=None):

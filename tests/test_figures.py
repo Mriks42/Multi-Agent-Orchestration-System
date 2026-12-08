@@ -366,3 +366,14 @@ def test_a_midpoint_is_offered_only_when_the_text_names_one():
     claims = ("Full-year growth guided at 18% to 20%.",)
     assert _flagged("Guidance of 18% to 20% growth [1] implies about 19% growth.", *claims) == ["19%"]
     assert _flagged("Guidance of 18% to 20% growth [1] has a midpoint of 19%.", *claims) == []
+
+
+def test_a_sum_halved_is_the_midpoint_it_names():
+    """A live Datadog report: "The midpoint is $956 million (($951M + $961M) ÷ 2)"."""
+    draft = "Guidance is $951 million to $961 million [1]. The midpoint is $956 million (($951M + $961M) ÷ 2)."
+    assert _flagged(draft, "Q1 guidance of $951 million to $961 million.") == []
+
+
+def test_only_a_two_term_sum_halves_to_a_midpoint():
+    draft = "Together about $1.6B ($0.5B + $0.6B + $2.1B) ÷ 2 by our calculation."
+    assert "$1.6B" in _flagged(draft, "Segments of $0.5B, $0.6B and $2.1B.")

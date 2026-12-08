@@ -60,6 +60,10 @@ class Metrics:
     with it, which is what makes a cross-provider comparison mean something.
     Like the Reviewer it checks against the findings, not reality -- see
     `agents/figures.py` for what it cannot see."""
+    citations_unsupported: int = 0
+    """Findings research cited but whose sources did not state them, marked
+    unsourced by `agents/support.py` (2026-12-08 on). Before the check, every
+    one of them counted toward `sourced_finding_rate`."""
     derived_figure_count: int = 0
     """Figures accepted only because the report shows them as a calculation.
     Neither good nor bad on its own; a jump means the check is accepting
@@ -189,6 +193,7 @@ def score_run(state, duration_s: float = 0.0, error: str = "",
         revenue_correct=None if revenue_usd is None else states_revenue(draft, revenue_usd),
         searches_empty=(state.get("research_stats") or {}).get("searches_empty", 0),
         pages_read=(state.get("research_stats") or {}).get("pages_read", 0),
+        citations_unsupported=(state.get("research_stats") or {}).get("findings_unsourced", 0),
         follow_up_searched=bool((state.get("research_stats") or {}).get("follow_up")),
         citation_count=len(_CITATION.findall(body)),
         cited_section_rate=round(cited_section_rate(draft), 3),
@@ -234,6 +239,7 @@ def aggregate(runs: list[Metrics]) -> dict[str, Any]:
         "revenue_checked": sum(1 for m in ok if m.revenue_correct is not None),
         "searches_empty": mean("searches_empty"),
         "pages_read": mean("pages_read"),
+        "citations_unsupported": mean("citations_unsupported"),
         "orphan_citation_count": sum(m.orphan_citation_count for m in ok),
         "approval_rate": round(sum(1 for m in ok if m.approved) / len(ok), 3) if ok else 0.0,
         "revisions_used": mean("revisions_used"),

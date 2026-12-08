@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 
-from ..agents.figures import FIGURE_CHECK, ungrounded_figures
+from ..agents.figures import CITATION_CHECK, FIGURE_CHECK, ungrounded_figures
 from ..deps import Deps
 from ..graph import run_report
 from ..state import Finding, Source
@@ -83,13 +83,16 @@ def run_case(
 def evidence_of(state) -> dict:
     """What a draft was written and checked against, in a form JSON can keep.
 
-    Page excerpts are left out: they reached extraction only, and they would
-    multiply the file's size for nothing a metric reads.
+    Page excerpts are kept, though only research reads them. They were left
+    out until 2026-12-08, and a review of an approved report that called a
+    non-GAAP margin GAAP then could not tell whether the cited page said so
+    or the model did: the text research was shown was gone.
     """
     return {
         "findings": [f.model_dump() for f in state.get("findings", []) or []],
         "sources": [
-            {"title": s.title, "url": s.url, "snippet": s.snippet}
+            {"title": s.title, "url": s.url, "snippet": s.snippet,
+             **({"content": s.content} if getattr(s, "content", "") else {})}
             for s in state.get("sources", []) or []
         ],
         "revenue_finding": state.get("revenue_finding"),
@@ -129,6 +132,7 @@ def run_suite(
         # drafts with no chance to revise, 2 scores what the CLI and web ship.
         "max_revisions": max_revisions if max_revisions is not None else deps.settings.max_revisions,
         "figure_check": FIGURE_CHECK,
+        "citation_check": CITATION_CHECK,
         "cases": [m.to_dict() for m in runs],
         "summary": aggregate(runs),
         "by_coverage": _by_coverage(runs),
@@ -328,6 +332,12 @@ def compare(current: dict, baseline: dict | None) -> list[dict]:
     if not baseline:
         return []
 
+    if baseline.get("citation_check", 0) != current.get("citation_check", 0):
+        # Before the check every cited finding counted as sourced, and the old
+        # runs kept no page text to redo it against: not comparable, not shown.
+        baseline = {**baseline, "summary": {
+            k: v for k, v in baseline["summary"].items() if k != "sourced_finding_rate"}}
+
     if baseline.get("figure_check", 1) != current.get("figure_check", 1):
         recount = rescored_ungrounded(baseline)
         summary = {k: v for k, v in baseline["summary"].items() if k != "ungrounded_figure_count"}
@@ -352,7 +362,7 @@ def compare(current: dict, baseline: dict | None) -> list[dict]:
     rows = []
     for metric, higher in higher_is_better.items():
         now = current["summary"].get(metric, 0)
-        if metric == "ungrounded_figure_count" and metric not in baseline["summary"]:
+        if metric in ("ungrounded_figure_count", "sourced_finding_rate") and metric not in baseline["summary"]:
             continue  # counted by an older rule and not recountable
         was = baseline["summary"].get(metric, 0)
         if now is None or was is None:  # a rate nothing was checked against

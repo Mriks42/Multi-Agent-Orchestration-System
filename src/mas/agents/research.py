@@ -19,6 +19,7 @@ from ..state import Finding, ReportState, Source
 from ..tools.fetch import excerpt, worth_fetching
 from .base import ask, format_sources
 from .figures import extract_figures
+from .support import check_support
 
 log = logging.getLogger(__name__)
 
@@ -52,6 +53,10 @@ Extract the factual findings that a market research report on this company's
 - If a claim comes from your own background knowledge and no source above backs
   it, leave `source_ids` empty and set confidence to "low".
 - Prefer figures, dates and named entities over adjectives.
+- For gross margin, operating income or margin, net income and EPS, say GAAP or
+  non-GAAP exactly as the source does. Earnings calls often say "non-GAAP" once
+  and then quote figures bare; if the passage you cite does not say which, write
+  "(basis not stated)" rather than guessing.
 - If the sources give the company's own total revenue for {quarter}, make it a
   finding of its own, with the period stated in the claim, and point
   `period_revenue` at it. It is the first thing a reader of a quarterly report
@@ -222,9 +227,12 @@ def make_research_node(deps: Deps):
             for finding in result.findings:
                 finding.source_ids = [i for i in finding.source_ids if 0 <= i < len(sources)]
                 findings.append(finding)
-            return result, findings, period_revenue_finding(findings, result.period_revenue)
+            # Then check that the sources cited actually state the finding.
+            # Index-for-index, so `period_revenue` still points at its finding.
+            findings, support = check_support(findings, sources)
+            return result, findings, period_revenue_finding(findings, result.period_revenue), support
 
-        result, findings, revenue = extract(sources)
+        result, findings, revenue, support = extract(sources)
 
         # A search that returns nothing must be visible: a report built on two
         # of five queries otherwise looks exactly like one built on all five.
@@ -242,7 +250,7 @@ def make_research_node(deps: Deps):
             sources = _merge(sources, _search(deps, follow_up_queries(company, quarter)))
             if len(sources) > before:
                 read += _read_pages(deps, sources[before:], company, quarter)
-                result, findings, revenue = extract(sources)
+                result, findings, revenue, support = extract(sources)
             notes.append(
                 f"follow-up search {'found' if revenue is not None else 'did not find'} "
                 f"{quarter} revenue"
@@ -253,6 +261,8 @@ def make_research_node(deps: Deps):
                     f"although {company} publishes its results."
                 )
 
+        if support.note():
+            notes.append(support.note())
         log.info("research: %d queries, %d sources (%d pages read), %d findings, revenue %s",
                  len(plan.queries), len(sources), read, len(findings),
                  "found" if revenue is not None else "missing")
@@ -270,6 +280,9 @@ def make_research_node(deps: Deps):
                 "pages_read": read,
                 "follow_up": bool(result.publicly_reports and any("follow-up" in n for n in notes)),
                 "follow_up_found": any(n.startswith("follow-up search found") for n in notes),
+                "findings_unsourced": support.unsourced,
+                "findings_recited": support.recited,
+                "basis_unstated": support.basis_unstated,
             },
             "trace": [line + (f" ({'; '.join(notes)})" if notes else "")],
         }
