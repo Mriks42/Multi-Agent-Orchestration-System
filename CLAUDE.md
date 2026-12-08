@@ -490,8 +490,9 @@ service staying awake fits *inside* the allowance.
   (Shopify, Datadog, Stripe approved; Snowflake not, its three open issues all real
   Reviewer catches about an unsupported GAAP label), built
   from the eval's drafts and evidence. The eval keeps no per-agent timings or
-  cost, so these entries have empty `steps` and no cost table; a regenerated
-  entry from a live web job would carry both.
+  cost breakdown, so these entries have empty `steps` and show only each
+  report's recorded total cost; a regenerated entry from a live web job would
+  carry both.
 
 **The three steps left for the user:** create the Blueprint at
 dashboard.render.com, paste `OPENAI_API_KEY` and `MAS_ACCESS_CODE` when asked,

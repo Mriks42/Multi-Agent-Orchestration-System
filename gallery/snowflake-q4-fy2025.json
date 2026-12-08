@@ -240,5 +240,10 @@
     "[major] Outlook and Recommendations: The 'Path to profitability' paragraph says \"The Q4 FY2025 GAAP operating loss was $386.7 million\" and then \"The sources do not state the basis for these GAAP margins.\" The paragraph asserts a GAAP basis and denies knowing it in consecutive sentences. Later it says to \"Track it alongside GAAP\", again assuming the reported figures are GAAP.",
     "[major] Profitability: GAAP Versus Non-GAAP: The section heading frames the comparison as GAAP versus non-GAAP. The section then says the basis of the reported figures is not stated in the sources, so the heading asserts an unsupported label. A second bold heading, \"Profitability: Reported Versus Non-GAAP Figures\", repeats the heading with different wording."
   ],
-  "from_run": "evals/eval-20261208T095601Z.json"
+  "from_run": "evals/eval-20261208T095601Z.json",
+  "cost": {
+    "usd": 0.2806,
+    "priced": true,
+    "agents": []
+  }
 }

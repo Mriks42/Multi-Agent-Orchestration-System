@@ -217,5 +217,10 @@
   ],
   "approved": true,
   "open_issues": [],
-  "from_run": "evals/eval-20261208T095601Z.json"
+  "from_run": "evals/eval-20261208T095601Z.json",
+  "cost": {
+    "usd": 0.1159,
+    "priced": true,
+    "agents": []
+  }
 }

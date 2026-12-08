@@ -195,6 +195,7 @@
                   white-space: nowrap; padding-left: 14px; font-weight: 620; }
   .spend tr.sum td { border-top: 1px solid var(--line); padding-top: 7px; font-weight: 640; }
   .spend .caveat { margin-top: 8px; font-size: 12.5px; color: var(--warn); }
+  .spend .note { margin-top: 8px; font-size: 12.5px; color: var(--dim); }
   .prov { font-size: 13.5px; font-weight: 620; letter-spacing: -.005em; }
   .prov.ok { color: var(--accent); }
   .prov.warn { color: var(--warn); }
@@ -639,6 +640,13 @@ function usd(n, places) {
 
 function spend(job) {
   const c = job.cost;
+  if (c && typeof c.usd === "number" && !(c.agents || []).length) {
+    // A saved report from an eval run: its real total was recorded, the
+    // per-agent breakdown was not. Show the total, and say which it is.
+    return `<div class="spend"><h4>Cost</h4><table>` +
+      `<tr class="sum"><td>total for this report</td><td class="usd">${usd(c.usd, 2)}</td></tr>` +
+      `</table><div class="note">Per-agent breakdown not recorded for this saved run.</div></div>`;
+  }
   if (!c || !c.agents || !c.agents.length) return "";
   const amounts = c.agents.map(a => Math.abs(a.usd)).concat([Math.abs(c.usd)]);
   const places = Math.max(...amounts) < 1 ? 4 : 2;

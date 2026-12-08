@@ -374,8 +374,9 @@ The saved reports in [gallery/](gallery/) are genuine runs from the final full
 eval (2026-12-08, on Claude): three it approved — Shopify, Datadog, Stripe —
 and one it did not, Snowflake, shown with the Reviewer's unresolved objections. A gallery
 showing only the flattering parts would be a worse advertisement than none.
-Each keeps its findings, sources and verdict; the eval does not record
-per-agent timings or cost, so these entries show no timeline.
+Each keeps its findings, sources, verdict and total cost; the eval does not
+record per-agent timings or a per-agent cost breakdown, so these entries show
+no timeline.
 
 ## Running it distributed
 
